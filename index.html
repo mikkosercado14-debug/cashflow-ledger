@@ -459,7 +459,11 @@ body.cloud-saving::after{content:'';position:fixed;inset:0;pointer-events:none;z
 #freeze-ledger-controls:not(.filters-open) #mobile-ledger-filters{display:none!important}
 #freeze-ledger-controls #add-transaction-form{order:5;width:100%;flex-basis:100%}
 #bulk-status-bar{padding:5px 8px!important;gap:5px!important}
-#bulk-status-bar:not(.has-selection) #bulk-status,#bulk-status-bar:not(.has-selection) #bulk-apply{display:none!important}
+#bulk-status-bar:not(.bulk-folded){display:flex!important;flex-wrap:wrap;align-items:center;min-width:0}
+#bulk-status-bar #bulk-status{display:block!important;flex:1 1 120px;min-width:0;max-width:100%;min-height:34px}
+#bulk-status-bar #bulk-apply{display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 auto;min-height:34px;white-space:nowrap}
+#bulk-status-bar #bulk-count{flex:1 1 auto}
+#bulk-status-bar.bulk-folded{display:none!important}
 #freeze-table-scroll thead th{padding-top:5px!important;padding-bottom:5px!important}
 }
 @media screen and (max-width:767px){
@@ -694,7 +698,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
  #chart-card-4 .category-scroll::-webkit-scrollbar, #accounts-card #account-list.account-grid::-webkit-scrollbar, #accounts-card #account-list.account-grid > div::-webkit-scrollbar, #freeze-alert-card #tight-windows-list::-webkit-scrollbar, #freeze-sidebar::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
 }
 </style>
-<style>@media screen{#bulk-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;min-height:28px;background:#465b32;color:#fff;border:1px solid #657746;border-radius:7px;font-size:11px;white-space:nowrap}#bulk-toggle:hover{background:#657746}#bulk-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}#bulk-status-bar.bulk-folded{display:none!important}}</style><style>@media screen{.ledger-title-row{flex-wrap:wrap}#freeze-form-toggle{width:auto;padding:4px 8px;gap:5px;font-size:11px;white-space:nowrap}#bulk-toggle{height:28px;flex:none}}</style><style id="quick-entry-v48-layout">
+<style>@media screen{#bulk-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;min-height:28px;background:#465b32;color:#fff;border:1px solid #657746;border-radius:7px;font-size:11px;white-space:nowrap}#bulk-toggle:hover{background:#657746}#bulk-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}#bulk-status-bar.bulk-folded{display:none!important}}</style><style>@media screen{.ledger-title-row{flex-wrap:wrap}#freeze-form-toggle{width:auto;padding:4px 8px;gap:5px;font-size:11px;white-space:nowrap}#bulk-toggle{height:28px;flex:none}}</style><style id="mobile-bulk-v49-layout">
 #accounts-card{padding:10px!important;display:flex;flex-direction:column;gap:4px!important}
 #accounts-card>*{margin:0!important;flex-shrink:0}
 #accounts-card #account-summary{padding:5px 6px;font-size:10px;line-height:1.25}
@@ -721,7 +725,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #account-list .account-compact-actions .account-lock-icon{min-height:19px;min-width:19px}
 #account-list .account-compact-actions input{height:19px;width:19px}
 @media(max-width:1279px){#accounts-card #account-list.account-grid{grid-auto-rows:104px;min-height:212px;max-height:212px}}
-</style><style id="quick-entry-v48-fill">
+</style><style id="mobile-bulk-v49-fill">
 @media screen and (min-width:1280px){
  #analytics-grid > #chart-card-3:not(.chart-minimized) #sankey-container{flex:1 1 0;min-height:0!important;position:relative;}
  body > main #analytics-grid > #chart-card-3:not(.chart-minimized) #sankey-svg{position:absolute;inset:0;width:100%;height:100%!important;min-height:0;max-height:none;}
@@ -738,7 +742,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 #chart-zoom-content .asset-summary-secondary{font-size:12px;font-weight:500}
 #chart-zoom-content .asset-summary-label{font-size:0}#chart-zoom-content .asset-summary-label::after{content:'Total Assets';font-size:12px}
-</style><style id="quick-entry-v48-layout">
+</style><style id="mobile-bulk-v49-layout">
 @media screen {
 #analytics-grid > .chart-minimized {height:72px!important;min-height:72px!important;max-height:72px!important;box-sizing:border-box;padding:12px 16px!important;display:flex!important;justify-content:center;align-self:stretch!important;overflow:hidden;}
 #analytics-grid > .chart-minimized > div:first-child {display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center!important;gap:6px!important;margin:0!important;width:100%;}
@@ -758,7 +762,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 }
 </style>
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="quick-entry-v48">
+<body class="min-h-screen flex flex-col dark" data-build="mobile-bulk-v49">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
