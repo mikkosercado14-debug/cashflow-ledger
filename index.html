@@ -670,7 +670,7 @@ body.dark #chart-card-4 .category-scroll { color-scheme:dark; --cat-track:#0f172
 </style>
 <style>#account-list .account-actions .account-lock-icon{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:24px;padding:3px 5px;vertical-align:middle} #account-list .account-lock-icon svg{display:block;flex:none}</style>
 <style id="chart-icons-v23">.chart-control-group .chart-zoom-button{width:30px;height:28px;padding:0!important;justify-content:center;align-items:center;flex-shrink:0}.chart-control-group .chart-zoom-button svg{display:block;flex-shrink:0}</style>
-<style id="personal-finance-v25">
+<style id="liquid-funds-v26">
 #cash-warning-dialog{width:min(420px,calc(100% - 32px));max-height:90dvh;margin:auto;padding:22px;border:1px solid #cbd5e1;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 20px 70px #0005;font:inherit;box-sizing:border-box}
 body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#334155}
 #cash-warning-dialog::backdrop{background:rgba(2,6,23,.65)}
@@ -680,7 +680,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #cash-warning-dialog button{background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:400}body.dark #cash-warning-dialog button{background:#1e293b;color:#e2e8f0;border-color:#334155}
 </style>
 <style>.v25-date{font-size:11px;border:1px solid #94a3b8;border-radius:8px;padding:5px 7px;color:inherit}.v25-date input{background:transparent;color:inherit;max-width:125px}body.dark .v25-date{background:#1e293b;border-color:#475569;color:#e2e8f0;color-scheme:dark}</style></head>
-<body class="min-h-screen flex flex-col dark" data-build="personal-finance-v25">
+<body class="min-h-screen flex flex-col dark" data-build="liquid-funds-v26">
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
 <dl><dt>Current cash</dt><dd id="cash-warning-balance"></dd><dt>Safety threshold</dt><dd id="cash-warning-threshold"></dd><dt>Shortfall</dt><dd id="cash-warning-shortfall"></dd></dl>
@@ -753,7 +753,12 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <!-- Main Workspace -->
 <main class="max-w-[1520px] w-full mx-auto px-3 sm:px-6 py-4 sm:py-5 space-y-4 sm:space-y-5 flex-1">
 <!-- KPI Summary Strip -->
-<section id="sticky-kpi-strip" aria-label="Financial summary" class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-4 print-break-avoid">
+<section id="sticky-kpi-strip" aria-label="Financial summary" class="grid grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-4 print-break-avoid">
+<div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm">
+<span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500">Liquid Funds</span>
+<div class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums mt-1" id="kpi-liquid">—</div>
+<div class="text-[11px] sm:text-xs text-slate-500 mt-0.5" id="kpi-liquid-sub">Current spendable cash</div>
+</div>
 <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm">
 <span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Available Funds</span>
 <div class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums mt-1" id="kpi-inflow">—</div>
@@ -1371,6 +1376,13 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       document.getElementById("clear-filter-btn").classList.toggle("hidden", activeCatFilter === "ALL" && !subFilter);
 
       // Update KPI Cards
+      const liquidFunds = Object.entries(accountBalances(true)).filter(([id])=>liquid(id)).reduce((sum,[,value])=>sum+value,0);
+      const liquidEl = document.getElementById('kpi-liquid');
+      liquidEl.textContent = formatPHP(liquidFunds);
+      liquidEl.classList.toggle('text-teal-700', liquidFunds >= tightThreshold);
+      liquidEl.classList.toggle('text-amber-700', liquidFunds >= 0 && liquidFunds < tightThreshold);
+      liquidEl.classList.toggle('text-rose-700', liquidFunds < 0);
+      document.getElementById('kpi-liquid-sub').textContent = liquidFunds < tightThreshold ? 'Below cash threshold' : 'Current spendable cash';
       document.getElementById("kpi-inflow").textContent = formatPHP(totalInflow);
       document.getElementById("kpi-inflow-sub").textContent = `${inflowCount} inflows recorded`;
 
