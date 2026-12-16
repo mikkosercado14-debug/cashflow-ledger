@@ -670,7 +670,7 @@ body.dark #chart-card-4 .category-scroll { color-scheme:dark; --cat-track:#0f172
 </style>
 <style>#account-list .account-actions .account-lock-icon{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:24px;padding:3px 5px;vertical-align:middle} #account-list .account-lock-icon svg{display:block;flex:none}</style>
 <style id="chart-icons-v23">.chart-control-group .chart-zoom-button{width:30px;height:28px;padding:0!important;justify-content:center;align-items:center;flex-shrink:0}.chart-control-group .chart-zoom-button svg{display:block;flex-shrink:0}</style>
-<style id="liquid-funds-v26">
+<style id="liquid-funds-v27">
 #cash-warning-dialog{width:min(420px,calc(100% - 32px));max-height:90dvh;margin:auto;padding:22px;border:1px solid #cbd5e1;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 20px 70px #0005;font:inherit;box-sizing:border-box}
 body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#334155}
 #cash-warning-dialog::backdrop{background:rgba(2,6,23,.65)}
@@ -679,8 +679,14 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #cash-warning-dialog p{font-size:13px;margin:8px 0}#cash-warning-dialog dl{display:grid;grid-template-columns:1fr auto;gap:10px;padding:14px;border:1px solid #cbd5e1;border-radius:10px;margin:16px 0;font-size:13px}body.dark #cash-warning-dialog dl{border-color:#334155;background:#0f172a}#cash-warning-dialog dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}#cash-warning-shortfall{color:#b45309}body.dark #cash-warning-shortfall{color:#fbbf24}
 #cash-warning-dialog button{background:#e2e8f0;color:#334155;border:1px solid #cbd5e1;border-radius:7px;padding:8px 14px;font-size:13px;font-weight:400}body.dark #cash-warning-dialog button{background:#1e293b;color:#e2e8f0;border-color:#334155}
 </style>
-<style>.v25-date{font-size:11px;border:1px solid #94a3b8;border-radius:8px;padding:5px 7px;color:inherit}.v25-date input{background:transparent;color:inherit;max-width:125px}body.dark .v25-date{background:#1e293b;border-color:#475569;color:#e2e8f0;color-scheme:dark}</style></head>
-<body class="min-h-screen flex flex-col dark" data-build="liquid-funds-v26">
+<style>.v25-date{font-size:11px;border:1px solid #94a3b8;border-radius:8px;padding:5px 7px;color:inherit}.v25-date input{background:transparent;color:inherit;max-width:125px}body.dark .v25-date{background:#1e293b;border-color:#475569;color:#e2e8f0;color-scheme:dark}</style><style id="kpi-six-column-fix">
+@media screen and (min-width:1024px){
+#sticky-kpi-strip{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:auto!important;grid-auto-flow:column!important;gap:16px!important;}
+#sticky-kpi-strip>div{grid-column:auto!important;grid-row:1!important;min-width:0;}
+#sticky-kpi-strip input[type="range"]{min-width:0;max-width:100%;}
+}
+</style></head>
+<body class="min-h-screen flex flex-col dark" data-build="liquid-funds-v27">
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
 <dl><dt>Current cash</dt><dd id="cash-warning-balance"></dd><dt>Safety threshold</dt><dd id="cash-warning-threshold"></dd><dt>Shortfall</dt><dd id="cash-warning-shortfall"></dd></dl>
