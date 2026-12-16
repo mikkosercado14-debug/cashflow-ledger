@@ -761,7 +761,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 .minimized-chart-symbol svg{width:30px;height:30px;}
 }
 </style>
-<style id="mobile-card-focus-style">@media (max-width:1279px) and (pointer:coarse){#chart-card-1,#chart-card-2,#chart-card-3,#chart-card-4,#freeze-ledger-panel,#accounts-card,#freeze-alert-card{touch-action:manipulation}}</style><style id="mobile-ledger-v51">
+<style id="mobile-card-focus-style">@media (max-width:1279px) and (pointer:coarse){#chart-card-1,#chart-card-2,#chart-card-3,#chart-card-4,#freeze-ledger-panel,#accounts-card,#freeze-alert-card{touch-action:manipulation}}</style><style id="mobile-startup-v52">
 @media screen and (max-width:767px){
 #freeze-table-scroll{container-type:inline-size;scrollbar-gutter:auto!important}
 #freeze-table-scroll .desktop-ledger-table{width:calc(100cqw + 947px)!important;min-width:calc(100cqw + 947px)!important;max-width:none!important;table-layout:fixed!important}
@@ -786,7 +786,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 #freeze-table-scroll thead th:nth-child(11){background:#0f172a}
 }
 </style></head>
-<body class="min-h-screen flex flex-col dark" data-build="mobile-ledger-v51">
+<body class="min-h-screen flex flex-col dark" data-build="mobile-startup-v52">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
@@ -2792,9 +2792,11 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const folders = [];
       let initiallyFolded = false;
       try { initiallyFolded = localStorage.getItem("chart-fold-all") === "true"; } catch {}
+      const mobileStartup = matchMedia("(max-width:767px), (max-width:1279px) and (pointer:coarse)").matches;
+      if (mobileStartup) initiallyFolded = true;
       function foldAll(value) {
         folders.forEach(fold => fold(value));
-        try { localStorage.setItem("chart-fold-all", String(value)); } catch {}
+        if (!mobileStartup) { try { localStorage.setItem("chart-fold-all", String(value)); } catch {} }
       }
       charts.forEach(([id, title]) => {
         const card = document.getElementById(id);
