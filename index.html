@@ -670,7 +670,7 @@ body.dark #chart-card-4 .category-scroll { color-scheme:dark; --cat-track:#0f172
 </style>
 <style>#account-list .account-actions .account-lock-icon{display:inline-flex;align-items:center;justify-content:center;min-width:26px;min-height:24px;padding:3px 5px;vertical-align:middle} #account-list .account-lock-icon svg{display:block;flex:none}</style>
 <style id="chart-icons-v23">.chart-control-group .chart-zoom-button{width:30px;height:28px;padding:0!important;justify-content:center;align-items:center;flex-shrink:0}.chart-control-group .chart-zoom-button svg{display:block;flex-shrink:0}</style>
-<style id="liquid-funds-v27">
+<style id="performance-v28">
 #cash-warning-dialog{width:min(420px,calc(100% - 32px));max-height:90dvh;margin:auto;padding:22px;border:1px solid #cbd5e1;border-radius:16px;background:#fff;color:#0f172a;box-shadow:0 20px 70px #0005;font:inherit;box-sizing:border-box}
 body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#334155}
 #cash-warning-dialog::backdrop{background:rgba(2,6,23,.65)}
@@ -686,7 +686,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #sticky-kpi-strip input[type="range"]{min-width:0;max-width:100%;}
 }
 </style></head>
-<body class="min-h-screen flex flex-col dark" data-build="liquid-funds-v27">
+<body class="min-h-screen flex flex-col dark" data-build="performance-v28">
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
 <dl><dt>Current cash</dt><dd id="cash-warning-balance"></dd><dt>Safety threshold</dt><dd id="cash-warning-threshold"></dd><dt>Shortfall</dt><dd id="cash-warning-shortfall"></dd></dl>
@@ -1209,6 +1209,8 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     function accountType(id){return accounts.find(a=>a.id===id)?.type||'asset';}
     function accountName(id){return accounts.find(a=>a.id===id)?.name||'Unassigned';}
     function accountOptions(id,filter=false){return (filter?'<option value="ALL">All accounts</option>':'')+'<option value="">Unassigned</option>'+accounts.filter(a=>!a.archived||a.id===id||filter).map(a=>`<option value="${escapeHtml(a.id)}" ${a.id===id?'selected':''}>${escapeHtml(a.name)}</option>`).join('');}
+    function compactAccountOption(id){return `<option value="${escapeHtml(id)}">${escapeHtml(accountName(id))}</option>`;}
+    function expandLedgerAccount(el){if(el.dataset.expanded)return;const id=el.value;el.innerHTML=accountOptions(id);el.value=id;el.dataset.expanded='1';}
     function accountClass(id){const a=accounts.find(x=>x.id===id);if(!a)return 'liquid';if(a.excludeFromPersonalAssets)return 'excluded';if(a.type==='liability')return 'liability';if(['liquid','savings','restricted','investment'].includes(a.assetClass))return a.assetClass;const n=a.name.toLowerCase();if(/lim residence/.test(n))return 'excluded';if(/capcon|afpfc|time deposit|gift check/.test(n))return 'restricted';if(/firstmetrosec|manulife|gfund/.test(n))return 'investment';if(/afpslai savings|acdi savings|personal goals/.test(n))return 'savings';return 'liquid';}
     function liquid(id){return accountClass(id)==='liquid';}
     function personal(id){return accountClass(id)!=='excluded';}
@@ -1492,7 +1494,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
               </div>
             </td>
             <td class="time-column py-1 px-1"><input type="time" aria-label="Transaction time" value="${escapeHtml(r.time || "")}" onchange="updateField(${r.id}, 'time', this.value)" class="cell-input text-[11px]" /></td>
-            <td class="py-1 px-1">${r.toAccount?escapeHtml(accountName(r.account)+" → "+accountName(r.toAccount)):`<select class="cell-input" onchange="updateField(${r.id}, 'account', this.value)">${accountOptions(r.account||'')}</select>`}</td><td class="py-1 px-1">
+            <td class="py-1 px-1">${r.toAccount?escapeHtml(accountName(r.account)+" → "+accountName(r.toAccount)):`<select class="cell-input" onfocus="expandLedgerAccount(this)" onchange="updateField(${r.id}, 'account', this.value)">${compactAccountOption(r.account||'')}</select>`}</td><td class="py-1 px-1">
               <input type="text" value="${escapeHtml(r.category)}" title="${escapeHtml(r.category)}" onchange="updateField(${r.id}, 'category', this.value)" class="cell-input text-[11px] font-semibold text-slate-800" />
             </td>
             <td class="py-1 px-1">
@@ -1526,81 +1528,6 @@ const THEME_KEY = "ph_cashflow_theme_v1";
               </button>
             </td>
           </tr>
-        `;
-      }).join("");
-
-      // 2) Render Mobile Phone Zero-Horizontal-Scroll Card Rows (< md)
-      const mobileList = document.getElementById("ledger-mobile-list");
-      mobileList.innerHTML = visibleRows.map(r => {
-        const isDeficit = r.balance < 0;
-        const isTight = !isDeficit && r.balance < tightThreshold;
-        const cardBg = isDeficit
-          ? "bg-rose-50/75"
-          : isTight
-          ? "bg-amber-50/70"
-          : "bg-white";
-
-        const balBadge = isDeficit
-          ? "bg-rose-600 text-white"
-          : isTight
-          ? "bg-amber-200 text-amber-950"
-          : "bg-slate-900 text-white";
-
-        return `
-          <div class="p-3 ${cardBg} space-y-2">
-            <label class="no-print flex items-center gap-2 text-xs"><input type="checkbox" class="bulk-check" data-id="${escapeHtml(String(r.id))}" onchange="bulkToggle(this)"> Select transaction</label>
-            <!-- Row 1: Date + Status + Running Balance Pill + Delete -->
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <div class="relative inline-flex items-center text-xs font-semibold text-slate-800 bg-white/80 border border-slate-200 rounded-lg px-2.5 py-1 tabular-nums cursor-pointer" onclick="const inp = this.querySelector('input'); if(inp.showPicker) { try { inp.showPicker(); } catch(e) { inp.focus(); } } else { inp.focus(); }">
-                  <span class="pointer-events-none select-none">${formatTableDate(r.date)}</span>
-                  <input type="date" value="${r.date}" onchange="updateField(${r.id}, 'date', this.value)" aria-label="Transaction Date" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
-                </div>
-                <select onchange="updateField(${r.id}, 'status', this.value)" class="text-[11px] font-semibold rounded-lg px-2 py-1 border cursor-pointer focus:outline-none ${statusBadgeStyles[r.status] || statusBadgeStyles.Scheduled}">
-                  <option value="Received" ${r.status === "Received" ? "selected" : ""}>Received</option>
-                  <option value="Paid" ${r.status === "Paid" ? "selected" : ""}>Paid</option>
-                  <option value="Pending" ${r.status === "Pending" ? "selected" : ""}>Pending</option>
-                  <option value="Scheduled" ${r.status === "Scheduled" ? "selected" : ""}>Scheduled</option>
-                </select>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold tabular-nums ${balBadge}" title="Running Balance">
-                  ${formatPHP(r.balance)}
-                </span>
-                <button onclick="deleteRow(${r.id})" title="Delete entry" class="no-print p-1.5 text-slate-400 hover:text-rose-600 rounded-lg hover:bg-rose-50 transition cursor-pointer">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
-                </button>
-              </div>
-            </div>
-
-            <!-- Row 2: Category & Full Description -->
-            <div class="grid grid-cols-12 gap-1.5">
-              <div class="col-span-5">
-                <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Category</label>
-                <input type="text" value="${escapeHtml(r.category)}" onchange="updateField(${r.id}, 'category', this.value)" class="w-full text-xs font-bold text-slate-800 bg-white/70 border border-slate-200/80 rounded-lg px-2 py-1 focus:outline-none focus:border-teal-600" />
-              </div>
-              <div class="col-span-7">
-                <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Description</label>
-                <input type="text" value="${escapeHtml(r.desc)}" onchange="updateField(${r.id}, 'desc', this.value)" class="w-full text-xs text-slate-700 bg-white/70 border border-slate-200/80 rounded-lg px-2 py-1 focus:outline-none focus:border-teal-600" />
-              </div>
-            </div>
-
-            <!-- Row 3: Inflow (+), Outflow (-), Notes -->
-            <div class="grid grid-cols-12 gap-1.5">
-              <div class="col-span-4">
-                <label class="block text-[9.5px] font-bold uppercase tracking-wider text-teal-700">Inflow (+)</label>
-                <input type="number" min="0" step="any" value="${r.inflow || ""}" placeholder="—" onchange="updateAmount(${r.id}, 'inflow', this.value)" class="w-full text-xs font-bold text-teal-700 bg-white/70 border border-slate-200/80 rounded-lg px-2 py-1 tabular-nums focus:outline-none focus:border-teal-600" />
-              </div>
-              <div class="col-span-4">
-                <label class="block text-[9.5px] font-bold uppercase tracking-wider text-rose-700">Outflow (-)</label>
-                <input type="number" min="0" step="any" value="${r.outflow || ""}" placeholder="—" onchange="updateAmount(${r.id}, 'outflow', this.value)" class="w-full text-xs font-bold text-rose-700 bg-white/70 border border-slate-200/80 rounded-lg px-2 py-1 tabular-nums focus:outline-none focus:border-teal-600" />
-              </div>
-              <div class="col-span-4">
-                <label class="block text-[9.5px] font-bold uppercase tracking-wider text-slate-400">Notes</label>
-                <input type="text" value="${escapeHtml(r.note || "")}" placeholder="Add note..." onchange="updateField(${r.id}, 'note', this.value)" class="w-full text-xs text-slate-600 bg-white/70 border border-slate-200/80 rounded-lg px-2 py-1 focus:outline-none focus:border-teal-600" />
-              </div>
-            </div>
-          </div>
         `;
       }).join("");
 
@@ -1776,25 +1703,16 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         }
       });
 
-      // Data Dots + Interactive Hover Targets
-      let dotsHtml = "";
-      rows.forEach((r, i) => {
-        const x = getX(i);
-        const y = getY(r.balance);
-        const isTight = r.balance < tightThreshold;
-        const fill = r.balance < 0 ? "#be123c" : isTight ? "#d97706" : r.inflow > 0 ? "#0f766e" : "#be123c";
-        const radius = isTight || i === rows.length - 1 ? 4.2 : 3.2;
-
-        dotsHtml += `
-          <g class="cursor-pointer"
-             onmouseenter="showChartTooltip(evt, ${i})"
-             onmouseleave="hideChartTooltip()">
-            <circle cx="${x}" cy="${y}" r="10" fill="transparent"/>
-            <circle cx="${x}" cy="${y}" r="${radius}" fill="${fill}" stroke="${dotStroke}" stroke-width="1.3"/>
-          </g>
-        `;
+      // Keep the full trajectory; combine markers into a few SVG paths.
+      const markerPaths = {};
+      rows.forEach((r,i)=>{
+        const x=getX(i).toFixed(1),y=getY(r.balance).toFixed(1);
+        const fill=r.balance<0?'#be123c':r.balance<tightThreshold?'#d97706':r.inflow>0?'#0f766e':'#be123c';
+        const radius=r.balance<tightThreshold||i===rows.length-1?4.2:3.2;
+        const key=fill+'|'+radius;
+        (markerPaths[key]??=[]).push(`M${x} ${y}h0.01`);
       });
-
+      const dotsHtml=Object.entries(markerPaths).map(([key,paths])=>{const [fill,radius]=key.split('|');return `<path d="${paths.join(' ')}" fill="none" stroke="${fill}" stroke-width="${2*Number(radius)}" stroke-linecap="round" pointer-events="none"/>`;}).join('');
       // Highlight Lowest & Final Labels
       const lowestIdx = rows.reduce((minI, r, i, arr) => r.balance < arr[minI].balance ? i : minI, 0);
       const lowRow = rows[lowestIdx];
@@ -1825,6 +1743,8 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         ${annotations}
       `;
       window._computedRows = rows;
+      svg.onpointermove = evt => {const matrix=svg.getScreenCTM();if(!matrix)return;const point=svg.createSVGPoint();point.x=evt.clientX;point.y=evt.clientY;const x=point.matrixTransform(matrix.inverse()).x;if(x<padL||x>W-padR){hideChartTooltip();return;}const i=Math.max(0,Math.min(rows.length-1,Math.round((x-padL)/plotW*(rows.length-1))));showChartTooltip(evt,i);};
+      svg.onpointerleave=hideChartTooltip;
     }
 
     function showChartTooltip(evt, idx) {
@@ -2664,8 +2584,8 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("zoom-modal-open");
-      if (cardId === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(computeLedger().rows); }
-      requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+      if (cardId === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(window._computedRows || computeLedger().rows); }
+
     }
     function closeChartZoom() {
       const modal = document.getElementById("chart-zoom-modal");
@@ -2673,7 +2593,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       if (monthlyZoomPlaceholder && activeZoomClone) {
         activeZoomClone.classList.remove("chart-zoomed-card");
         monthlyZoomPlaceholder.replaceWith(activeZoomClone);
-        if (activeZoomClone.id === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(computeLedger().rows); }
+        if (activeZoomClone.id === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(window._computedRows || computeLedger().rows); }
         monthlyZoomPlaceholder = null;
       }
       if (content) content.replaceChildren();
@@ -2739,7 +2659,7 @@ document.getElementById('amount-calc-open').onclick=()=>{v.value=amount.value;er
 </script><script id="freeze-ledger-script">
 (()=>{const controls=document.getElementById('freeze-ledger-controls'),toggle=document.getElementById('freeze-form-toggle'),bar=document.getElementById('bulk-status-bar'),slot=document.getElementById('freeze-mobile-alert-slot'),alerts=document.getElementById('freeze-alert-card'),sidebar=document.getElementById('freeze-sidebar'),header=document.querySelector('body > header'),kpi=document.getElementById('sticky-kpi-strip'),root=document.documentElement,wide=matchMedia('(min-width:1280px)');
 function fold(v){controls.classList.toggle('form-folded',v);toggle.title=v?'Show transaction form':'Hide transaction form';toggle.setAttribute('aria-label',toggle.title);toggle.setAttribute('aria-expanded',String(!v));measure()}
-function measure(){const h=window.innerHeight,top=header.offsetHeight+kpi.offsetHeight+12;root.style.setProperty('--freeze-top',top+'px');root.style.setProperty('--freeze-sidebar-height',Math.max(160,h-top-12)+'px');root.style.setProperty('--freeze-panel-height',Math.max(controls.offsetHeight+bar.offsetHeight+slot.offsetHeight+180,h-top-24)+'px');root.style.setProperty('--freeze-alert-height',Math.max(100,Math.min(350,h-top-110))+'px');root.style.setProperty('--freeze-table-height',Math.max(180,h-top-controls.offsetHeight-bar.offsetHeight-slot.offsetHeight-24)+'px')}
+let measureFrame=0;function measure(){if(measureFrame)return;measureFrame=requestAnimationFrame(()=>{measureFrame=0;const h=window.innerHeight,top=header.offsetHeight+kpi.offsetHeight+12;root.style.setProperty('--freeze-top',top+'px');root.style.setProperty('--freeze-sidebar-height',Math.max(160,h-top-12)+'px');root.style.setProperty('--freeze-panel-height',Math.max(controls.offsetHeight+bar.offsetHeight+slot.offsetHeight+180,h-top-24)+'px');root.style.setProperty('--freeze-alert-height',Math.max(100,Math.min(350,h-top-110))+'px');root.style.setProperty('--freeze-table-height',Math.max(180,h-top-controls.offsetHeight-bar.offsetHeight-slot.offsetHeight-24)+'px')})}
 function layout(){if(wide.matches){if(alerts.parentNode!==sidebar)sidebar.insertBefore(alerts,document.getElementById("accounts-card").nextSibling)}else if(alerts.parentNode!==sidebar)sidebar.insertBefore(alerts,document.getElementById("accounts-card").nextSibling);measure()}
 toggle.addEventListener('click',()=>fold(!controls.classList.contains('form-folded')));layout();if(!wide.matches)fold(true);wide.addEventListener('change',layout);window.addEventListener('resize',measure);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(measure);[controls,bar,slot,header,kpi].forEach(e=>observer.observe(e))}
 })();</script><script id="mobile-compact-script">(()=>{const c=document.getElementById('freeze-ledger-controls'),b=document.getElementById('mobile-filter-toggle');b.addEventListener('click',()=>{const open=c.classList.toggle('filters-open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide filters':'Filters';});})();</script><aside id="update-panel" hidden role="status" style="position:fixed;bottom:80px;left:12px;z-index:100;max-width:calc(100vw - 24px);width:320px;padding:16px;border:1px solid #94a3b8;border-radius:14px;background:#fff;color:#0f172a;box-shadow:0 8px 24px #0003"><strong>New version available</strong><p id="update-detail" style="font-size:12px;overflow-wrap:anywhere;margin:8px 0"></p><button id="update-later" type="button" style="padding:8px 14px;border:1px solid #94a3b8;border-radius:8px">Later</button> <button id="update-now" type="button" style="padding:8px 14px;background:#465b32;color:white;border-radius:8px">Update now</button></aside><style>body.dark #update-panel{background:#1e293b;color:#e2e8f0;border-color:#475569}#update-panel[hidden]{display:none!important}</style><script id="update-manager">(()=>{
