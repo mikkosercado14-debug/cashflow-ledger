@@ -686,8 +686,50 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #sticky-kpi-strip input[type="range"]{min-width:0;max-width:100%;}
 }
 </style><style>.analytics-year{margin-top:4px;max-width:100%}body.dark .analytics-year{background:#1e293b;color:#e2e8f0;border-color:#475569}</style>
-</head>
-<body class="min-h-screen flex flex-col dark" data-build="today-jump-v31">
+<style>#chart-zoom-content .chart-zoomed-card .analytics-year,#chart-zoom-content #pie-month-select{display:inline-block!important;max-width:100%;font-size:14px}#chart-zoom-content #monthly-pie-stats{flex-shrink:0}#chart-zoom-content #sankey-container{min-height:70vh}#chart-zoom-content #monthly-pie-svg,#chart-zoom-content #sankey-svg{width:100%;max-height:68vh!important}</style><style>
+#account-editor{margin:auto;width:min(460px,calc(100% - 32px));max-height:90dvh;overflow:auto;padding:22px;border:1px solid #cbd5e1;border-radius:16px;background:white;color:#0f172a;box-shadow:0 20px 70px #0005;box-sizing:border-box}#account-editor::backdrop{background:#020617aa}body.dark #account-editor{background:#111827;color:#e2e8f0;border-color:#334155}#account-editor h2{font-size:16px;font-weight:700}#account-editor label{display:grid;gap:5px;font-size:12px;margin:12px 0}#account-editor input,#account-editor select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;color:inherit}body.dark #account-editor input,body.dark #account-editor select{background:#0f172a;border-color:#334155}#account-editor input[type=color]{height:38px;padding:4px}#account-editor .ae-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border:1px solid #64748b55;border-radius:9px;margin:14px 0;font-size:12px}#account-editor .ae-summary strong{display:block;font-size:17px}#account-editor .ae-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}#account-editor button{padding:8px 15px;border-radius:7px;background:#e2e8f0;color:#334155;font-size:13px}body.dark #account-editor button{background:#1e293b;color:#e2e8f0}#account-editor button[type=submit]{background:#465b32;color:white}#account-editor small{font-size:11px;color:#94a3b8}#account-editor [hidden]{display:none!important}
+</style><style id="hidden-card-scrollbars-v35">
+@media screen {
+ #chart-card-4 .category-scroll, #accounts-card #account-list.account-grid, #accounts-card #account-list.account-grid > div, #freeze-alert-card #tight-windows-list, #freeze-sidebar { scrollbar-width:none!important; scrollbar-gutter:auto!important; -ms-overflow-style:none; }
+ #chart-card-4 .category-scroll::-webkit-scrollbar, #accounts-card #account-list.account-grid::-webkit-scrollbar, #accounts-card #account-list.account-grid > div::-webkit-scrollbar, #freeze-alert-card #tight-windows-list::-webkit-scrollbar, #freeze-sidebar::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
+}
+</style>
+<style>@media screen{#bulk-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;min-height:28px;background:#465b32;color:#fff;border:1px solid #657746;border-radius:7px;font-size:11px;white-space:nowrap}#bulk-toggle:hover{background:#657746}#bulk-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}#bulk-status-bar.bulk-folded{display:none!important}}</style><style>@media screen{.ledger-title-row{flex-wrap:wrap}#freeze-form-toggle{width:auto;padding:4px 8px;gap:5px;font-size:11px;white-space:nowrap}#bulk-toggle{height:28px;flex:none}}</style><style id="bulk-default-v42-layout">
+#accounts-card{padding:10px!important;display:flex;flex-direction:column;gap:4px!important}
+#accounts-card>*{margin:0!important;flex-shrink:0}
+#accounts-card #account-summary{padding:5px 6px;font-size:10px;line-height:1.25}
+#accounts-card #account-list.account-grid{gap:4px;padding:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:84px;max-height:172px;min-height:172px;overflow-y:auto;align-content:start}
+#accounts-card #account-list.account-grid>div{padding:4px 5px!important;font-size:10px;line-height:1.2;overflow:auto;min-width:0;border-inline-start-width:3px!important}
+#account-list .account-compact-actions{display:flex;align-items:center;flex-wrap:wrap;gap:2px;margin-top:3px}
+#account-list .account-compact-actions button{font-size:9px!important;padding:1px 3px!important;line-height:1.15!important;min-height:16px;border-radius:4px}
+#account-list .account-compact-actions .account-lock-icon{min-width:17px;min-height:16px;padding:1px 2px!important}
+#account-list .account-compact-actions svg{width:11px;height:11px}
+#account-list .account-compact-actions .account-color-control{margin:0;display:inline-flex;align-items:center}
+#account-list .account-compact-actions input{width:17px;height:16px;padding:0}
+#accounts-card .account-toolbar{display:flex;flex-wrap:wrap;gap:4px}
+#accounts-card .account-toolbar>button{font-size:10px!important;padding:3px 6px!important;margin:0!important;line-height:1.2!important}
+#accounts-card>p{font-size:9px!important;line-height:1.15!important}
+@media(min-width:1280px){#accounts-card>#account-list.account-grid{min-height:0;grid-auto-rows:calc((100% - 4px)/2);max-height:none!important;flex:1 1 0}}
+</style>
+<style id="account-space-layout">
+#accounts-card #account-list.account-grid>div{display:flex;flex-direction:column;justify-content:space-between;padding:5px 6px!important;font-size:10px;line-height:1.2;gap:2px}
+#account-list .account-mini-title{font-size:11px;line-height:1.2}
+#account-list .account-mini-balances{display:flex;flex-direction:column;gap:1px;font-size:10px;line-height:1.2}
+#account-list .account-mini-balances strong{font-size:12px;font-weight:700}
+#account-list .account-compact-actions{margin-top:auto;gap:3px}
+#account-list .account-compact-actions button{font-size:10px!important;min-height:19px;padding:2px 4px!important}
+#account-list .account-compact-actions .account-lock-icon{min-height:19px;min-width:19px}
+#account-list .account-compact-actions input{height:19px;width:19px}
+@media(max-width:1279px){#accounts-card #account-list.account-grid{grid-auto-rows:104px;min-height:212px;max-height:212px}}
+</style><style id="bulk-default-v42-fill">
+@media screen and (min-width:1280px){
+ #analytics-grid > #chart-card-3:not(.chart-minimized) #sankey-container{flex:1 1 0;min-height:0!important;position:relative;}
+ body > main #analytics-grid > #chart-card-3:not(.chart-minimized) #sankey-svg{position:absolute;inset:0;width:100%;height:100%!important;min-height:0;max-height:none;}
+ #analytics-grid > #chart-card-4:not(.chart-minimized) .category-scroll{flex:1 1 0;min-height:0;max-height:none;contain:size;overflow-y:auto;}
+}
+</style></head>
+<body class="min-h-screen flex flex-col dark" data-build="bulk-default-v42">
+<dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
 <dl><dt>Current cash</dt><dd id="cash-warning-balance"></dd><dt>Safety threshold</dt><dd id="cash-warning-threshold"></dd><dt>Shortfall</dt><dd id="cash-warning-shortfall"></dd></dl>
@@ -767,7 +809,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div class="text-[11px] sm:text-xs text-slate-500 mt-0.5" id="kpi-liquid-sub">Current spendable cash</div>
 </div>
 <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200 shadow-sm">
-<span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Available Funds</span>
+<span class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-slate-500">Total Available Funds</span><select id="kpi-year" aria-label="Financial summary year" onchange="renderKpiYear()" class="v25-date" style="float:right;padding:1px 3px;font-size:11px;max-width:65px"></select>
 <div class="text-lg sm:text-2xl font-extrabold text-teal-700 tabular-nums mt-1" id="kpi-inflow">—</div>
 <div class="text-[11px] sm:text-xs text-slate-500 mt-0.5" id="kpi-inflow-sub">—</div>
 </div>
@@ -894,7 +936,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div id="freeze-ledger-controls" class="p-3.5 sm:p-5 border-b border-slate-200 bg-slate-50/70 space-y-3">
 <div class="flex flex-wrap items-center justify-between gap-2">
 <div>
-<div class="ledger-title-row"><h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">5. Chronological Cashflow Ledger</h2><button type="button" id="freeze-form-toggle" aria-controls="add-transaction-form" aria-expanded="true" aria-label="Hide transaction form" title="Hide transaction form"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+<div class="ledger-title-row"><h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">5. Chronological Cashflow Ledger</h2><button type="button" id="freeze-form-toggle" aria-controls="add-transaction-form" aria-expanded="true" aria-label="Hide transaction form" title="Hide transaction form"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Transactions</span></button><button type="button" id="bulk-toggle" class="no-print" aria-controls="bulk-status-bar" aria-expanded="false" title="Show bulk selection" aria-label="Show bulk selection"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Bulk selection</span></button></div>
 <p class="text-[11px] sm:text-xs text-slate-500">Tap or click any field to edit inline. Dates auto-sort &amp; recalculate every balance below.</p>
 </div>
 <div id="mobile-ledger-filters" class="no-print flex flex-wrap items-center gap-2 w-full sm:w-auto"><label class="v25-date">Year <select id="ledger-year" onchange="window._ledgerJump=true;document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()"></select></label><button type="button" class="v25-date" onclick="jumpLedgerToday()">Today</button><label class="v25-date">From <input type="date" id="filter-from" onchange="renderAll()"></label><label class="v25-date">To <input type="date" id="filter-to" onchange="renderAll()"></label><button type="button" class="v25-date" onclick="document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">All dates</button>
@@ -962,7 +1004,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
               </button>
 </form>
 </div>
-<div id="bulk-status-bar" class="no-print flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50">
+<div id="bulk-status-bar" class="bulk-folded no-print flex flex-wrap items-center gap-2 p-3 border-b border-slate-200 bg-slate-50">
 <label class="flex items-center gap-2 text-xs font-semibold"><input type="checkbox" id="bulk-all" onchange="bulkSelectAll(this.checked)"> Select All Filtered</label>
 <span id="bulk-count" class="text-xs text-slate-500" aria-live="polite"></span>
 <select id="bulk-status" aria-label="New status" class="text-xs rounded-lg border border-slate-300 bg-white px-2 py-2"><option value="">Choose status</option><option>Paid</option><option>Received</option><option>Pending</option><option>Scheduled</option></select>
@@ -1212,21 +1254,25 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     function accountOptions(id,filter=false){return (filter?'<option value="ALL">All accounts</option>':'')+'<option value="">Unassigned</option>'+accounts.filter(a=>!a.archived||a.id===id||filter).map(a=>`<option value="${escapeHtml(a.id)}" ${a.id===id?'selected':''}>${escapeHtml(a.name)}</option>`).join('');}
     function compactAccountOption(id){return `<option value="${escapeHtml(id)}">${escapeHtml(accountName(id))}</option>`;}
     function expandLedgerAccount(el){if(el.dataset.expanded)return;const id=el.value;el.innerHTML=accountOptions(id);el.value=id;el.dataset.expanded='1';}
-    function accountClass(id){const a=accounts.find(x=>x.id===id);if(!a)return 'liquid';if(a.excludeFromPersonalAssets)return 'excluded';if(a.type==='liability')return 'liability';if(['liquid','savings','restricted','investment'].includes(a.assetClass))return a.assetClass;const n=a.name.toLowerCase();if(/lim residence/.test(n))return 'excluded';if(/capcon|afpfc|time deposit|gift check/.test(n))return 'restricted';if(/firstmetrosec|manulife|gfund/.test(n))return 'investment';if(/afpslai savings|acdi savings|personal goals/.test(n))return 'savings';return 'liquid';}
+    function accountClass(id){const a=accounts.find(x=>x.id===id);if(!a)return 'liquid';if(a.excludeFromPersonalAssets)return 'excluded';if(a.type==='liability')return 'liability';if(['liquid','savings','restricted','investment','excluded'].includes(a.assetClass))return a.assetClass;const n=a.name.toLowerCase();if(/lim residence/.test(n))return 'excluded';if(/capcon|afpfc|time deposit|gift check/.test(n))return 'restricted';if(/firstmetrosec|manulife|gfund/.test(n))return 'investment';if(/afpslai savings|acdi savings|personal goals/.test(n))return 'savings';return 'liquid';}
     function liquid(id){return accountClass(id)==='liquid';}
     function personal(id){return accountClass(id)!=='excluded';}
     function cashDelta(tx){const i=Number(tx.inflow)||0,o=Number(tx.outflow)||0;const a=liquid(tx.account),b=liquid(tx.toAccount);if(tx.toAccount)return {inf:!a&&b?o:0,out:a&&!b?o:0};return a?{inf:i,out:o}:{inf:0,out:0};}
-    function classifyAccount(index){const a=accounts[index];if(!a||a.type==='liability')return;const c=prompt('Classification: liquid, savings, restricted, investment, excluded',accountClass(a.id));if(!['liquid','savings','restricted','investment','excluded'].includes(c))return;a.excludeFromPersonalAssets=c==='excluded';a.assetClass=c;saveData(true,true);renderAll();}
+    function classifyAccount(index){const a=accounts[index];if(a){editAccount(a.id);document.getElementById('ae-class').focus();}}
     function accountBalances(current=false){const b=Object.fromEntries(accounts.map(a=>[a.id,Number(a.opening)||0]));b['']=0;const now=new Date(),today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');for(const t of transactions){if(t.status==='Pending'||(current&&(t.date>today||!['Paid','Received'].includes(t.status))))continue;const a=t.account||'',i=Number(t.inflow)||0,o=Number(t.outflow)||0;const sign=accountType(a)==='asset'?1:-1;b[a]=(b[a]||0)+sign*(i-o);if(t.toAccount){const d=t.toAccount;b[d]=(b[d]||0)+(accountType(d)==='asset'?1:-1)*o;}}return b;}
-    function addAccount(){const name=prompt('Account name');if(!name?.trim())return;const type=prompt('Account type: asset or liability','asset');if(!['asset','liability'].includes(type))return;const raw=prompt('Opening balance (positive for outstanding debt)','0');if(raw===null||!Number.isFinite(Number(raw)))return;accounts.push({id:'a'+crypto.randomUUID(),name:name.trim(),type,opening:Number(raw),color:'#829b5c',locked:true});saveData(true,true);renderAll();}
-    function editAccount(id){const a=accounts.find(x=>x.id===id);const name=prompt('Account name',a.name);if(!name?.trim())return;const raw=prompt('Opening balance',a.opening);if(raw===null||!Number.isFinite(Number(raw)))return;a.name=name.trim();a.opening=Number(raw);saveData(true,true);renderAll();}
+    let editingAccountId=null;
+    function syncAccountEditor(){document.getElementById('ae-class-label').hidden=document.getElementById('ae-type').value==='liability';}
+    function addAccount(){openAccountEditor(null);}
+    function editAccount(id){const a=accounts.find(x=>x.id===id);if(a)openAccountEditor(a);}
+    function openAccountEditor(a){const el=id=>document.getElementById(id);editingAccountId=a?.id||null;el('ae-title').textContent=a?'Edit account':'Add account';el('ae-name').value=a?.name||'';el('ae-type').value=a?.type||'asset';el('ae-type').disabled=!!a;el('ae-class').value=a&&a.type!=='liability'?accountClass(a.id):'liquid';el('ae-opening').value=a?.opening??0;el('ae-color').value=accountColor(a||{});el('ae-summary').hidden=!a;el('ae-funds').hidden=!a||a.type!=='asset';el('ae-fund-amount').value='';el('ae-fund-desc').value='';if(a){el('ae-current').textContent=formatPHP(accountBalances(true)[a.id]||0);el('ae-projected').textContent=formatPHP(accountBalances()[a.id]||0);}syncAccountEditor();el('account-editor').showModal();el('ae-name').focus();}
+    function commitAccountEditor(event){event.preventDefault();const el=id=>document.getElementById(id),name=el('ae-name').value.trim(),opening=Number(el('ae-opening').value);const funds=Number(el('ae-fund-amount').value||0);if(!name||!Number.isFinite(opening)||!Number.isFinite(funds)||funds<0)return;let a=accounts.find(x=>x.id===editingAccountId);if(editingAccountId&&!a)return;if(!a){a={id:'a'+crypto.randomUUID(),type:el('ae-type').value,locked:true};accounts.push(a);}a.name=name;a.opening=opening;a.color=el('ae-color').value;if(a.type==='asset'){a.assetClass=el('ae-class').value;a.excludeFromPersonalAssets=a.assetClass==='excluded';}if(funds>0&&editingAccountId&&a.type==='asset'){const now=new Date(),date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');transactions.push({id:transactions.reduce((m,t)=>Math.max(m,t.id),0)+1,seq:transactions.reduce((m,t)=>Math.max(m,t.seq||0),0)+1,date,time,account:a.id,category:'Income',subcategory:'',desc:el('ae-fund-desc').value.trim()||'Funds added to '+a.name,status:'Received',inflow:Math.round(funds*100)/100,outflow:0,note:''});}el('account-editor').close();saveData(true,true);renderAll();}
     function archiveAccount(id){const a=accounts.find(x=>x.id===id);a.archived=!a.archived;saveData(true,true);renderAll();}
     function addTransfer(){const active=accounts.filter(a=>!a.archived);const choices=active.map((a,i)=>`${i+1}: ${a.name}`).join('\n');const from=active[Number(prompt('From account number:\n'+choices))-1],to=active[Number(prompt('To account number:\n'+choices))-1];if(!from||!to||from===to||from.type==='liability'&&to.type==='liability')return showToast('Choose two valid accounts',true);const amount=Number(prompt('Amount'));if(!(amount>0&&Number.isFinite(amount)))return;const date=prompt('Date (YYYY-MM-DD)',document.getElementById('add-date').value);if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const time=prompt('Time (HH:MM, optional)','');if(time===null||time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(time))return;transactions.push({id:transactions.reduce((m,t)=>Math.max(m,t.id),0)+1,seq:transactions.reduce((m,t)=>Math.max(m,t.seq||0),0)+1,date,time,account:from.id,toAccount:to.id,category:'Account movement',desc:from.name+' → '+to.name,status:'Scheduled',inflow:0,outflow:amount,note:''});saveData(true,true);renderAll();}
     function accountColor(a){return /^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:'#829b5c';}
     function setAccountColor(index,color){const a=accounts[index];if(!a||!/^#[0-9a-f]{6}$/i.test(color))return;a.color=color;saveData(true,true);renderAccounts();}
     function toggleAccountLock(index){const a=accounts[index];if(!a)return;a.locked=a.locked===false;saveData(true,true);renderAccounts();}
     function deleteAccount(index){const a=accounts[index];if(!a||a.locked!==false)return showToast('Unlock the account first',true);if(transactions.some(t=>t.account===a.id||t.toAccount===a.id))return showToast('Account has linked transactions. Reassign them or archive the account.',true);if(!confirm('Permanently delete '+a.name+'? Its opening balance will also be removed.'))return;accounts.splice(index,1);saveData(true,true);renderAll();}
-    function renderAccounts(){const cur=accountBalances(true),proj=accountBalances();const sum=(b,type)=>Object.entries(b).filter(([id])=>personal(id)&&accountType(id)===type).reduce((n,[id,v])=>n+v,0);document.getElementById('account-summary').textContent='Assets '+formatPHP(sum(cur,'asset'))+' / Liquid '+formatPHP(Object.entries(cur).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0))+' / Debt '+formatPHP(sum(cur,'liability'))+' | Projected cash '+formatPHP(Object.entries(proj).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0));const list=document.getElementById('account-list'),scroll=list.scrollTop;list.innerHTML=[{id:'',name:'Unassigned',type:'asset'},...accounts].map((a,index)=>`<div class="border rounded-lg p-2 text-xs" style="border-inline-start:4px solid ${accountColor(a)}"><span class="account-color-dot" style="background:${accountColor(a)}"></span><strong>${escapeHtml(a.name)}</strong> · ${accountClass(a.id)}${a.archived?' · archived':''}<div>Current ${formatPHP(cur[a.id]||0)} | Projected ${formatPHP(proj[a.id]||0)}</div>${liquid(a.id)&&proj[a.id]<tightThreshold?'<div class="text-amber-600">Below cash buffer</div>':''}${a.id?`<label class="account-color-control">Color <input type="color" aria-label="Account color" value="${accountColor(a)}" onchange="setAccountColor(${index-1},this.value)"></label> · <button onclick="editAccount('${a.id}')">Edit</button> · ${a.type==='asset'?`<button onclick="classifyAccount(${index-1})">Class</button> · `:''}<button onclick="archiveAccount('${a.id}')">${a.archived?'Restore':'Archive'}</button><div class="account-actions"><button type="button" onclick="toggleAccountLock(${index-1})" class="account-lock-icon" title="${a.locked===false?'Unlocked — click to lock':'Locked — click to unlock'}" aria-label="${a.locked===false?'Lock account':'Unlock account'}" aria-pressed="${a.locked!==false}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="${a.locked===false?'M8 11V7a4 4 0 0 1 8 0':'M8 11V7a4 4 0 0 1 8 0v4'}"/><path d="M12 15v2"/></svg></button><button type="button" class="account-delete" ${a.locked===false?'':'disabled'} onclick="deleteAccount(${index-1})">Delete</button></div>`:''}</div>`).join('');list.scrollTop=scroll;for(const id of ['add-account','filter-account']){const el=document.getElementById(id),old=el.value;el.innerHTML=accountOptions(old,id==='filter-account');if([...el.options].some(o=>o.value===old))el.value=old;else if(id==='filter-account')el.value='ALL';}}
+    function renderAccounts(){const cur=accountBalances(true),proj=accountBalances();const sum=(b,type)=>Object.entries(b).filter(([id])=>personal(id)&&accountType(id)===type).reduce((n,[id,v])=>n+v,0);document.getElementById('account-summary').textContent='Assets '+formatPHP(sum(cur,'asset'))+' / Liquid '+formatPHP(Object.entries(cur).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0))+' / Debt '+formatPHP(sum(cur,'liability'))+' | Projected cash '+formatPHP(Object.entries(proj).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0));const list=document.getElementById('account-list'),scroll=list.scrollTop;list.innerHTML=[{id:'',name:'Unassigned',type:'asset'},...accounts].map((a,index)=>`<div class="border rounded-lg p-2 text-xs" style="border-inline-start:4px solid ${accountColor(a)}"><div class="account-mini-title"><span class="account-color-dot" style="background:${accountColor(a)}"></span><strong>${escapeHtml(a.name)}</strong> · ${accountClass(a.id)}${a.archived?' · archived':''}</div><div class="account-mini-balances"><div>Current <strong>${formatPHP(cur[a.id]||0)}</strong></div><div>Projected <strong>${formatPHP(proj[a.id]||0)}</strong></div></div>${liquid(a.id)&&proj[a.id]<tightThreshold?'<div class="text-amber-600">Below cash buffer</div>':''}${a.id?`<div class="account-actions account-compact-actions"><label class="account-color-control" title="Account color"><input type="color" aria-label="Account color" value="${accountColor(a)}" onchange="setAccountColor(${index-1},this.value)"></label><button onclick="editAccount('${a.id}')">Edit</button>${a.type==='asset'?`<button onclick="classifyAccount(${index-1})">Class</button>`:''}<button onclick="archiveAccount('${a.id}')">${a.archived?'Restore':'Archive'}</button><button type="button" onclick="toggleAccountLock(${index-1})" class="account-lock-icon" title="${a.locked===false?'Unlocked — click to lock':'Locked — click to unlock'}" aria-label="${a.locked===false?'Lock account':'Unlock account'}" aria-pressed="${a.locked!==false}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="${a.locked===false?'M8 11V7a4 4 0 0 1 8 0':'M8 11V7a4 4 0 0 1 8 0v4'}"/><path d="M12 15v2"/></svg></button><button type="button" class="account-delete" ${a.locked===false?'':'disabled'} onclick="deleteAccount(${index-1})">Delete</button></div>`:''}</div>`).join('');list.scrollTop=scroll;for(const id of ['add-account','filter-account']){const el=document.getElementById(id),old=el.value;el.innerHTML=accountOptions(old,id==='filter-account');if([...el.options].some(o=>o.value===old))el.value=old;else if(id==='filter-account')el.value='ALL';}}
     function computeLedger() {
       transactions.sort((a, b) => {
         if (a.date !== b.date) return a.date.localeCompare(b.date);
@@ -1395,49 +1441,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       liquidEl.classList.toggle('text-amber-700', liquidFunds >= 0 && liquidFunds < tightThreshold);
       liquidEl.classList.toggle('text-rose-700', liquidFunds < 0);
       document.getElementById('kpi-liquid-sub').textContent = liquidFunds < tightThreshold ? 'Below cash threshold' : 'Current spendable cash';
-      document.getElementById("kpi-inflow").textContent = formatPHP(totalInflow);
-      document.getElementById("kpi-inflow-sub").textContent = `${inflowCount} inflows recorded`;
-
-      document.getElementById("kpi-outflow").textContent = formatPHP(totalOutflow);
-      const debtPct = totalInflow > 0 ? ((totalOutflow / totalInflow) * 100).toFixed(1) : "0.0";
-      document.getElementById("kpi-outflow-sub").textContent = `${debtPct}% of total funds`;
-
-      const surplusEl = document.getElementById("kpi-surplus");
-      surplusEl.textContent = formatPHP(endingBalance);
-      surplusEl.className = `text-lg sm:text-2xl font-extrabold tabular-nums mt-1 ${endingBalance < 0 ? "text-rose-700" : "text-slate-900"}`;
-      const retainPct = totalInflow > 0 ? ((endingBalance / totalInflow) * 100).toFixed(1) : "0.0";
-      document.getElementById("kpi-surplus-sub").textContent = endingBalance < 0
-        ? "Projected cash deficit!"
-        : `${retainPct}% retained cash`;
-
-      // Lowest Cash Point KPI
-      const lowestCard = document.getElementById("kpi-lowest-card");
-      const lowestBadge = document.getElementById("kpi-lowest-badge");
-      const lowestVal = document.getElementById("kpi-lowest");
-      const lowestSub = document.getElementById("kpi-lowest-sub");
-
-      lowestVal.textContent = formatPHP(lowest.balance);
-      lowestSub.textContent = lowest.date !== "-" ? `${formatShortDate(lowest.date)} (${lowest.category})` : "No data";
-
-      if (lowest.balance < 0) {
-        lowestCard.className = "bg-rose-50 rounded-2xl p-3.5 sm:p-4 border border-rose-300 shadow-sm";
-        lowestBadge.className = "px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-rose-600 text-white";
-        lowestBadge.textContent = "DEFICIT";
-        lowestVal.className = "text-lg sm:text-2xl font-extrabold text-rose-800 tabular-nums mt-1";
-        lowestSub.className = "text-[11px] sm:text-xs text-rose-700 mt-0.5 truncate";
-      } else if (lowest.balance < tightThreshold) {
-        lowestCard.className = "bg-amber-50/80 rounded-2xl p-3.5 sm:p-4 border border-amber-200 shadow-sm";
-        lowestBadge.className = "px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-amber-200 text-amber-900";
-        lowestBadge.textContent = "TIGHT";
-        lowestVal.className = "text-lg sm:text-2xl font-extrabold text-amber-900 tabular-nums mt-1";
-        lowestSub.className = "text-[11px] sm:text-xs text-amber-800 mt-0.5 truncate";
-      } else {
-        lowestCard.className = "bg-emerald-50/60 rounded-2xl p-3.5 sm:p-4 border border-emerald-200 shadow-sm";
-        lowestBadge.className = "px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-emerald-200 text-emerald-900";
-        lowestBadge.textContent = "HEALTHY";
-        lowestVal.className = "text-lg sm:text-2xl font-extrabold text-emerald-900 tabular-nums mt-1";
-        lowestSub.className = "text-[11px] sm:text-xs text-emerald-800 mt-0.5 truncate";
-      }
+      window._kpiRows = rows; renderKpiYear();
 
       // Count tight cash occurrences
       const todayLocal=new Date().toLocaleDateString('en-CA'); const tightRows = rows.filter(r => r.status==='Scheduled' && r.balance < tightThreshold);
@@ -1546,6 +1550,64 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       renderYearAnalytics();
     }
 
+    function renderKpiYear() {
+      const all=window._kpiRows||[], picker=document.getElementById('kpi-year');
+      const current=String(new Date().getFullYear()), years=[...new Set([current,...all.map(r=>r.date.slice(0,4))])].sort().reverse();
+      const year=years.includes(picker.value)?picker.value:current;
+      if([...picker.options].map(o=>o.value).join(',')!==years.join(',')) picker.replaceChildren(...years.map(y=>new Option(y,y)));
+      picker.value=year;
+      const rows=all.filter(r=>r.date.startsWith(year+'-'));
+      const totalInflow=rows.reduce((n,r)=>n+r.cashIn,0), totalOutflow=rows.reduce((n,r)=>n+r.cashOut,0), inflowCount=rows.filter(r=>r.cashIn>0).length;
+      const prior=all.filter(r=>r.date<year+'-01-01');
+      const opening=prior.length?prior[prior.length-1].balance:accounts.filter(a=>liquid(a.id)).reduce((n,a)=>n+(Number(a.opening)||0),0);
+      const endingBalance=opening+totalInflow-totalOutflow;
+      const lowest=rows.reduce((low,r)=>r.balance<low.balance?r:low,{balance:opening,date:year+'-01-01',category:'Opening balance'});
+      document.getElementById("kpi-inflow").textContent = formatPHP(totalInflow);
+      document.getElementById("kpi-inflow-sub").textContent = `${inflowCount} inflows recorded`;
+
+      document.getElementById("kpi-outflow").textContent = formatPHP(totalOutflow);
+      const debtPct = totalInflow > 0 ? ((totalOutflow / totalInflow) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpi-outflow-sub").textContent = `${debtPct}% of total funds`;
+
+      const surplusEl = document.getElementById("kpi-surplus");
+      surplusEl.textContent = formatPHP(endingBalance);
+      surplusEl.className = `text-lg sm:text-2xl font-extrabold tabular-nums mt-1 ${endingBalance < 0 ? "text-rose-700" : "text-slate-900"}`;
+      const retainPct = totalInflow > 0 ? ((endingBalance / totalInflow) * 100).toFixed(1) : "0.0";
+      document.getElementById("kpi-surplus-sub").textContent = endingBalance < 0
+        ? "Projected cash deficit!"
+        : `${retainPct}% retained cash`;
+
+      // Lowest Cash Point KPI
+      const lowestCard = document.getElementById("kpi-lowest-card");
+      const lowestBadge = document.getElementById("kpi-lowest-badge");
+      const lowestVal = document.getElementById("kpi-lowest");
+      const lowestSub = document.getElementById("kpi-lowest-sub");
+
+      lowestVal.textContent = formatPHP(lowest.balance);
+      lowestSub.textContent = lowest.date !== "-" ? `${formatShortDate(lowest.date)} (${lowest.category})` : "No data";
+
+      if (lowest.balance < 0) {
+        lowestCard.className = "bg-rose-50 rounded-2xl p-3.5 sm:p-4 border border-rose-300 shadow-sm";
+        lowestBadge.className = "px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-rose-600 text-white";
+        lowestBadge.textContent = "DEFICIT";
+        lowestVal.className = "text-lg sm:text-2xl font-extrabold text-rose-800 tabular-nums mt-1";
+        lowestSub.className = "text-[11px] sm:text-xs text-rose-700 mt-0.5 truncate";
+      } else if (lowest.balance < tightThreshold) {
+        lowestCard.className = "bg-amber-50/80 rounded-2xl p-3.5 sm:p-4 border border-amber-200 shadow-sm";
+        lowestBadge.className = "px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-amber-200 text-amber-900";
+        lowestBadge.textContent = "TIGHT";
+        lowestVal.className = "text-lg sm:text-2xl font-extrabold text-amber-900 tabular-nums mt-1";
+        lowestSub.className = "text-[11px] sm:text-xs text-amber-800 mt-0.5 truncate";
+      } else {
+        lowestCard.className = "bg-emerald-50/60 rounded-2xl p-3.5 sm:p-4 border border-emerald-200 shadow-sm";
+        lowestBadge.className = "px-1.5 py-0.5 rounded text-[9px] sm:text-[10px] font-bold bg-emerald-200 text-emerald-900";
+        lowestBadge.textContent = "HEALTHY";
+        lowestVal.className = "text-lg sm:text-2xl font-extrabold text-emerald-900 tabular-nums mt-1";
+        lowestSub.className = "text-[11px] sm:text-xs text-emerald-800 mt-0.5 truncate";
+      }
+
+      document.getElementById('kpi-surplus-sub').textContent=endingBalance<0?'Projected cash deficit!':'Includes carried balance';
+    }
     function changeAnalyticsYear(year) {
       window._analyticsYear = year;
       document.getElementById('pie-month-select').dataset.initialized = '';
@@ -2023,7 +2085,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     function renderSankeyChart(rows, totalInflow, endingBalance) {
       const svg = document.getElementById("sankey-svg");
       const W = 540;
-      const H = 240;
+      const H = 210;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
       if (totalInflow <= 0) {
@@ -2603,15 +2665,9 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const modal = document.getElementById("chart-zoom-modal");
       if (!card || !content || !modal) return;
       closeChartZoom();
-      if (cardId === "chart-card-2" || cardId === "chart-card-1" || cardId === "chart-card-4") {
-        monthlyZoomPlaceholder = document.createComment("chart original position");
-        card.before(monthlyZoomPlaceholder);
-        activeZoomClone = card;
-      } else {
-        activeZoomClone = card.cloneNode(true);
-        activeZoomClone.removeAttribute("id");
-        activeZoomClone.querySelectorAll(".chart-zoom-button").forEach(button => button.remove());
-      }
+      monthlyZoomPlaceholder = document.createComment("chart original position");
+      card.before(monthlyZoomPlaceholder);
+      activeZoomClone = card;
       activeZoomClone.classList.add("chart-zoomed-card");
       content.replaceChildren(activeZoomClone);
       document.getElementById("chart-zoom-title").textContent = title;
@@ -2619,6 +2675,12 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       modal.setAttribute("aria-hidden", "false");
       document.body.classList.add("zoom-modal-open");
       if (cardId === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(window._computedRows || computeLedger().rows); }
+      if (cardId === "chart-card-2") renderMonthlyPieChart(window._yearRows || []);
+      if (cardId === "chart-card-3") {
+        const rows = window._yearRows || [];
+        const inf = rows.reduce((n,r)=>n+r.inflow,0), out = rows.reduce((n,r)=>n+r.outflow,0);
+        renderSankeyChart(rows,inf,inf-out);
+      }
 
     }
     function closeChartZoom() {
@@ -2695,7 +2757,7 @@ document.getElementById('amount-calc-open').onclick=()=>{v.value=amount.value;er
 function fold(v){controls.classList.toggle('form-folded',v);toggle.title=v?'Show transaction form':'Hide transaction form';toggle.setAttribute('aria-label',toggle.title);toggle.setAttribute('aria-expanded',String(!v));measure()}
 let measureFrame=0;function measure(){if(measureFrame)return;measureFrame=requestAnimationFrame(()=>{measureFrame=0;const h=window.innerHeight,top=header.offsetHeight+kpi.offsetHeight+12;root.style.setProperty('--freeze-top',top+'px');root.style.setProperty('--freeze-sidebar-height',Math.max(160,h-top-12)+'px');root.style.setProperty('--freeze-panel-height',Math.max(controls.offsetHeight+bar.offsetHeight+slot.offsetHeight+180,h-top-24)+'px');root.style.setProperty('--freeze-alert-height',Math.max(100,Math.min(350,h-top-110))+'px');root.style.setProperty('--freeze-table-height',Math.max(180,h-top-controls.offsetHeight-bar.offsetHeight-slot.offsetHeight-24)+'px')})}
 function layout(){if(wide.matches){if(alerts.parentNode!==sidebar)sidebar.insertBefore(alerts,document.getElementById("accounts-card").nextSibling)}else if(alerts.parentNode!==sidebar)sidebar.insertBefore(alerts,document.getElementById("accounts-card").nextSibling);measure()}
-toggle.addEventListener('click',()=>fold(!controls.classList.contains('form-folded')));layout();if(!wide.matches)fold(true);wide.addEventListener('change',layout);window.addEventListener('resize',measure);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(measure);[controls,bar,slot,header,kpi].forEach(e=>observer.observe(e))}
+const bulkToggle=document.getElementById('bulk-toggle');bulkToggle.addEventListener('click',()=>{const folded=bar.classList.toggle('bulk-folded');bulkToggle.setAttribute('aria-expanded',String(!folded));bulkToggle.title=folded?'Show bulk selection':'Hide bulk selection';bulkToggle.setAttribute('aria-label',bulkToggle.title);measure()});toggle.addEventListener('click',()=>fold(!controls.classList.contains('form-folded')));layout();if(!wide.matches)fold(true);wide.addEventListener('change',layout);window.addEventListener('resize',measure);if(typeof ResizeObserver!=='undefined'){const observer=new ResizeObserver(measure);[controls,bar,slot,header,kpi].forEach(e=>observer.observe(e))}
 })();</script><script id="mobile-compact-script">(()=>{const c=document.getElementById('freeze-ledger-controls'),b=document.getElementById('mobile-filter-toggle');b.addEventListener('click',()=>{const open=c.classList.toggle('filters-open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'Hide filters':'Filters';});})();</script><aside id="update-panel" hidden role="status" style="position:fixed;bottom:80px;left:12px;z-index:100;max-width:calc(100vw - 24px);width:320px;padding:16px;border:1px solid #94a3b8;border-radius:14px;background:#fff;color:#0f172a;box-shadow:0 8px 24px #0003"><strong>New version available</strong><p id="update-detail" style="font-size:12px;overflow-wrap:anywhere;margin:8px 0"></p><button id="update-later" type="button" style="padding:8px 14px;border:1px solid #94a3b8;border-radius:8px">Later</button> <button id="update-now" type="button" style="padding:8px 14px;background:#465b32;color:white;border-radius:8px">Update now</button></aside><style>body.dark #update-panel{background:#1e293b;color:#e2e8f0;border-color:#475569}#update-panel[hidden]{display:none!important}</style><script id="update-manager">(()=>{
  const current=document.body.dataset.build;
  const status=document.getElementById('update-status'), button=document.getElementById('update-check');
