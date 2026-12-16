@@ -698,7 +698,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
  #chart-card-4 .category-scroll::-webkit-scrollbar, #accounts-card #account-list.account-grid::-webkit-scrollbar, #accounts-card #account-list.account-grid > div::-webkit-scrollbar, #freeze-alert-card #tight-windows-list::-webkit-scrollbar, #freeze-sidebar::-webkit-scrollbar { display:none!important; width:0!important; height:0!important; }
 }
 </style>
-<style>@media screen{#bulk-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;min-height:28px;background:#465b32;color:#fff;border:1px solid #657746;border-radius:7px;font-size:11px;white-space:nowrap}#bulk-toggle:hover{background:#657746}#bulk-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}#bulk-status-bar.bulk-folded{display:none!important}}</style><style>@media screen{.ledger-title-row{flex-wrap:wrap}#freeze-form-toggle{width:auto;padding:4px 8px;gap:5px;font-size:11px;white-space:nowrap}#bulk-toggle{height:28px;flex:none}}</style><style id="mobile-bulk-v49-layout">
+<style>@media screen{#bulk-toggle{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;min-height:28px;background:#465b32;color:#fff;border:1px solid #657746;border-radius:7px;font-size:11px;white-space:nowrap}#bulk-toggle:hover{background:#657746}#bulk-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}#bulk-status-bar.bulk-folded{display:none!important}}</style><style>@media screen{.ledger-title-row{flex-wrap:wrap}#freeze-form-toggle{width:auto;padding:4px 8px;gap:5px;font-size:11px;white-space:nowrap}#bulk-toggle{height:28px;flex:none}}</style><style id="mobile-focus-v50-layout">
 #accounts-card{padding:10px!important;display:flex;flex-direction:column;gap:4px!important}
 #accounts-card>*{margin:0!important;flex-shrink:0}
 #accounts-card #account-summary{padding:5px 6px;font-size:10px;line-height:1.25}
@@ -725,7 +725,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #account-list .account-compact-actions .account-lock-icon{min-height:19px;min-width:19px}
 #account-list .account-compact-actions input{height:19px;width:19px}
 @media(max-width:1279px){#accounts-card #account-list.account-grid{grid-auto-rows:104px;min-height:212px;max-height:212px}}
-</style><style id="mobile-bulk-v49-fill">
+</style><style id="mobile-focus-v50-fill">
 @media screen and (min-width:1280px){
  #analytics-grid > #chart-card-3:not(.chart-minimized) #sankey-container{flex:1 1 0;min-height:0!important;position:relative;}
  body > main #analytics-grid > #chart-card-3:not(.chart-minimized) #sankey-svg{position:absolute;inset:0;width:100%;height:100%!important;min-height:0;max-height:none;}
@@ -742,7 +742,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 #chart-zoom-content .asset-summary-secondary{font-size:12px;font-weight:500}
 #chart-zoom-content .asset-summary-label{font-size:0}#chart-zoom-content .asset-summary-label::after{content:'Total Assets';font-size:12px}
-</style><style id="mobile-bulk-v49-layout">
+</style><style id="mobile-focus-v50-layout">
 @media screen {
 #analytics-grid > .chart-minimized {height:72px!important;min-height:72px!important;max-height:72px!important;box-sizing:border-box;padding:12px 16px!important;display:flex!important;justify-content:center;align-self:stretch!important;overflow:hidden;}
 #analytics-grid > .chart-minimized > div:first-child {display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;align-items:center!important;gap:6px!important;margin:0!important;width:100%;}
@@ -761,8 +761,32 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 .minimized-chart-symbol svg{width:30px;height:30px;}
 }
 </style>
-</head>
-<body class="min-h-screen flex flex-col dark" data-build="mobile-bulk-v49">
+<style id="mobile-card-focus-style">@media (max-width:1279px) and (pointer:coarse){#chart-card-1,#chart-card-2,#chart-card-3,#chart-card-4,#freeze-ledger-panel,#accounts-card,#freeze-alert-card{touch-action:manipulation}}</style><style id="mobile-ledger-v51">
+@media screen and (max-width:767px){
+#freeze-table-scroll{container-type:inline-size;scrollbar-gutter:auto!important}
+#freeze-table-scroll .desktop-ledger-table{width:calc(100cqw + 947px)!important;min-width:calc(100cqw + 947px)!important;max-width:none!important;table-layout:fixed!important}
+#freeze-table-scroll .desktop-ledger-table thead th{padding-left:3px!important;padding-right:3px!important;letter-spacing:0;font-size:10px}
+#freeze-table-scroll .desktop-ledger-table td:nth-child(-n+4){padding-left:3px!important;padding-right:3px!important}
+#freeze-table-scroll .desktop-ledger-table td:nth-child(2) input,#freeze-table-scroll .desktop-ledger-table td:nth-child(3) input{padding-left:0!important;padding-right:0!important;min-width:0;width:100%}
+#freeze-table-scroll .desktop-ledger-table td.bulk-date-cell{width:auto!important}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(1){width:25cqw!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(2){width:23cqw!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(3){width:23cqw!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(4){width:29cqw!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(5){width:44px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(6){width:108px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(7){width:132px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(8){width:145px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(9){width:132px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(10){width:180px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(11){width:104px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(12){width:72px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll .desktop-ledger-table thead th:nth-child(13){width:30px!important;min-width:0!important;max-width:none!important;box-sizing:border-box}
+#freeze-table-scroll thead th:nth-child(4){background:#1e293b}
+#freeze-table-scroll thead th:nth-child(11){background:#0f172a}
+}
+</style></head>
+<body class="min-h-screen flex flex-col dark" data-build="mobile-ledger-v51">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
@@ -1440,6 +1464,29 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     function ledgerTodayDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
     function scrollLedgerDate(date){const sc=document.getElementById('freeze-table-scroll'), rows=Array.from(document.getElementById('ledger-tbody').rows);const tr=rows.find(r=>r.dataset.ledgerDate>=date)||rows[rows.length-1];if(!tr){sc.scrollTop=0;return;}const header=sc.querySelector('thead');const top=tr.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-(header?.offsetHeight||0)-sc.clientTop;sc.scrollTop=Math.max(0,top);}
     function jumpLedgerToday(){const defaults={'ledger-year':String(new Date().getFullYear()),'filter-from':'','filter-to':'','filter-category':'ALL','filter-account':'ALL','filter-subcategory':'','filter-status':'ALL','filter-description':''};let changed=false;for(const [id,value] of Object.entries(defaults)){const el=document.getElementById(id);if(el&&el.value!==value){el.value=value;changed=true;}}if(changed){window._ledgerJump=true;renderAll();}else scrollLedgerDate(ledgerTodayDate());}
+    const ledgerMobileMedia = matchMedia('(max-width:767px)');
+    const ledgerMobileOrder = [1,8,9,10,0,2,3,4,5,6,7,11,12];
+    const ledgerDesktopOrder = Array.from({length:13},(_,i)=>i);
+    let ledgerMobileLayout = false;
+    function syncLedgerColumnOrder(mobile=ledgerMobileMedia.matches){
+      if(mobile===ledgerMobileLayout)return;
+      const oldOrder=ledgerMobileLayout?ledgerMobileOrder:ledgerDesktopOrder;
+      const newOrder=mobile?ledgerMobileOrder:ledgerDesktopOrder;
+      const table=document.querySelector('#freeze-table-scroll table');
+      for(const row of table.rows){const cells=Array.from(row.cells);if(cells.length!==13)continue;const frag=document.createDocumentFragment();for(const i of newOrder)frag.append(cells[oldOrder.indexOf(i)]);row.append(frag);}
+      ledgerMobileLayout=mobile;
+      document.getElementById('freeze-table-scroll').scrollLeft=0;
+    }
+    function mobileLedgerRow(html){
+      if(!ledgerMobileLayout)return html;
+      const cells=html.match(/<td\b[\s\S]*?<\/td>/g);
+      if(!cells||cells.length!==13)return html;
+      return html.slice(0,html.indexOf(cells[0]))+ledgerMobileOrder.map(i=>cells[i]).join('')+html.slice(html.lastIndexOf('</td>')+5);
+    }
+    syncLedgerColumnOrder();
+    ledgerMobileMedia.addEventListener('change',()=>syncLedgerColumnOrder());
+    window.addEventListener('beforeprint',()=>syncLedgerColumnOrder(false));
+    window.addEventListener('afterprint',()=>syncLedgerColumnOrder());
     function renderAll() {
       checkCashWarning();
       refreshCategorySuggestions();
@@ -1528,7 +1575,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
           ? "text-amber-800 bg-amber-100/60"
           : "text-slate-900 bg-slate-50/70";
 
-        return `
+        return mobileLedgerRow(`
           <tr data-ledger-date="${escapeHtml(r.date)}" class="${rowBg} transition-colors">
             <td class="no-print bulk-select-cell"><input type="checkbox" class="bulk-check" data-id="${escapeHtml(String(r.id))}" aria-label="Select transaction" onchange="bulkToggle(this)"></td>
             <td class="py-1 px-1.5 bulk-date-cell">
@@ -1572,7 +1619,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
               </button>
             </td>
           </tr>
-        `;
+        `);
       }).join("");
 
       if(window._ledgerJump!==false){window._ledgerJump=false;requestAnimationFrame(()=>scrollLedgerDate(ledgerYear===cy||ledgerYear==='ALL'?ledgerTodayDate():''));}
@@ -2842,4 +2889,11 @@ const bulkToggle=document.getElementById('bulk-toggle');bulkToggle.addEventListe
  setTimeout(()=>check(),2000);setInterval(()=>{if(!document.hidden)check();},300000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
 })();
-</script><script>document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCashWarning();});setInterval(()=>{if(!document.hidden)checkCashWarning();},60000);</script><style>#quick-entry-dialog{margin:auto;width:min(580px,calc(100% - 24px));max-height:90dvh;overflow:auto;padding:18px;border:1px solid #cbd5e1;border-radius:16px;background:#fff;color:#0f172a;box-sizing:border-box}body.dark #quick-entry-dialog{background:#111827;color:#e2e8f0;border-color:#334155}#quick-entry-dialog::backdrop{background:#020617aa}#quick-entry-dialog #add-transaction-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}#quick-entry-dialog #add-transaction-form>div{grid-column:auto!important}#quick-entry-dialog #add-transaction-form>div:nth-of-type(9),#quick-entry-dialog #add-scheduled-transaction-btn{grid-column:1/-1!important}#quick-entry-dialog #add-transaction-form input:not([type=hidden]),#quick-entry-dialog select{min-height:38px;font-size:14px}#quick-entry-dialog #add-scheduled-transaction-btn{min-height:42px;background:#465b32;color:white}#quick-entry-dialog .quick-btn,#quick-entry-open{border:1px solid #64748b;border-radius:8px;padding:6px 10px;font-size:12px;background:#1e293b;color:#fff}#quick-entry-dialog .quick-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}#quick-entry-dialog .quick-status{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px}#quick-entry-message{font-size:12px;min-height:18px;margin-top:8px} @media(max-width:600px){#quick-entry-dialog{padding:12px}#quick-entry-dialog input:not([type=hidden]),#quick-entry-dialog select{font-size:16px!important}}</style><dialog id="quick-entry-dialog" aria-labelledby="quick-entry-title"><div class="quick-head"><h2 id="quick-entry-title" style="font-weight:700;font-size:16px">Quick transaction</h2><button type="button" class="quick-btn" id="quick-entry-close">Dashboard ×</button></div><p style="font-size:12px">Log your daily income or expense.</p><label class="quick-status">Status <select id="quick-entry-status" class="border rounded-lg px-2"><option value="completed">Paid / Received</option><option value="scheduled">Scheduled</option></select></label><div id="quick-entry-slot"></div><p id="quick-entry-message" role="status" aria-live="polite"></p></dialog><script>(()=>{const d=document.getElementById('quick-entry-dialog'),f=document.getElementById('add-transaction-form'),slot=document.getElementById('quick-entry-slot'),status=document.getElementById('quick-entry-status'),submit=document.getElementById('add-scheduled-transaction-btn'),msg=document.getElementById('quick-entry-message'),anchor=document.createComment('transaction form home');f.before(anchor);const b=document.createElement('button');b.type='button';b.id='quick-entry-open';b.textContent='+ Quick entry';document.getElementById('freeze-form-toggle').after(b);const sync=()=>{submit.textContent=status.value==='completed'?'+ Log transaction':'+ Add Scheduled Transaction(s)';};function open(){if(d.open)return;slot.append(f);status.value='completed';document.getElementById('add-date').value=ledgerTodayDate();msg.textContent='';sync();d.showModal();}status.addEventListener('change',sync);b.onclick=open;document.getElementById('quick-entry-close').onclick=()=>d.close();d.addEventListener('close',()=>{anchor.after(f);submit.textContent='+ Add Scheduled Transaction(s)';checkCashWarning();});try{open();}finally{window._quickEntryStartup=false;}})();</script></body></html>
+</script><script>document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkCashWarning();});setInterval(()=>{if(!document.hidden)checkCashWarning();},60000);</script><style>#quick-entry-dialog{margin:auto;width:min(580px,calc(100% - 24px));max-height:90dvh;overflow:auto;padding:18px;border:1px solid #cbd5e1;border-radius:16px;background:#fff;color:#0f172a;box-sizing:border-box}body.dark #quick-entry-dialog{background:#111827;color:#e2e8f0;border-color:#334155}#quick-entry-dialog::backdrop{background:#020617aa}#quick-entry-dialog #add-transaction-form{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important}#quick-entry-dialog #add-transaction-form>div{grid-column:auto!important}#quick-entry-dialog #add-transaction-form>div:nth-of-type(9),#quick-entry-dialog #add-scheduled-transaction-btn{grid-column:1/-1!important}#quick-entry-dialog #add-transaction-form input:not([type=hidden]),#quick-entry-dialog select{min-height:38px;font-size:14px}#quick-entry-dialog #add-scheduled-transaction-btn{min-height:42px;background:#465b32;color:white}#quick-entry-dialog .quick-btn,#quick-entry-open{border:1px solid #64748b;border-radius:8px;padding:6px 10px;font-size:12px;background:#1e293b;color:#fff}#quick-entry-dialog .quick-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}#quick-entry-dialog .quick-status{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:13px}#quick-entry-message{font-size:12px;min-height:18px;margin-top:8px} @media(max-width:600px){#quick-entry-dialog{padding:12px}#quick-entry-dialog input:not([type=hidden]),#quick-entry-dialog select{font-size:16px!important}}</style><dialog id="quick-entry-dialog" aria-labelledby="quick-entry-title"><div class="quick-head"><h2 id="quick-entry-title" style="font-weight:700;font-size:16px">Quick transaction</h2><button type="button" class="quick-btn" id="quick-entry-close">Dashboard ×</button></div><p style="font-size:12px">Log your daily income or expense.</p><label class="quick-status">Status <select id="quick-entry-status" class="border rounded-lg px-2"><option value="completed">Paid / Received</option><option value="scheduled">Scheduled</option></select></label><div id="quick-entry-slot"></div><p id="quick-entry-message" role="status" aria-live="polite"></p></dialog><script>(()=>{const d=document.getElementById('quick-entry-dialog'),f=document.getElementById('add-transaction-form'),slot=document.getElementById('quick-entry-slot'),status=document.getElementById('quick-entry-status'),submit=document.getElementById('add-scheduled-transaction-btn'),msg=document.getElementById('quick-entry-message'),anchor=document.createComment('transaction form home');f.before(anchor);const b=document.createElement('button');b.type='button';b.id='quick-entry-open';b.textContent='+ Quick entry';document.getElementById('freeze-form-toggle').after(b);const sync=()=>{submit.textContent=status.value==='completed'?'+ Log transaction':'+ Add Scheduled Transaction(s)';};function open(){if(d.open)return;slot.append(f);status.value='completed';document.getElementById('add-date').value=ledgerTodayDate();msg.textContent='';sync();d.showModal();}status.addEventListener('change',sync);b.onclick=open;document.getElementById('quick-entry-close').onclick=()=>d.close();d.addEventListener('close',()=>{anchor.after(f);submit.textContent='+ Add Scheduled Transaction(s)';checkCashWarning();});try{open();}finally{window._quickEntryStartup=false;}})();</script><script id="mobile-card-focus-script">
+(()=>{const selector='#chart-card-1,#chart-card-2,#chart-card-3,#chart-card-4,#freeze-ledger-panel,#accounts-card,#freeze-alert-card', mobile=matchMedia('(max-width:1279px) and (pointer:coarse)');let start=null,last=null;
+const interactive='button,input,select,textarea,label,a,summary,[contenteditable],[role="button"],[onclick],dialog,#freeze-table-scroll,#account-list,.category-scroll,#tight-windows-list,svg,canvas';
+function cardFor(e){return e.target instanceof Element&&!e.target.closest(interactive)?e.target.closest(selector):null;}
+document.addEventListener('pointerdown',e=>{if(!mobile.matches||e.pointerType!=='touch'||!e.isPrimary){start=null;last=null;return;}const card=cardFor(e);start=card?{card,x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}:null;if(!start)last=null;},{passive:true});
+document.addEventListener('pointercancel',()=>{start=null;last=null;},{passive:true});
+document.addEventListener('pointerup',e=>{const a=start;start=null;if(!a||a.id!==e.pointerId||cardFor(e)!==a.card||Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||performance.now()-a.t>300){last=null;return;}const now=performance.now();if(last&&last.card===a.card&&now-last.t<350&&Math.hypot(last.x-e.clientX,last.y-e.clientY)<32){last=null;const header=document.querySelector('body > header'),kpi=document.getElementById('sticky-kpi-strip');const offset=(header?.getBoundingClientRect().height||0)+(kpi?.getBoundingClientRect().height||0)+8;window.scrollTo({top:Math.max(0,window.scrollY+a.card.getBoundingClientRect().top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}else last={card:a.card,t:now,x:e.clientX,y:e.clientY};},{passive:true});})();
+</script></body></html>
