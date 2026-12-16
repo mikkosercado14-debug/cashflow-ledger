@@ -685,8 +685,9 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 #sticky-kpi-strip>div{grid-column:auto!important;grid-row:1!important;min-width:0;}
 #sticky-kpi-strip input[type="range"]{min-width:0;max-width:100%;}
 }
-</style></head>
-<body class="min-h-screen flex flex-col dark" data-build="performance-v28">
+</style><style>.analytics-year{margin-top:4px;max-width:100%}body.dark .analytics-year{background:#1e293b;color:#e2e8f0;border-color:#475569}</style>
+</head>
+<body class="min-h-screen flex flex-col dark" data-build="daily-ledger-v30">
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
 <dl><dt>Current cash</dt><dd id="cash-warning-balance"></dd><dt>Safety threshold</dt><dd id="cash-warning-threshold"></dd><dt>Shortfall</dt><dd id="cash-warning-shortfall"></dd></dl>
@@ -805,7 +806,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div class="lg:col-span-12 xl:col-span-5 bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200 shadow-sm flex flex-col" id="chart-card-1">
 <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
 <div>
-<h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">1. Running Cash Trajectory</h2>
+<h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">1. Running Cash Trajectory</h2><select aria-label="Chart year" class="analytics-year no-print text-xs bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-800" onchange="changeAnalyticsYear(this.value)"></select>
 <p class="text-[11px] sm:text-xs text-slate-500">Chronological cash curve — hover/tap points for details</p>
 </div>
 <div class="flex items-center gap-2 text-[10px] sm:text-[11px] font-medium text-slate-600">
@@ -823,7 +824,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div class="lg:col-span-6 xl:col-span-3 bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200 shadow-sm flex flex-col" id="chart-card-2">
 <div class="flex items-center justify-between gap-2 mb-2.5">
 <div class="min-w-0">
-<h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">2. Monthly Cashflow</h2>
+<h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">2. Monthly Cashflow</h2><select aria-label="Chart year" class="analytics-year no-print text-xs bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-800" onchange="changeAnalyticsYear(this.value)"></select>
 <p class="text-[11px] text-slate-500 truncate" id="monthly-pie-subtitle">—</p>
 </div>
 <select class="no-print text-xs font-semibold bg-slate-50 border border-slate-300 rounded-xl px-2 py-1 text-slate-800 focus:outline-none focus:border-teal-600 cursor-pointer shrink-0" id="pie-month-select" onchange="renderMonthlyPieChart()"><option value="ALL">All</option></select>
@@ -852,7 +853,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div class="lg:col-span-6 xl:col-span-4 bg-white rounded-2xl p-3.5 sm:p-5 border border-slate-200 shadow-sm flex flex-col" id="chart-card-3">
 <div class="flex items-center justify-between gap-2 mb-3">
 <div>
-<h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">3. Allocation Flow (Sankey)</h2>
+<h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">3. Allocation Flow (Sankey)</h2><select aria-label="Chart year" class="analytics-year no-print text-xs bg-slate-50 border border-slate-300 rounded-lg px-2 py-1 text-slate-800" onchange="changeAnalyticsYear(this.value)"></select>
 <p class="text-[11px] sm:text-xs text-slate-500">Inflows → Total Pool → Categories &amp; surplus</p>
 </div>
 </div>
@@ -896,7 +897,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div class="ledger-title-row"><h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">5. Chronological Cashflow Ledger</h2><button type="button" id="freeze-form-toggle" aria-controls="add-transaction-form" aria-expanded="true" aria-label="Hide transaction form" title="Hide transaction form"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 <p class="text-[11px] sm:text-xs text-slate-500">Tap or click any field to edit inline. Dates auto-sort &amp; recalculate every balance below.</p>
 </div>
-<div id="mobile-ledger-filters" class="no-print flex flex-wrap items-center gap-2 w-full sm:w-auto"><label class="v25-date">From <input type="date" id="filter-from" onchange="renderAll()"></label><label class="v25-date">To <input type="date" id="filter-to" onchange="renderAll()"></label><button type="button" class="v25-date" onclick="document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">All dates</button>
+<div id="mobile-ledger-filters" class="no-print flex flex-wrap items-center gap-2 w-full sm:w-auto"><label class="v25-date">Year <select id="ledger-year" onchange="window._ledgerJump=true;document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()"></select></label><button type="button" class="v25-date" onclick="document.getElementById('ledger-year').value=String(new Date().getFullYear());window._ledgerJump=true;document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">Today</button><label class="v25-date">From <input type="date" id="filter-from" onchange="renderAll()"></label><label class="v25-date">To <input type="date" id="filter-to" onchange="renderAll()"></label><button type="button" class="v25-date" onclick="document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">All dates</button>
 <select class="flex-1 sm:flex-none text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-teal-600" id="filter-category" onchange="renderAll()"><option value="ALL">All</option></select>
 <select id="filter-account" aria-label="Filter by account" class="text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700" onchange="renderAll()"><option value="ALL">All accounts</option></select><select id="filter-subcategory" title="Filter by sub-category" aria-label="Filter by sub-category" class="flex-1 text-xs border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white text-slate-700" onchange="renderAll()"><option value="">All Sub-categories</option></select>
 <select class="flex-1 sm:flex-none text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-teal-600" id="filter-status" onchange="renderAll()">
@@ -1444,8 +1445,10 @@ const THEME_KEY = "ph_cashflow_theme_v1";
 
       // Filter visible rows
       const accountFilter=document.getElementById("filter-account").value;
+      const ys=document.getElementById('ledger-year'), cy=String(new Date().getFullYear()), oldYear=ys.value||cy; const years=[...new Set([cy,...rows.map(r=>r.date.slice(0,4))])].sort().reverse(); ys.replaceChildren(...years.map(y=>new Option(y,y)),new Option('All years','ALL')); ys.value=years.includes(oldYear)||oldYear==='ALL'?oldYear:cy; const ledgerYear=ys.value;
       const fromDate=document.getElementById('filter-from').value,toDate=document.getElementById('filter-to').value;
       const visibleRows = rows.filter(r => {
+        if(ledgerYear!=="ALL"&&!r.date.startsWith(ledgerYear+"-"))return false;
         if(fromDate&&r.date<fromDate||toDate&&r.date>toDate)return false;
         if(accountFilter!=="ALL" && (r.account||"")!==accountFilter && r.toAccount!==accountFilter)return false;
         if (activeCatFilter !== "ALL" && r.category !== activeCatFilter) return false;
@@ -1456,7 +1459,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         return true;
       });
 
-      const filterKey=JSON.stringify([activeCatFilter,subFilter,statusFilter,descriptionFilter,accountFilter,fromDate,toDate]);
+      const filterKey=JSON.stringify([activeCatFilter,subFilter,statusFilter,descriptionFilter,accountFilter,fromDate,toDate,ledgerYear]);
       if(filterKey!==bulkFilterKey){bulkSelected.clear();bulkAnchor=null;bulkFilterKey=filterKey;}
       bulkVisible=new Set(visibleRows.map(r=>String(r.id)));
       for(const id of bulkSelected)if(!bulkVisible.has(id))bulkSelected.delete(id);
@@ -1531,13 +1534,37 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         `;
       }).join("");
 
+      if(window._ledgerJump!==false){window._ledgerJump=false;const today=new Date();const date=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;const idx=ledgerYear===cy||ledgerYear==='ALL'?visibleRows.findIndex(r=>r.date>=date):0;requestAnimationFrame(()=>{const sc=document.getElementById('freeze-table-scroll'),tr=tbody.rows[idx<0?tbody.rows.length-1:idx];if(tr){sc.scrollTop+=tr.getBoundingClientRect().top-sc.getBoundingClientRect().top-(sc.querySelector('thead')?.offsetHeight||0);}else sc.scrollTop=0;});}
       bulkRefresh();
       renderTightWindows(tightRows);
       const cashRows=rows.map(r=>({...r,inflow:r.cashIn,outflow:r.cashOut}));
       renderCategoryBreakdown(cashRows, totalInflow, endingBalance);
-      renderTrajectoryChart(cashRows);
-      renderMonthlyPieChart(cashRows);
-      renderSankeyChart(cashRows, totalInflow, endingBalance);
+      window._analyticsRows = cashRows;
+      renderYearAnalytics();
+    }
+
+    function changeAnalyticsYear(year) {
+      window._analyticsYear = year;
+      document.getElementById('pie-month-select').dataset.initialized = '';
+      renderYearAnalytics();
+    }
+    function renderYearAnalytics() {
+      const current = String(new Date().getFullYear());
+      const all = window._analyticsRows || [];
+      const years = [...new Set([current,...all.map(r=>String(r.date||'').slice(0,4)).filter(y=>/^\d{4}$/.test(y))])].sort().reverse();
+      const year = years.includes(window._analyticsYear) ? window._analyticsYear : current;
+      window._analyticsYear = year;
+      document.querySelectorAll('.analytics-year').forEach(el=>{
+        el.replaceChildren(...years.map(y=>new Option(y,y))); el.value=year;
+      });
+      const rows=all.filter(r=>String(r.date||'').startsWith(year+'-'));
+      window._yearRows=rows;
+      const inf=rows.reduce((n,r)=>n+r.inflow,0), out=rows.reduce((n,r)=>n+r.outflow,0);
+      window._computedRows=rows;
+      hideChartTooltip();
+      renderTrajectoryChart(rows);
+      renderMonthlyPieChart(rows);
+      renderSankeyChart(rows,inf,inf-out);
     }
 
     function renderTightWindows(tightRows) {
@@ -1624,6 +1651,9 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     // 1. Horizontal Running Cash Trajectory SVG Chart
     function renderTrajectoryChart(rows) {
       const svg = document.getElementById("trajectory-svg");
+      const card=document.getElementById('chart-card-1');
+      if(card.classList.contains('chart-minimized')){svg.replaceChildren();svg.onpointermove=null;return;}
+      if(!card.classList.contains('chart-zoomed-card')&&rows.length>120){const sampled=new Set([0,rows.length-1]);const step=Math.ceil(rows.length/55);for(let start=0;start<rows.length;start+=step){let lo=start,hi=start;for(let i=start+1;i<Math.min(start+step,rows.length);i++){if(rows[i].balance<rows[lo].balance)lo=i;if(rows[i].balance>rows[hi].balance)hi=i;}sampled.add(lo);sampled.add(hi);}rows=[...sampled].sort((a,b)=>a-b).map(i=>rows[i]);}
       if (!rows.length) {
         svg.innerHTML = "";
         return;
@@ -1742,13 +1772,13 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         ${dotsHtml}
         ${annotations}
       `;
-      window._computedRows = rows;
+      window._trajectoryDisplayRows = rows;
       svg.onpointermove = evt => {const matrix=svg.getScreenCTM();if(!matrix)return;const point=svg.createSVGPoint();point.x=evt.clientX;point.y=evt.clientY;const x=point.matrixTransform(matrix.inverse()).x;if(x<padL||x>W-padR){hideChartTooltip();return;}const i=Math.max(0,Math.min(rows.length-1,Math.round((x-padL)/plotW*(rows.length-1))));showChartTooltip(evt,i);};
       svg.onpointerleave=hideChartTooltip;
     }
 
     function showChartTooltip(evt, idx) {
-      const r = window._computedRows?.[idx];
+      const r = window._trajectoryDisplayRows?.[idx];
       if (!r) return;
       const tip = document.getElementById("chart-tooltip");
       const container = document.getElementById("trajectory-container");
@@ -1786,16 +1816,17 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     }
 
     function renderMonthlyPieChart(passedRows) {
-      const rows = Array.isArray(passedRows) ? passedRows : computeLedger().rows;
+      const rows = Array.isArray(passedRows) ? passedRows : (window._yearRows || []);
       const monthSelect = document.getElementById("pie-month-select");
       const svg = document.getElementById("monthly-pie-svg");
       if (!monthSelect || !svg) return;
 
       // Default to the device's current local calendar month, even with no entries.
       const now = new Date();
-      const currentMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      const months = [...new Set([currentMonth, ...rows.map(r => (r.date || "").slice(0, 7)).filter(Boolean)])].sort();
-      const prevSelected = monthSelect.dataset.initialized ? monthSelect.value : currentMonth;
+      const year = window._analyticsYear || String(now.getFullYear());
+      const currentMonth = `${year}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+      const months = Array.from({length:12},(_,i)=>`${year}-${String(i+1).padStart(2,"0")}`);
+      const prevSelected = monthSelect.dataset.initialized ? monthSelect.value : "ALL";
       monthSelect.innerHTML = months.map(m => `<option value="${m}">${formatMonthLabel(m)}</option>`).join("") +
         `<option value="ALL">All Months</option>`;
       monthSelect.value = months.includes(prevSelected) || prevSelected === "ALL" ? prevSelected : currentMonth;
@@ -1838,7 +1869,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const totalPie = slices.reduce((s, x) => s + x.val, 0);
       document.getElementById("monthly-pie-subtitle").textContent =
         selectedMonth === "ALL"
-          ? `Full schedule (${months.length} mos)`
+          ? `Full year ${year} • ${monthRows.length} entries`
           : `${formatMonthLabel(selectedMonth)} • ${monthRows.length} entries`;
 
       const W = 340;
@@ -2624,7 +2655,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         button.addEventListener("click", () => openChartZoom(id, title));
         const controls=document.createElement("div"); controls.className="chart-control-group"; header.appendChild(controls); controls.appendChild(button);
         const toggle=document.createElement('button');toggle.type='button';toggle.className='chart-zoom-button chart-minimize no-print';
-        function fold(value){card.classList.toggle('chart-minimized',value);toggle.innerHTML=value?'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>':'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';toggle.title=value?'Restore chart':'Minimize chart';toggle.setAttribute('aria-label',toggle.title+' '+title);toggle.setAttribute('aria-expanded',String(!value));button.hidden=value;try{localStorage.setItem('chart-fold-'+id,String(value));}catch{}}
+        function fold(value){card.classList.toggle('chart-minimized',value);toggle.innerHTML=value?'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>':'<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>';toggle.title=value?'Restore chart':'Minimize chart';toggle.setAttribute('aria-label',toggle.title+' '+title);toggle.setAttribute('aria-expanded',String(!value));button.hidden=value;if(id==='chart-card-1'&&window._computedRows)renderTrajectoryChart(window._computedRows);try{localStorage.setItem('chart-fold-'+id,String(value));}catch{}}
         toggle.addEventListener('click',()=>fold(!card.classList.contains('chart-minimized')));controls.appendChild(toggle);try{fold(localStorage.getItem('chart-fold-'+id)==='true');}catch{fold(false);}
 
       });
