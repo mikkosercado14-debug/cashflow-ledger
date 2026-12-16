@@ -687,7 +687,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 }
 </style><style>.analytics-year{margin-top:4px;max-width:100%}body.dark .analytics-year{background:#1e293b;color:#e2e8f0;border-color:#475569}</style>
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="daily-ledger-v30">
+<body class="min-h-screen flex flex-col dark" data-build="today-jump-v31">
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
 <dl><dt>Current cash</dt><dd id="cash-warning-balance"></dd><dt>Safety threshold</dt><dd id="cash-warning-threshold"></dd><dt>Shortfall</dt><dd id="cash-warning-shortfall"></dd></dl>
@@ -897,7 +897,7 @@ body.dark #cash-warning-dialog{background:#111827;color:#e2e8f0;border-color:#33
 <div class="ledger-title-row"><h2 class="text-xs sm:text-sm font-bold text-slate-900 uppercase tracking-wide">5. Chronological Cashflow Ledger</h2><button type="button" id="freeze-form-toggle" aria-controls="add-transaction-form" aria-expanded="true" aria-label="Hide transaction form" title="Hide transaction form"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
 <p class="text-[11px] sm:text-xs text-slate-500">Tap or click any field to edit inline. Dates auto-sort &amp; recalculate every balance below.</p>
 </div>
-<div id="mobile-ledger-filters" class="no-print flex flex-wrap items-center gap-2 w-full sm:w-auto"><label class="v25-date">Year <select id="ledger-year" onchange="window._ledgerJump=true;document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()"></select></label><button type="button" class="v25-date" onclick="document.getElementById('ledger-year').value=String(new Date().getFullYear());window._ledgerJump=true;document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">Today</button><label class="v25-date">From <input type="date" id="filter-from" onchange="renderAll()"></label><label class="v25-date">To <input type="date" id="filter-to" onchange="renderAll()"></label><button type="button" class="v25-date" onclick="document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">All dates</button>
+<div id="mobile-ledger-filters" class="no-print flex flex-wrap items-center gap-2 w-full sm:w-auto"><label class="v25-date">Year <select id="ledger-year" onchange="window._ledgerJump=true;document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()"></select></label><button type="button" class="v25-date" onclick="jumpLedgerToday()">Today</button><label class="v25-date">From <input type="date" id="filter-from" onchange="renderAll()"></label><label class="v25-date">To <input type="date" id="filter-to" onchange="renderAll()"></label><button type="button" class="v25-date" onclick="document.getElementById('filter-from').value='';document.getElementById('filter-to').value='';renderAll()">All dates</button>
 <select class="flex-1 sm:flex-none text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-teal-600" id="filter-category" onchange="renderAll()"><option value="ALL">All</option></select>
 <select id="filter-account" aria-label="Filter by account" class="text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700" onchange="renderAll()"><option value="ALL">All accounts</option></select><select id="filter-subcategory" title="Filter by sub-category" aria-label="Filter by sub-category" class="flex-1 text-xs border border-slate-300 rounded-xl px-2.5 py-1.5 bg-white text-slate-700" onchange="renderAll()"><option value="">All Sub-categories</option></select>
 <select class="flex-1 sm:flex-none text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700 focus:outline-none focus:border-teal-600" id="filter-status" onchange="renderAll()">
@@ -1357,6 +1357,9 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       if (document.querySelector('dialog[open]')) return;
       dialog.showModal(); window._cashWarningState = state;
     }
+    function ledgerTodayDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+    function scrollLedgerDate(date){const sc=document.getElementById('freeze-table-scroll'), rows=Array.from(document.getElementById('ledger-tbody').rows);const tr=rows.find(r=>r.dataset.ledgerDate>=date)||rows[rows.length-1];if(!tr){sc.scrollTop=0;return;}const header=sc.querySelector('thead');const top=tr.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-(header?.offsetHeight||0)-sc.clientTop;sc.scrollTop=Math.max(0,top);}
+    function jumpLedgerToday(){const defaults={'ledger-year':String(new Date().getFullYear()),'filter-from':'','filter-to':'','filter-category':'ALL','filter-account':'ALL','filter-subcategory':'','filter-status':'ALL','filter-description':''};let changed=false;for(const [id,value] of Object.entries(defaults)){const el=document.getElementById(id);if(el&&el.value!==value){el.value=value;changed=true;}}if(changed){window._ledgerJump=true;renderAll();}else scrollLedgerDate(ledgerTodayDate());}
     function renderAll() {
       checkCashWarning();
       refreshCategorySuggestions();
@@ -1488,7 +1491,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
           : "text-slate-900 bg-slate-50/70";
 
         return `
-          <tr class="${rowBg} transition-colors">
+          <tr data-ledger-date="${escapeHtml(r.date)}" class="${rowBg} transition-colors">
             <td class="no-print bulk-select-cell"><input type="checkbox" class="bulk-check" data-id="${escapeHtml(String(r.id))}" aria-label="Select transaction" onchange="bulkToggle(this)"></td>
             <td class="py-1 px-1.5 bulk-date-cell">
               <div class="relative flex items-center cell-input cursor-pointer group" onclick="const inp = this.querySelector('input'); if(inp.showPicker) { try { inp.showPicker(); } catch(e) { inp.focus(); } } else { inp.focus(); }">
@@ -1534,7 +1537,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         `;
       }).join("");
 
-      if(window._ledgerJump!==false){window._ledgerJump=false;const today=new Date();const date=`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;const idx=ledgerYear===cy||ledgerYear==='ALL'?visibleRows.findIndex(r=>r.date>=date):0;requestAnimationFrame(()=>{const sc=document.getElementById('freeze-table-scroll'),tr=tbody.rows[idx<0?tbody.rows.length-1:idx];if(tr){sc.scrollTop+=tr.getBoundingClientRect().top-sc.getBoundingClientRect().top-(sc.querySelector('thead')?.offsetHeight||0);}else sc.scrollTop=0;});}
+      if(window._ledgerJump!==false){window._ledgerJump=false;requestAnimationFrame(()=>scrollLedgerDate(ledgerYear===cy||ledgerYear==='ALL'?ledgerTodayDate():''));}
       bulkRefresh();
       renderTightWindows(tightRows);
       const cashRows=rows.map(r=>({...r,inflow:r.cashIn,outflow:r.cashOut}));
