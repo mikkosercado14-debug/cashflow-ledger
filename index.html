@@ -834,7 +834,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 @keyframes quick-log-dialog{0%{box-shadow:0 0 0 100vmax rgba(101,150,70,.12),inset 0 0 0 100vmax rgba(101,150,70,.13)}100%{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){#quick-entry-dialog.quick-log-success,#quick-entry-dialog.quick-log-success::backdrop{animation:none}#quick-entry-dialog.quick-log-success #quick-entry-message{color:#4d7c0f;font-weight:700}body.dark #quick-entry-dialog.quick-log-success #quick-entry-message{color:#bef264}}
 </style></head>
-<body class="min-h-screen flex flex-col dark" data-build="accounts-toolbar-v72">
+<body class="min-h-screen flex flex-col dark" data-build="mobile-analytics-v73">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
@@ -1742,7 +1742,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const inf=rows.reduce((n,r)=>n+r.inflow,0), out=rows.reduce((n,r)=>n+r.outflow,0);
       window._computedRows=rows;
       hideChartTooltip();
-      if (document.getElementById("chart-card-1").classList.contains("chart-minimized")) return;
+      if (document.getElementById("chart-card-1").classList.contains("chart-minimized")) { if(document.getElementById("chart-card-1").classList.contains("chart-zoomed-card")) renderTrajectoryChart(rows); if(document.getElementById("chart-card-2").classList.contains("chart-zoomed-card")) renderMonthlyPieChart(rows); if(document.getElementById("chart-card-3").classList.contains("chart-zoomed-card")) renderSankeyChart(rows,inf,inf-out); return; }
       renderTrajectoryChart(rows);
       renderMonthlyPieChart(rows);
       renderSankeyChart(rows,inf,inf-out);
@@ -1829,21 +1829,23 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       tbody.innerHTML = html;
     }
 
+    function mobileChartZoom(id){return matchMedia("(max-width: 767px)").matches && document.getElementById(id).classList.contains("chart-zoomed-card");}
     // 1. Horizontal Running Cash Trajectory SVG Chart
     function renderTrajectoryChart(rows) {
       const svg = document.getElementById("trajectory-svg");
       const card=document.getElementById('chart-card-1');
-      if(card.classList.contains('chart-minimized')){svg.replaceChildren();svg.onpointermove=null;return;}
+      if(card.classList.contains('chart-minimized')&&!card.classList.contains('chart-zoomed-card')){svg.replaceChildren();svg.onpointermove=null;return;}
       if(!card.classList.contains('chart-zoomed-card')&&rows.length>120){const sampled=new Set([0,rows.length-1]);const step=Math.ceil(rows.length/55);for(let start=0;start<rows.length;start+=step){let lo=start,hi=start;for(let i=start+1;i<Math.min(start+step,rows.length);i++){if(rows[i].balance<rows[lo].balance)lo=i;if(rows[i].balance>rows[hi].balance)hi=i;}sampled.add(lo);sampled.add(hi);}rows=[...sampled].sort((a,b)=>a-b).map(i=>rows[i]);}
       if (!rows.length) {
         svg.innerHTML = "";
         return;
       }
 
-      const W = 760;
-      const H = document.getElementById("chart-card-1").classList.contains("chart-zoomed-card") ? 400 : 240;
-      const padL = 58;
-      const padR = 24;
+      const mobile = mobileChartZoom("chart-card-1");
+      const W = mobile ? 360 : 760;
+      const H = mobile ? 460 : document.getElementById("chart-card-1").classList.contains("chart-zoomed-card") ? 400 : 240;
+      const padL = mobile ? 72 : 58;
+      const padR = mobile ? 16 : 24;
       const padT = 22;
       const padB = 34;
       const plotW = W - padL - padR;
@@ -1909,7 +1911,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
           const mLabel = formatCompactDate(r.date).split(" ")[0].toUpperCase();
           xLabels += `
             <line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="${monthDividerStroke}" stroke-width="1"/>
-            <text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" font-weight="700" fill="${monthTextFill}">${mLabel}</text>
+            <text x="${x}" y="${H - 12}" text-anchor="middle" font-size="10" ${mobile ? `transform="rotate(-55 ${x} ${H-12})"` : ""} font-weight="700" fill="${monthTextFill}">${mLabel}</text>
           `;
         }
       });
@@ -2053,8 +2055,10 @@ const THEME_KEY = "ph_cashflow_theme_v1";
           ? `Full year ${year} • ${monthRows.length} entries`
           : `${formatMonthLabel(selectedMonth)} • ${monthRows.length} entries`;
 
+      const mobile = mobileChartZoom("chart-card-2");
       const W = 340;
-      const H = 185;
+      const H = mobile ? 300 : 185;
+      document.getElementById("mobile-pie-legend")?.remove();
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
       if (totalPie <= 0) {
@@ -2078,10 +2082,10 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const pieLegendSavings = isDark ? "#2dd4bf" : "#0f766e";
       const pieLegendVal = isDark ? "#cbd5e1" : "#475569";
 
-      const cx = 86;
-      const cy = 92;
-      const rOuter = 74;
-      const rInner = 40; // Clean donut-pie hybrid with center total callout
+      const cx = mobile ? 170 : 86;
+      const cy = mobile ? 150 : 92;
+      const rOuter = mobile ? 138 : 74;
+      const rInner = mobile ? 82 : 40; // Clean donut-pie hybrid with center total callout
       let startAngle = -Math.PI / 2;
       let pathsHtml = "";
 
@@ -2162,7 +2166,8 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         legendHtml += `<text x="188" y="${startLegY + maxLegend * 25 - 4}" font-size="9.5" fill="#64748b">+${extraCount} more categories</text>`;
       }
 
-      svg.innerHTML = pathsHtml + centerHtml + legendHtml;
+      svg.innerHTML = pathsHtml + centerHtml + (mobile ? "" : legendHtml);
+      if(mobile){const legend=document.createElement("div");legend.id="mobile-pie-legend";legend.innerHTML=slices.map(s=>`<div class="mobile-pie-row"><span class="mobile-pie-dot" style="background:${s.color}"></span><span>${escapeHtml(s.label)}</span><strong>${formatPHP(s.val)} <small>(${s.pct}%)</small></strong></div>`).join("");svg.after(legend);}
       window._monthlyPieSlices = slices;
     }
 
@@ -2200,8 +2205,9 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     // 3. Horizontal Sankey Allocation Flow SVG Diagram
     function renderSankeyChart(rows, totalInflow, endingBalance) {
       const svg = document.getElementById("sankey-svg");
+      const mobile = mobileChartZoom("chart-card-3");
       const W = 540;
-      const H = 210;
+      const H = mobile ? 650 : 210;
       svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
 
       if (totalInflow <= 0) {
@@ -2237,12 +2243,12 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const xC = 264;
       const xR = 392;
       const barW = 12;
-      const usableH = 166;
+      const usableH = mobile ? Math.max(550, 26*Math.max(leftItems.length,rightItems.length)) : 166;
       const topY = 32;
 
-      const leftGap = 5;
+      const leftGap = mobile ? 14 : 5;
       const leftAvailH = usableH - leftGap * Math.max(0, leftItems.length - 1);
-      const rightGap = 4;
+      const rightGap = mobile ? 14 : 4;
       const rightAvailH = usableH - rightGap * Math.max(0, rightItems.length - 1);
 
       const isDark = document.body.classList.contains("dark");
@@ -2260,7 +2266,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       let curLY = topY;
       let curCLY = topY;
       leftItems.forEach((item, idx) => {
-        const hL = Math.max(4, (item.val / totalInflow) * leftAvailH);
+        const hL = Math.max(mobile ? 12 : 4, (item.val / totalInflow) * leftAvailH);
         const hC = (item.val / poolTotal) * usableH;
         const color = paletteIn[idx % paletteIn.length];
 
@@ -2287,7 +2293,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       let curCRY = topY;
       let outColorIdx = 0;
       rightItems.forEach(item => {
-        const hR = Math.max(4, (item.val / rightTotal) * rightAvailH);
+        const hR = Math.max(mobile ? 12 : 4, (item.val / rightTotal) * rightAvailH);
         const hC = (item.val / poolTotal) * usableH;
         const color = item.isSurplus ? "#0f766e" : paletteOut[outColorIdx++ % paletteOut.length];
         const pct = ((item.val / poolTotal) * 100).toFixed(0);
@@ -2311,6 +2317,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
           const pad = 7;
           svg.setAttribute("viewBox", `${bounds.x-pad} ${bounds.y-pad} ${bounds.width+2*pad} ${bounds.height+2*pad}`);
           svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+          if(mobile){svg.style.setProperty("--sankey-width",Math.ceil(bounds.width+2*pad)+"px");svg.style.setProperty("--sankey-height",Math.ceil(bounds.height+2*pad)+"px");}
         }
       } catch (_) { /* Keep the original viewBox when the card is hidden. */ }
     }
@@ -2839,6 +2846,8 @@ function transactionEntryTime(id){const el=document.getElementById(id);return el
         activeZoomClone.classList.remove("chart-zoomed-card");
         monthlyZoomPlaceholder.replaceWith(activeZoomClone);
         if (activeZoomClone.id === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(window._computedRows || computeLedger().rows); }
+        if(activeZoomClone.id === "chart-card-2") renderMonthlyPieChart(window._yearRows || []);
+        if(activeZoomClone.id === "chart-card-3"){const rows=window._yearRows||[];const inf=rows.reduce((n,r)=>n+r.inflow,0);renderSankeyChart(rows,inf,inf-rows.reduce((n,r)=>n+r.outflow,0));}
         monthlyZoomPlaceholder = null;
       }
       if (content) content.replaceChildren();
@@ -3039,4 +3048,13 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 #chart-zoom-toolbar.accounts-toolbar-expanded>.account-toolbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:0}
 #chart-zoom-toolbar.accounts-toolbar-expanded>.account-toolbar>button{background:var(--grey1)!important;border:1px solid var(--grey1-border)!important;color:var(--grey1-text)!important;border-radius:7px;padding:7px 12px!important;font-size:12px!important;min-height:34px;line-height:1.2;box-shadow:none!important}
 #chart-zoom-toolbar.accounts-toolbar-expanded>.account-toolbar>button:hover{background:var(--grey1-hover)!important}
-</style></body></html>
+</style><style id="mobile-analytics-v73">@media(max-width:767px){
+#chart-zoom-content > :is(#chart-card-1,#chart-card-2,#chart-card-3){min-height:0!important;height:auto!important;overflow:visible!important;padding:10px!important}
+#chart-zoom-content > :is(#chart-card-1,#chart-card-2,#chart-card-3) h2{display:none!important}
+#chart-zoom-content :is(#trajectory-container,#monthly-pie-container,#sankey-container){min-height:0!important;height:auto!important;flex:none!important;position:relative!important;justify-content:flex-start!important}
+#chart-zoom-content #trajectory-svg{width:100%!important;height:auto!important;aspect-ratio:360/460;max-height:none!important}
+#chart-zoom-content #monthly-pie-svg{width:100%!important;height:auto!important;aspect-ratio:340/300;max-height:none!important}
+#mobile-pie-legend{width:100%;font-size:12px}.mobile-pie-row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #64748b44}.mobile-pie-dot{width:9px;height:9px;border-radius:3px}.mobile-pie-row strong{font-variant-numeric:tabular-nums}.mobile-pie-row small{font-weight:400}
+#chart-zoom-content #sankey-container{display:block!important;overflow-x:auto!important;touch-action:pan-x pan-y}
+#chart-zoom-content #sankey-svg{width:var(--sankey-width,540px)!important;min-width:100%;max-width:none!important;height:var(--sankey-height,650px)!important;max-height:none!important;margin:0!important}
+}</style></body></html>
