@@ -834,7 +834,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 @keyframes quick-log-dialog{0%{box-shadow:0 0 0 100vmax rgba(101,150,70,.12),inset 0 0 0 100vmax rgba(101,150,70,.13)}100%{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){#quick-entry-dialog.quick-log-success,#quick-entry-dialog.quick-log-success::backdrop{animation:none}#quick-entry-dialog.quick-log-success #quick-entry-message{color:#4d7c0f;font-weight:700}body.dark #quick-entry-dialog.quick-log-success #quick-entry-message{color:#bef264}}
 </style></head>
-<body class="min-h-screen flex flex-col dark" data-build="mobile-enlarge-v69">
+<body class="min-h-screen flex flex-col dark" data-build="header-alignment-v70">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
@@ -2984,11 +2984,17 @@ window.openLedgerPicker=(rowId,key)=>{const tx=transactions.find(t=>t.id===rowId
 @media screen and (max-width:1279px){
 #freeze-ledger-panel,#freeze-alert-card{position:relative}
 #freeze-ledger-panel .mobile-workspace-enlarge,#freeze-alert-card .mobile-workspace-enlarge{display:inline-flex!important;width:30px;height:28px;padding:0!important;align-items:center;justify-content:center;flex:none}
-#freeze-ledger-panel .mobile-workspace-enlarge{position:absolute;right:10px;top:8px}
-#freeze-ledger-panel .ledger-title-row h2{padding-right:38px}
-#freeze-alert-card .mobile-workspace-enlarge{margin-left:auto!important}
+#freeze-ledger-controls>div:first-child>div:first-child{flex:1 1 100%;width:100%;min-width:0}
+#freeze-ledger-panel .ledger-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;width:100%}
+#freeze-ledger-panel .ledger-title-row h2{flex:1 1 calc(100% - 40px);min-width:0;padding-right:0;overflow-wrap:anywhere}
+#freeze-ledger-panel .mobile-workspace-enlarge{position:static;flex:0 0 30px;margin:0!important}
+#freeze-ledger-controls #mobile-filter-toggle{margin-left:auto!important;position:static;flex:none}
+#freeze-alert-card>div:first-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px}
+#freeze-alert-card>div:first-child h2{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}
+#freeze-alert-card>div:first-child>span{flex:none;white-space:nowrap;order:1}
+#freeze-alert-card .mobile-workspace-enlarge{order:2;position:static;margin:0!important;flex:0 0 30px}
 #chart-zoom-content .mobile-workspace-enlarge{display:none!important}
-#chart-zoom-content #freeze-ledger-panel .ledger-title-row h2{padding-right:0}
+#chart-zoom-content #freeze-ledger-panel .ledger-title-row h2{padding-right:0;flex-basis:100%}
 body.zoom-modal-open #chart-zoom-panel{width:100%;height:96svh;padding:8px;box-sizing:border-box}
 body.zoom-modal-open #chart-zoom-toolbar{top:-8px}
 #chart-zoom-content>#freeze-ledger-panel,#chart-zoom-content>#freeze-alert-card{min-height:0!important;height:auto!important;max-height:none!important;width:100%;position:relative!important;top:auto!important}
