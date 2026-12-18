@@ -834,7 +834,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 @keyframes quick-log-dialog{0%{box-shadow:0 0 0 100vmax rgba(101,150,70,.12),inset 0 0 0 100vmax rgba(101,150,70,.13)}100%{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){#quick-entry-dialog.quick-log-success,#quick-entry-dialog.quick-log-success::backdrop{animation:none}#quick-entry-dialog.quick-log-success #quick-entry-message{color:#4d7c0f;font-weight:700}body.dark #quick-entry-dialog.quick-log-success #quick-entry-message{color:#bef264}}
 </style></head>
-<body class="min-h-screen flex flex-col dark" data-build="compact-header-v71">
+<body class="min-h-screen flex flex-col dark" data-build="accounts-toolbar-v72">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
@@ -2804,6 +2804,15 @@ function transactionEntryTime(id){const el=document.getElementById(id);return el
       activeZoomClone = card;
       activeZoomClone.classList.add("chart-zoomed-card");
       content.replaceChildren(activeZoomClone);
+      if (cardId === "accounts-card") {
+        const actions = card.querySelector(".account-toolbar");
+        const toolbar = document.getElementById("chart-zoom-toolbar");
+        if (actions && toolbar) {
+          toolbar.classList.add("accounts-toolbar-expanded");
+          toolbar.appendChild(actions);
+        }
+        document.getElementById("chart-zoom-panel").scrollTop = 0;
+      }
       document.getElementById("chart-zoom-title").textContent = title;
       modal.classList.add("open");
       modal.setAttribute("aria-hidden", "false");
@@ -2821,6 +2830,12 @@ function transactionEntryTime(id){const el=document.getElementById(id);return el
       const modal = document.getElementById("chart-zoom-modal");
       const content = document.getElementById("chart-zoom-content");
       if (monthlyZoomPlaceholder && activeZoomClone) {
+        if (activeZoomClone.id === "accounts-card") {
+          const toolbar = document.getElementById("chart-zoom-toolbar");
+          const actions = toolbar.querySelector(".account-toolbar");
+          if (actions) activeZoomClone.insertBefore(actions, activeZoomClone.querySelector(":scope > p"));
+          toolbar.classList.remove("accounts-toolbar-expanded");
+        }
         activeZoomClone.classList.remove("chart-zoomed-card");
         monthlyZoomPlaceholder.replaceWith(activeZoomClone);
         if (activeZoomClone.id === "chart-card-1") { hideChartTooltip(); renderTrajectoryChart(window._computedRows || computeLedger().rows); }
@@ -3019,4 +3034,9 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 #freeze-ledger-panel .ledger-title-row button svg{flex-shrink:0}
 #chart-zoom-content #freeze-ledger-panel .ledger-title-row h2{grid-column:1/-1}
 }
+</style><style id="accounts-toolbar-v72">
+#chart-zoom-toolbar.accounts-toolbar-expanded{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px}
+#chart-zoom-toolbar.accounts-toolbar-expanded>.account-toolbar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:0}
+#chart-zoom-toolbar.accounts-toolbar-expanded>.account-toolbar>button{background:var(--grey1)!important;border:1px solid var(--grey1-border)!important;color:var(--grey1-text)!important;border-radius:7px;padding:7px 12px!important;font-size:12px!important;min-height:34px;line-height:1.2;box-shadow:none!important}
+#chart-zoom-toolbar.accounts-toolbar-expanded>.account-toolbar>button:hover{background:var(--grey1-hover)!important}
 </style></body></html>
