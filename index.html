@@ -805,7 +805,7 @@ body.dark #chart-zoom-content .asset-summary-main strong{color:#2dd4bf}
 #analytics-grid > div:not(.chart-minimized) > div:first-child > .chart-control-group > button.chart-zoom-button{display:inline-flex!important;visibility:visible!important;pointer-events:auto!important;width:34px;height:34px;touch-action:manipulation}
 }
 </style><style id="ledger-stability-v59">@media(max-width:767px){#freeze-table-scroll{height:var(--freeze-table-height,55svh);max-height:var(--freeze-table-height,55svh);overflow-anchor:none;overscroll-behavior-x:contain}#ledger-scroll-wrap{overflow-anchor:none}#ledger-vertical-range{overflow-anchor:none}}</style></head>
-<body class="min-h-screen flex flex-col dark" data-build="ledger-stability-v59">
+<body class="min-h-screen flex flex-col dark" data-build="google-session-v60">
 <dialog id="account-editor" aria-labelledby="ae-title"><form id="ae-form" onsubmit="commitAccountEditor(event)"><h2 id="ae-title">Edit account</h2><div class="ae-summary" id="ae-summary"><div>Current balance<strong id="ae-current"></strong></div><div>Projected balance<strong id="ae-projected"></strong></div></div><label>Account name<input id="ae-name" required maxlength="150"></label><label>Account type<select id="ae-type" onchange="syncAccountEditor()"><option value="asset">Asset</option><option value="liability">Liability</option></select></label><label id="ae-class-label">Classification<select id="ae-class"><option value="liquid">Liquid funds</option><option value="savings">Savings</option><option value="restricted">Restricted assets</option><option value="investment">Investments</option><option value="excluded">Excluded project account</option></select></label><label>Opening balance (PHP)<input id="ae-opening" type="number" step="0.01" required><small>Historical starting balance, not today's balance. Changing it affects calculated balances.</small></label><label>Account color<input id="ae-color" type="color"></label><fieldset id="ae-funds" style="border:1px solid #64748b55;border-radius:10px;padding:10px;margin-top:12px"><legend style="font-size:12px;padding:0 5px">Add funds (optional)</legend><label>Amount (PHP)<input id="ae-fund-amount" type="number" min="0" step="0.01" placeholder="0.00"></label><label>Source / description<input id="ae-fund-desc" placeholder="e.g. Cash gift or salary"></label><small>Records new external income today. For money from another existing account, use Transfer / loan / repayment instead.</small></fieldset><div class="ae-actions"><button type="button" onclick="document.getElementById('account-editor').close()">Cancel</button><button type="submit">Save changes</button></div></form></dialog>
 <dialog id="cash-warning-dialog" aria-labelledby="cash-warning-title" aria-describedby="cash-warning-description">
 <h2 id="cash-warning-title">Cash cushion warning</h2><p id="cash-warning-description">Your current cash is below your safety threshold.</p>
@@ -2479,19 +2479,23 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     function markConnected(){loaded=true;document.getElementById('cloud-connect').textContent='Reload cloud';}
     function backupRemote(snapshot){localStorage.setItem(STORAGE_KEY+'_previous_cloud',snapshot);}
 
+    const SESSION_KEY = STORAGE_KEY + '_drive_session_v60';
+    function clearDriveSession(){token='';expires=0;try{localStorage.removeItem(SESSION_KEY);}catch(_) {}}
+    function rememberDriveSession(){try{localStorage.setItem(SESSION_KEY,JSON.stringify({token,expires}));}catch(_) {}}
+    try{const saved=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');if(saved && typeof saved.token==='string' && saved.token && Number.isFinite(saved.expires) && saved.expires>Date.now() && saved.expires<Date.now()+86400000){token=saved.token;expires=saved.expires;}else clearDriveSession();}catch(_){clearDriveSession();}
     function auth() {
       if (token && Date.now() < expires) return Promise.resolve();
       return new Promise((resolve,reject) => {
         if (!window.google?.accounts?.oauth2) return reject(new Error('Google sign-in not ready. Check your internet connection.'));
         const client = google.accounts.oauth2.initTokenClient({client_id:CLIENT_ID,scope:SCOPE,callback:r=>{
-          if(r.error) return reject(new Error(r.error)); token=r.access_token; expires=Date.now()+Number(r.expires_in||3600)*1000-60000; resolve();
+          if(r.error) return reject(new Error(r.error)); token=r.access_token; expires=Date.now()+Number(r.expires_in||3600)*1000-60000; rememberDriveSession(); resolve();
         },error_callback:e=>reject(new Error(e.type||'Sign-in cancelled'))});
         client.requestAccessToken({prompt:''});
       });
     }
     async function drive(path, options={}) {
       const r=await fetch('https://www.googleapis.com/'+path,{...options,headers:{...options.headers,Authorization:'Bearer '+token}});
-      if(!r.ok){if(r.status===401){token='';expires=0;} throw new Error('Google Drive error '+r.status);}
+      if(!r.ok){if(r.status===401){clearDriveSession();loaded=false;document.getElementById('cloud-connect').textContent='Connect Google';} throw new Error('Google Drive error '+r.status);}
       return r.json();
     }
     async function lookup(){
@@ -2506,12 +2510,13 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       document.getElementById('alert-threshold-label').textContent=formatPHP(tightThreshold);
       saveData(); renderAll();
     }
-    async function connectCloud(){
-      if(busy)return; busy=true; saveData();
-      try{await auth(); const remote=await lookup();
+    async function connectCloud(restoring=false){
+      if(busy)return; if(restoring && (!token || Date.now()>=expires))return; busy=true; saveData();
+      try{if(!restoring)await auth(); const remote=await lookup();
         if(remote){const state=await drive('drive/v3/files/'+remote.id+'?alt=media');const rs=remoteSnapshot(state);
           const local=cloudSnapshot(); const dirty=lastCloudSnapshot!==null && local!==lastCloudSnapshot;
           if(local!==rs && (dirty || lastCloudSnapshot===null)){
+            if(restoring){autoSaveBlocked=true;markConnected();setAutosaveStatus('Local changes kept — click Reload cloud to review',false);return;}
             if(!confirm('Keep the ledger currently on screen? OK keeps your local changes. Cancel lets you choose whether to load the cloud copy.')){
               if(!confirm('Replace the on-screen ledger with the cloud copy? Unsaved local changes will be retained as a recovery copy on this device.'))return;
               localStorage.setItem(STORAGE_KEY+'_previous_local',local);applyCloud(state);
@@ -2524,7 +2529,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
           if(!autoSaveBlocked && lastCloudSnapshot===null){fileId=remote.id;baseVersion=remote.version;lastCloudSnapshot=rs;rememberCloud();}
         }else{autoSaveBlocked=lastCloudSnapshot!==null && fileId!==null;}
         markConnected();setAutosaveStatus(autoSaveBlocked?'Local changes kept — click Save to review cloud conflict':cloudSnapshot()===lastCloudSnapshot?'Cloud loaded':'Connected — local changes ready to save',!autoSaveBlocked);
-      }catch(e){setAutosaveStatus('Cloud unavailable — local changes kept',false);showToast(e.message,true);}finally{busy=false;}
+      }catch(e){setAutosaveStatus('Cloud unavailable — local changes kept',false);if(!restoring)showToast(e.message,true);}finally{busy=false;}
     }
     async function saveLedgerFile(automatic=false){
       if(automatic && (!loaded || busy || autoSaveBlocked || !token || Date.now()>=expires || !navigator.onLine || cloudSnapshot()===lastCloudSnapshot))return;
@@ -2930,4 +2935,4 @@ function cardFor(e){return e.target instanceof Element&&!e.target.closest(intera
 document.addEventListener('pointerdown',e=>{if(!mobile.matches||e.pointerType!=='touch'||!e.isPrimary){start=null;last=null;return;}const card=cardFor(e);start=card?{card,x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId}:null;if(!start)last=null;},{passive:true});
 document.addEventListener('pointercancel',()=>{start=null;last=null;},{passive:true});
 document.addEventListener('pointerup',e=>{const a=start;start=null;if(!a||a.id!==e.pointerId||cardFor(e)!==a.card||Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||performance.now()-a.t>300){last=null;return;}const now=performance.now();if(last&&last.card===a.card&&now-last.t<350&&Math.hypot(last.x-e.clientX,last.y-e.clientY)<32){last=null;const header=document.querySelector('body > header'),kpi=document.getElementById('sticky-kpi-strip');const offset=(header?.getBoundingClientRect().height||0)+(kpi?.getBoundingClientRect().height||0)+8;window.scrollTo({top:Math.max(0,window.scrollY+a.card.getBoundingClientRect().top-offset),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}else last={card:a.card,t:now,x:e.clientX,y:e.clientY};},{passive:true});})();
-</script><script>(()=>{const sc=document.getElementById('freeze-table-scroll'),bar=document.getElementById('ledger-vertical-range'),table=sc.querySelector('table');function sync(){const max=Math.max(0,sc.scrollHeight-sc.clientHeight);bar.max=max;bar.value=Math.min(max,sc.scrollTop);bar.disabled=!max;}bar.addEventListener('input',()=>{sc.scrollTop=Number(bar.value)});let frame=0;function queueSync(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}sc.addEventListener('scroll',queueSync,{passive:true});const ro=new ResizeObserver(queueSync);ro.observe(sc);ro.observe(table);new MutationObserver(queueSync).observe(table,{childList:true,subtree:true});sync();})();</script></body></html>
+</script><script>(()=>{const sc=document.getElementById('freeze-table-scroll'),bar=document.getElementById('ledger-vertical-range'),table=sc.querySelector('table');function sync(){const max=Math.max(0,sc.scrollHeight-sc.clientHeight);bar.max=max;bar.value=Math.min(max,sc.scrollTop);bar.disabled=!max;}bar.addEventListener('input',()=>{sc.scrollTop=Number(bar.value)});let frame=0;function queueSync(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;sync()})}sc.addEventListener('scroll',queueSync,{passive:true});const ro=new ResizeObserver(queueSync);ro.observe(sc);ro.observe(table);new MutationObserver(queueSync).observe(table,{childList:true,subtree:true});sync();})();</script><script id="drive-session-v60">(()=>{const connect=document.getElementById('cloud-connect');const forget=document.createElement('button');forget.type='button';forget.className=connect.className;forget.textContent='Forget Google session';forget.title='Remove saved Drive authorization from this device';forget.onclick=()=>{if(busy){showToast('Wait for cloud operation to finish.');return;}clearDriveSession();loaded=false;autoSaveBlocked=true;connect.textContent='Connect Google';setAutosaveStatus('Google session cleared — local data kept',false);};connect.after(forget);if(token && Date.now()<expires){setAutosaveStatus('Restoring Google session…');setTimeout(()=>connectCloud(true),250);}else if(lastCloudSnapshot!==null){setAutosaveStatus('Google session expired — tap Connect Google',false);}})();</script></body></html>
