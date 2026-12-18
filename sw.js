@@ -1,4 +1,4 @@
-const CACHE='cashflow-shell-v2-43';
+const CACHE='cashflow-shell-v2-44';
 const root=new URL('./',self.location.href), shell=new URL('index.html',root).href;
 const assets=['index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(assets.map(x=>new Request(new URL(x,root),{cache:'reload'})));await self.skipWaiting();})()));
