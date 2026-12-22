@@ -952,7 +952,7 @@ html body #accounts-card #account-list
 </script>
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-48"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading"></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.48</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-49"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading"></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.49</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -993,7 +993,7 @@ html body #accounts-card #account-list
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.48</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.49</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -1132,6 +1132,7 @@ html body #accounts-card #account-list
 <option value="Scheduled">Scheduled</option>
 </select>
 <input aria-label="Filter by description" class="flex-1 sm:flex-none text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-teal-600 sm:min-w-[170px]" id="filter-description" oninput="renderAll()" placeholder="Search description..." type="search"/>
+<input aria-label="Filter by payee or payer" class="flex-1 sm:flex-none text-xs font-medium bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-teal-600 sm:min-w-[170px]" id="filter-payee-payer" oninput="renderAll()" placeholder="Search payee / payer..." type="search"/>
 </div>
 </div>
 <!-- Quick Add Transaction Form (Supports daily, weekly, or monthly recurring transactions) -->
@@ -1155,7 +1156,11 @@ html body #accounts-card #account-list
 <input autocomplete="off" class="hidden mt-1 w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-teal-600" id="add-category-new" placeholder="Enter new category" type="text"/>
 </div>
 <div class="col-span-1 sm:col-span-2">
-<label class="block text-[10px] font-bold uppercase text-slate-500 mb-1" for="add-subcategory">Sub-category</label><input autocomplete="off" id="add-subcategory-new" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5" placeholder="New sub-category" type="text" hidden/><select autocomplete="off" id="add-subcategory" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5" onchange="toggleNewSubcategory()"><option value="">Optional</option></select></div><div class="col-span-1 sm:col-span-2">
+<label class="block text-[10px] font-bold uppercase text-slate-500 mb-1" for="add-subcategory">Sub-category</label><input autocomplete="off" id="add-subcategory-new" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5" placeholder="New sub-category" type="text" hidden/><select autocomplete="off" id="add-subcategory" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5" onchange="toggleNewSubcategory()"><option value="">Optional</option></select></div><section id="cf349-party-field">
+<label id="cf349-party-label" for="add-payee-payer" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Payee (optional)</label>
+<input autocomplete="off" id="add-payee-payer" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-teal-600" placeholder="Merchant or recipient" type="text"/>
+</section>
+<div class="col-span-1 sm:col-span-2">
 <label class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Description</label>
 <input autocomplete="off" class="w-full text-xs border border-slate-300 rounded-lg px-2 py-1.5 focus:outline-none focus:border-teal-600" id="add-desc" placeholder="Item details (optional)" type="text"/>
 </div>
@@ -1208,6 +1213,7 @@ html body #accounts-card #account-list
 <th class="py-2.5 px-2 text-center w-[86px] bg-slate-800 cf31-wrap-header cf324-balance-heading">Projected<span class="cf31-header-second"> Balance</span></th>
 <th class="py-2.5 px-1.5 notes-column">Notes</th>
 <th class="no-print py-2.5 px-1 text-center w-[30px]"></th>
+<th class="cf349-party-column py-2.5 px-1.5">Payee / Payer</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-slate-200" id="ledger-tbody"></tbody>
@@ -1925,10 +1931,10 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     }
     function ledgerTodayDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
     function scrollLedgerDate(date){const sc=document.getElementById('freeze-table-scroll'), rows=Array.from(document.getElementById('ledger-tbody').rows);const tr=rows.find(r=>r.dataset.ledgerDate>=date)||rows[rows.length-1];if(!tr){sc.scrollTop=0;return;}const header=sc.querySelector('thead');const top=tr.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-(header?.offsetHeight||0)-sc.clientTop;sc.scrollTop=Math.max(0,top);}
-    function jumpLedgerToday(){const defaults={'ledger-year':String(new Date().getFullYear()),'filter-from':'','filter-to':'','filter-category':'ALL','filter-account':'ALL','filter-subcategory':'','filter-status':'ALL','filter-description':''};let changed=false;for(const [id,value] of Object.entries(defaults)){const el=document.getElementById(id);if(el&&el.value!==value){el.value=value;changed=true;}}if(changed){window._ledgerJump=true;renderAll();}else scrollLedgerDate(ledgerTodayDate());}
+    function jumpLedgerToday(){const defaults={'ledger-year':String(new Date().getFullYear()),'filter-from':'','filter-to':'','filter-category':'ALL','filter-account':'ALL','filter-subcategory':'','filter-status':'ALL','filter-description':'','filter-payee-payer':''};let changed=false;for(const [id,value] of Object.entries(defaults)){const el=document.getElementById(id);if(el&&el.value!==value){el.value=value;changed=true;}}if(changed){window._ledgerJump=true;renderAll();}else scrollLedgerDate(ledgerTodayDate());}
     const ledgerMobileMedia = matchMedia('(max-width:767px)');
-    const ledgerMobileOrder = [1,3,4,6,8,9,10,0,2,5,7,11,12];
-    const ledgerDesktopOrder = Array.from({length:13},(_,i)=>i);
+    const ledgerMobileOrder = [1,3,4,6,8,9,10,0,2,5,13,7,11,12];
+    const ledgerDesktopOrder = Array.from({length:14},(_,i)=>i);
     let ledgerMobileLayout = false;
     function syncLedgerColumnOrder(mobile=ledgerMobileMedia.matches){
       if(mobile===ledgerMobileLayout)return;
@@ -1936,14 +1942,14 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const oldOrder=ledgerMobileLayout?ledgerMobileOrder:ledgerDesktopOrder;
       const newOrder=mobile?ledgerMobileOrder:ledgerDesktopOrder;
       const table=document.querySelector('#freeze-table-scroll table');
-      for(const row of table.rows){const cells=Array.from(row.cells);if(cells.length!==13)continue;const frag=document.createDocumentFragment();for(const i of newOrder)frag.append(cells[oldOrder.indexOf(i)]);row.append(frag);}
+      for(const row of table.rows){const cells=Array.from(row.cells);if(cells.length!==14)continue;const frag=document.createDocumentFragment();for(const i of newOrder)frag.append(cells[oldOrder.indexOf(i)]);row.append(frag);}
       ledgerMobileLayout=mobile;
       document.getElementById('freeze-table-scroll').scrollLeft=0;
     }
     function mobileLedgerRow(html){
       if(!ledgerMobileLayout)return html;
       const cells=html.match(/<td\b[\s\S]*?<\/td>/g);
-      if(!cells||cells.length!==13)return html;
+      if(!cells||cells.length!==14)return html;
       return html.slice(0,html.indexOf(cells[0]))+ledgerMobileOrder.map(i=>cells[i]).join('')+html.slice(html.lastIndexOf('</td>')+5);
     }
     syncLedgerColumnOrder();
@@ -2023,6 +2029,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       if(!lightweight314)refreshEntrySubcategories();
       const statusFilter = document.getElementById("filter-status").value;
       const descriptionFilter = (document.getElementById("filter-description")?.value || "").trim().toLocaleLowerCase();
+      const partyFilter = (document.getElementById("filter-payee-payer")?.value || "").trim().toLocaleLowerCase();
       const activeCatFilter = catSelect.value;
 
       document.getElementById("clear-filter-btn").classList.toggle("hidden", activeCatFilter === "ALL" && !subFilter);
@@ -2074,6 +2081,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
         if (subFilter.startsWith('sub:') && String(r.subcategory||'').trim() !== subFilter.slice(4)) return false;
         if (statusFilter !== "ALL" && r.status !== statusFilter) return false;
         if (descriptionFilter && !String(r.desc || "").toLocaleLowerCase().includes(descriptionFilter)) return false;
+        if (partyFilter && !String(r.payeePayer || "").toLocaleLowerCase().includes(partyFilter)) return false;
         return true;
       });
 
@@ -2113,7 +2121,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
 
       const filterKey=JSON.stringify([
         activeCatFilter,subFilter,statusFilter,
-        descriptionFilter,accountFilter,fromDate,toDate,ledgerYear,
+        descriptionFilter,partyFilter,accountFilter,fromDate,toDate,ledgerYear,
         window.cfWorkspaceActive?.()
           ?[window.cfWorkspaceQuery(),document.getElementById('cf35-status').value]
           :null
@@ -2181,6 +2189,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </td>
+            <td class="cf349-party-column py-1 px-1">${ledgerEditButton(r,'payeePayer',r.payeePayer||'—')}</td>
           </tr>
         `);
       };
@@ -3062,6 +3071,7 @@ function transactionEntryTime(id){
         : categoryChoice.trim();
       const subcategory = (document.getElementById("add-subcategory").value === "__NEW__" ? document.getElementById("add-subcategory-new").value : document.getElementById("add-subcategory").value).trim();
       const desc = document.getElementById("add-desc").value.trim();
+      const payeePayer = document.getElementById("add-payee-payer").value.trim();
       const amount = Number(document.getElementById("add-amount").value) || 0;
       const interval = Math.min(365, Math.max(1, parseInt(document.getElementById("add-interval").value, 10) || 1));
       const repeatUnit = document.getElementById("add-repeat-unit").value;
@@ -3093,6 +3103,7 @@ function transactionEntryTime(id){
           category,
           subcategory,
           desc: labelDesc,
+          payeePayer,
           status: completed ? (type === "Income" ? "Received" : "Paid") : "Scheduled",
           inflow: type === "Income" ? amount : 0,
           outflow: type === "Expense" ? amount : 0,
@@ -3106,6 +3117,7 @@ function transactionEntryTime(id){
       document.getElementById("add-subcategory").value = "";
       document.getElementById("add-subcategory-new").value = ""; toggleNewSubcategory();
       document.getElementById("add-desc").value = "";
+      document.getElementById("add-payee-payer").value = "";
       resetEntryTime("add-time");
       document.getElementById("add-amount").value = "";
       document.getElementById("add-interval").value = "1";
@@ -4000,7 +4012,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.48</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div><section><h3>About the app</h3><p>A personal finance workspace for recording income and expenses, tracking account balances, planning obligations and monitoring available cash.</p></section><section><h3>How to use</h3><ul><li>Quick entry: log income or expenses, or schedule future transactions.</li><li>Cards 3–6: analyze cash trajectory, monthly cashflow, allocation and categories.</li><li>Card 1: review, filter and edit your chronological ledger. Use Today to return to current transactions.</li><li>Card 2: manage accounts and move money between them.</li><li>Card 7: monitor projected cash below your safety buffer.</li><li>Connect Google and use Save to synchronize your records with Drive. Pending entries do not affect running balances.</li></ul></section><section><h3>What's new in <span id="about-release-version">V3.48</span></h3><ul><li>V3.48 — Expanded full-width autocomplete, up to 20 suggestions and precise anchoring above Description.</li><li>V3.47 — Upward autocomplete, frequent suggestions on focus and runtime diagnostics.</li><li>V3.46 — Android keyboard composition support and improved touch selection.</li><li>V3.45 — Autocomplete keyboard layout improvements.</li><li>V3.44 — Optional descriptions and historical autocomplete.</li></ul><h3>Recent improvements</h3><ul><li>V3.48 — Expanded full-width autocomplete, up to 20 suggestions and precise anchoring above Description.</li><li>V3.47 — Upward autocomplete, frequent suggestions on focus and runtime diagnostics.</li><li>V3.46 — Android keyboard composition support and improved touch selection.</li><li>V3.45 — Autocomplete keyboard layout improvements.</li><li>V3.44 — Optional descriptions and historical autocomplete.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.49</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div><section><h3>About the app</h3><p>A personal finance workspace for recording income and expenses, tracking account balances, planning obligations and monitoring available cash.</p></section><section><h3>How to use</h3><ul><li>Quick entry: log income or expenses, or schedule future transactions.</li><li>Cards 3–6: analyze cash trajectory, monthly cashflow, allocation and categories.</li><li>Card 1: review, filter and edit your chronological ledger. Use Today to return to current transactions.</li><li>Card 2: manage accounts and move money between them.</li><li>Card 7: monitor projected cash below your safety buffer.</li><li>Connect Google and use Save to synchronize your records with Drive. Pending entries do not affect running balances.</li></ul></section><section><h3>What's new in <span id="about-release-version">V3.49</span></h3><ul><li>V3.49 — Optional Payee/Payer field, historical autocomplete, dedicated search filter and swipe-accessible ledger column.</li><li>V3.48 — Expanded full-width autocomplete, up to 20 suggestions and precise anchoring above Description.</li><li>V3.47 — Upward autocomplete, frequent suggestions on focus and runtime diagnostics.</li><li>V3.46 — Android keyboard composition support and improved touch selection.</li><li>V3.45 — Autocomplete keyboard layout improvements.</li></ul><h3>Recent improvements</h3><ul><li>V3.49 — Optional Payee/Payer field, historical autocomplete, dedicated search filter and swipe-accessible ledger column.</li><li>V3.48 — Expanded full-width autocomplete, up to 20 suggestions and precise anchoring above Description.</li><li>V3.47 — Upward autocomplete, frequent suggestions on focus and runtime diagnostics.</li><li>V3.46 — Android keyboard composition support and improved touch selection.</li><li>V3.45 — Autocomplete keyboard layout improvements.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -4292,7 +4304,7 @@ html body.dark #mobile-ledger-filters{color-scheme:dark;}html body:not(.dark) #m
 @media screen and (max-width:1279px){
 html body #freeze-ledger-controls.filters-open #mobile-ledger-filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%!important;}
 html body #mobile-ledger-filters > :is(label,select,input,#ledger-all-dates){width:100%!important;max-width:none!important;margin:0!important;}
-#mobile-ledger-filters #ledger-year-control{grid-row:1;grid-column:1}#mobile-ledger-filters #ledger-all-dates{grid-row:1;grid-column:2}#mobile-ledger-filters .ledger-from{grid-row:2;grid-column:1}#mobile-ledger-filters .ledger-to{grid-row:2;grid-column:2}#mobile-ledger-filters #filter-category{grid-column:1/-1}#mobile-ledger-filters #filter-description{grid-column:auto;}
+#mobile-ledger-filters #ledger-year-control{grid-row:1;grid-column:1}#mobile-ledger-filters #ledger-all-dates{grid-row:1;grid-column:2}#mobile-ledger-filters .ledger-from{grid-row:2;grid-column:1}#mobile-ledger-filters .ledger-to{grid-row:2;grid-column:2}#mobile-ledger-filters #filter-category{grid-column:1/-1}#mobile-ledger-filters #filter-description{grid-column:auto;}#mobile-ledger-filters #filter-payee-payer{grid-column:auto;}
 }
 </style><style id="dashboard-polish-v219">
 @media screen {
@@ -5239,6 +5251,7 @@ function openLiquidReconciliation(){
 
   if(previous){
    el('add-type').value=previous.type;
+   window.cf349SyncPartyLabel?.();
    entryIndex263=null;
    refreshCategorySuggestions(true);
    setSelect('add-account',previous.account);
@@ -5278,7 +5291,7 @@ function openLiquidReconciliation(){
 
   const fields={};
   for(const id of [
-   'add-date','add-time','add-desc','add-amount',
+   'add-date','add-time','add-desc','add-amount','add-payee-payer',
    'add-category-new','add-subcategory-new',
    'add-interval','add-repeat','add-repeat-unit'
   ])fields[id]=el(id).value;
@@ -5316,6 +5329,8 @@ function openLiquidReconciliation(){
   el('add-time').value=tx.time||'';
   el('add-time').dataset.manualTime='1';
   el('add-desc').value=tx.desc||'';
+  el('add-payee-payer').value=tx.payeePayer||'';
+  window.cf349SyncPartyLabel?.();
   el('add-amount').value=Number(tx.inflow)||Number(tx.outflow)||0;
   el('add-amount').min='0';
   el('add-category').required=false;
@@ -5385,6 +5400,7 @@ function openLiquidReconciliation(){
    category,
    subcategory,
    desc:el('add-desc').value.trim(),
+   payeePayer:el('add-payee-payer').value.trim(),
    note:el('cf291-note').value,
    inflow:type==='Income'?amount:0,
    outflow:type==='Expense'?amount:0,
@@ -7012,7 +7028,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
    ?ledgerMobileOrder:ledgerDesktopOrder;
 
   for(const row of table.rows){
-   if(row.cells.length!==13)continue;
+   if(row.cells.length!==14)continue;
 
    Array.from(row.cells).forEach((cell,pos)=>{
     const index=order[pos];
@@ -7291,7 +7307,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
     tr.className='cf38-group-row';
 
     const td=document.createElement('td');
-    td.colSpan=13;
+    td.colSpan=14;
 
     const button=document.createElement('button');
     button.type='button';
@@ -7585,7 +7601,8 @@ html body #freeze-ledger-panel.chart-zoomed-card
   'ledger-year','filter-from','filter-to',
   'filter-category','filter-account',
   'filter-subcategory','filter-status',
-  'filter-description'
+  'filter-description',
+  'filter-payee-payer'
  ];
 
  const el=id=>document.getElementById(id);
@@ -7953,7 +7970,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
 
  function restore(){
   for(const row of table.rows){
-   if(row.cells.length!==13)continue;
+   if(row.cells.length!==14)continue;
 
    const cells=canonicalCells(row);
 
@@ -7998,13 +8015,13 @@ html body #freeze-ledger-panel.chart-zoomed-card
   const widths={
    0:7,1:13,2:12,3:22,4:22,
    5:20,6:34,7:16,8:18,9:18,
-   10:23,11:22,12:7
+   10:23,11:22,12:7,13:24
   };
 
   const primary=[];
 
   order.forEach((index,pos)=>{
-   if(index===12)return;
+   if(index===12||index===13)return;
    if(index===0&&!bulkOpen)return;
 
    if(index===0||selected.has(index)){
@@ -8012,22 +8029,38 @@ html body #freeze-ledger-panel.chart-zoomed-card
    }
   });
 
-  const extra=Array.from({length:13},(_,i)=>i)
+  const extra=Array.from({length:14},(_,i)=>i)
    .filter(pos=>
     !primary.includes(pos)&&
     order[pos]!==0&&order[pos]!==12
    );
 
-  const hidden=Array.from({length:13},(_,i)=>i)
+  const hidden=Array.from({length:14},(_,i)=>i)
    .filter(pos=>
     !primary.includes(pos)&&!extra.includes(pos)
    );
 
-  const sequence=[...primary,...extra,...hidden];
+  const partyPos=order.indexOf(13);
+   const subcategoryPos=order.indexOf(5);
+   const partyExtraIndex=extra.indexOf(partyPos);
+
+   if(partyExtraIndex>=0){
+    extra.splice(partyExtraIndex,1);
+    const subcategoryExtraIndex=extra.indexOf(subcategoryPos);
+
+    extra.splice(
+     subcategoryExtraIndex>=0
+      ?subcategoryExtraIndex+1
+      :0,
+     0,partyPos
+    );
+   }
+
+   const sequence=[...primary,...extra,...hidden];
   const visible=new Set([...primary,...extra]);
 
   for(const row of table.rows){
-   if(row.cells.length!==13)continue;
+   if(row.cells.length!==14)continue;
 
    if(rowCache.get(row)===signature)continue;
 
@@ -8066,7 +8099,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
   const extraWidths={
    2:64,3:100,4:110,5:110,
    6:150,7:85,8:85,9:85,
-   10:110,11:150
+   10:110,11:150,13:140
   };
 
   const columnWidths=primary.map(pos=>
@@ -8095,7 +8128,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
    'px!important;table-layout:fixed!important}'
   ];
 
-  for(let i=0;i<13;i++){
+  for(let i=0;i<14;i++){
    const pos=i+1;
 
    const selector=
@@ -8232,7 +8265,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
   if(height<=0)return '';
 
   return '<tr class="cf312-spacer" aria-hidden="true">'+
-   '<td colspan="13" style="height:'+height+
+   '<td colspan="14" style="height:'+height+
    'px"></td></tr>';
  }
 
@@ -8386,7 +8419,7 @@ html body #freeze-ledger-panel.chart-zoomed-card
    'filter-account':'ALL',
    'filter-subcategory':'',
    'filter-status':'ALL',
-   'filter-description':''
+   'filter-description':'','filter-payee-payer':''
   };
 
   for(const [id,value] of Object.entries(defaults)){
@@ -9756,9 +9789,9 @@ td.cf324-balance-value{
  // Primary columns total exactly 100%.
  const proportions=[11,14,14,19,10,11,21];
 
- // Selection, Time, Sub-category,
+ // Selection, Time, Sub-category, Payee/Payer,
  // Status, Notes and Actions.
- const additional=[32,48,112,76,92,30];
+ const additional=[32,48,112,140,76,92,30];
 
  let frame=0;
  let lastWidth=-1;
@@ -11146,7 +11179,7 @@ body.dark .cf343-table th{
    'filter-account':'ALL',
    'filter-subcategory':'',
    'filter-status':'ALL',
-   'filter-description':'',
+   'filter-description':'','filter-payee-payer':'',
    'cf37-sort':'oldest',
    'cf38-group':'none'
   };
@@ -11303,7 +11336,7 @@ body.dark .cf343-table th{
 
 <style id="description-autocomplete-v344">
 
-html body #quick-entry-dialog > #cf344-suggestions{
+html body #quick-entry-dialog > :is(#cf344-suggestions,#cf349-party-suggestions){
  position:absolute!important;
 
  z-index:10000!important;
@@ -11323,11 +11356,11 @@ html body #quick-entry-dialog > #cf344-suggestions{
  box-shadow:0 5px 20px #0005;
 }
 
-html body #quick-entry-dialog > #cf344-suggestions[hidden]{
+html body #quick-entry-dialog > :is(#cf344-suggestions,#cf349-party-suggestions)[hidden]{
  display:none!important;
 }
 
-#cf344-suggestions .cf344-suggestion{
+:is(#cf344-suggestions,#cf349-party-suggestions) .cf344-suggestion{
  display:flex;
  align-items:center;
  gap:8px;
@@ -11341,22 +11374,22 @@ html body #quick-entry-dialog > #cf344-suggestions[hidden]{
  overflow-wrap:anywhere;
 }
 
-#cf344-suggestions .cf344-suggestion:last-child{
+:is(#cf344-suggestions,#cf349-party-suggestions) .cf344-suggestion:last-child{
  border-bottom:0;
 }
 
-#cf344-suggestions .cf344-suggestion[aria-selected="true"]{
+:is(#cf344-suggestions,#cf349-party-suggestions) .cf344-suggestion[aria-selected="true"]{
  background:rgba(100,145,105,.22);
  border-radius:5px;
 }
 
-#cf344-suggestions .cf344-empty{
+:is(#cf344-suggestions,#cf349-party-suggestions) .cf344-empty{
  padding:10px;
  font-size:12px;
  color:var(--t-muted,#888);
 }
 
-#cf344-suggestions .cf344-history-icon{
+:is(#cf344-suggestions,#cf349-party-suggestions) .cf344-history-icon{
  flex:none;
  width:14px;
  height:14px;
@@ -11367,14 +11400,14 @@ html body #quick-entry-dialog > #cf344-suggestions[hidden]{
 
 
 <script id="description-autocomplete-v344-script">
-function cf344RankDescriptions(history,query,limit=8){
+function cf344RankDescriptions(history,query,limit=8,field='desc'){
  const q=String(query||'').trim().toLowerCase();
 
 
  const unique=new Map();
 
  for(const t of history){
-  const text=String(t.desc||'').trim();
+  const text=String(t[field]||'').trim();
   const key=text.toLowerCase();
 
   if(!key||!key.includes(q))continue;
@@ -11412,7 +11445,8 @@ function cf344RankDescriptions(history,query,limit=8){
 }
 
 
-(()=>{
+function cf349InitAutocomplete(inputId,field,listId){
+ const isParty=field==='payeePayer';
  const stats={
   initialized:false,
   searches:0,
@@ -11422,10 +11456,14 @@ function cf344RankDescriptions(history,query,limit=8){
   error:''
  };
 
- window.cf347AutocompleteStats=()=>({...stats});
+ if(isParty){
+  window.cf349PartyAutocompleteStats=()=>({...stats});
+ }else{
+  window.cf347AutocompleteStats=()=>({...stats});
+ }
 
  function init(){
-  const input=document.getElementById('add-desc');
+  const input=document.getElementById(inputId);
   const dialog=document.getElementById('quick-entry-dialog');
   const form=document.getElementById('add-transaction-form');
 
@@ -11437,10 +11475,13 @@ function cf344RankDescriptions(history,query,limit=8){
   if(stats.initialized)return true;
 
   const list=document.createElement('section');
-  list.id='cf344-suggestions';
+  list.id=listId;
   list.hidden=true;
   list.setAttribute('role','listbox');
-  list.setAttribute('aria-label','Previous descriptions');
+  list.setAttribute(
+   'aria-label',
+   isParty?'Previous payees and payers':'Previous descriptions'
+  );
 
   // Independent of the transaction form grid.
   dialog.appendChild(list);
@@ -11575,7 +11616,7 @@ function cf344RankDescriptions(history,query,limit=8){
     stats.historyCount=history.length;
 
     suggestions=cf344RankDescriptions(
-     history,input.value,20
+     history,input.value,20,field
     );
 
     stats.matchCount=suggestions.length;
@@ -11598,12 +11639,12 @@ function cf344RankDescriptions(history,query,limit=8){
     message.className='cf344-empty';
 
     message.textContent=stats.error
-     ?'Description history unavailable'
+     ?(isParty?'Payee/Payer history unavailable':'Description history unavailable')
      :stats.historyCount===0
       ?'No transaction history yet'
       :input.value.trim()
-       ?'No matching descriptions'
-       :'No saved descriptions yet';
+       ?(isParty?'No matching payees or payers':'No matching descriptions')
+       :(isParty?'No saved payees or payers yet':'No saved descriptions yet');
 
     fragment.append(message);
    }
@@ -11611,7 +11652,7 @@ function cf344RankDescriptions(history,query,limit=8){
    suggestions.forEach((description,i)=>{
     const row=document.createElement('div');
 
-    row.id='cf344-option-'+i;
+    row.id=(isParty?'cf349-party-option-':'cf344-option-')+i;
     row.className='cf344-suggestion';
     row.dataset.index=String(i);
 
@@ -11644,11 +11685,17 @@ function cf344RankDescriptions(history,query,limit=8){
   }
 
   function activate(){
+   dialog.querySelectorAll(
+    '#cf344-suggestions,#cf349-party-suggestions'
+   ).forEach(other=>{
+    if(other!==list)other.hidden=true;
+   });
+
    dismissed=false;
    schedule();
   }
 
-  input.addEventListener('focus',schedule);
+  input.addEventListener('focus',activate);
   input.addEventListener('click',activate);
   input.addEventListener('input',activate);
   input.addEventListener('compositionupdate',activate);
@@ -11793,8 +11840,102 @@ function cf344RankDescriptions(history,query,limit=8){
   );
  }
 
-})();
+}
+
+cf349InitAutocomplete(
+ 'add-desc','desc','cf344-suggestions'
+);
+
+cf349InitAutocomplete(
+ 'add-payee-payer','payeePayer','cf349-party-suggestions'
+);
 
 </script>
+
+
+<style id="payee-payer-v349">
+#add-transaction-form>#cf349-party-field{
+ grid-column:1/-1!important;
+ min-width:0;
+ width:100%;
+ box-sizing:border-box;
+}
+
+#cf349-party-field #add-payee-payer{
+ width:100%;
+ min-width:0;
+ box-sizing:border-box;
+ background:var(--t-panel,#fff)!important;
+ color:var(--t-fg,#334155)!important;
+ border-color:var(--t-border,#94a3b8)!important;
+}
+
+body.dark #cf349-party-field #add-payee-payer{
+ background:var(--t-panel,#1e293b)!important;
+ color:var(--t-fg,#e2e8f0)!important;
+}
+</style>
+
+<script id="payee-payer-v349-script">
+(()=>{
+ const type=document.getElementById('add-type');
+ const input=document.getElementById('add-payee-payer');
+ const label=document.getElementById('cf349-party-label');
+ const dialog=document.getElementById('quick-entry-dialog');
+
+ if(!type||!input||!label||!dialog)return;
+
+ window.cf349SyncPartyLabel=()=>{
+  const income=type.value==='Income';
+
+  label.textContent=income
+   ?'Payer (optional)'
+   :'Payee (optional)';
+
+  input.placeholder=income
+   ?'Person or source of income'
+   :'Merchant or recipient';
+ };
+
+ type.addEventListener('change',window.cf349SyncPartyLabel);
+
+ new MutationObserver(window.cf349SyncPartyLabel)
+  .observe(dialog,{
+   attributes:true,
+   attributeFilter:['open']
+  });
+
+ window.cf349SyncPartyLabel();
+})();
+</script>
+
+
+<style id="payee-payer-ledger-v349">
+html body #freeze-table-scroll
+.desktop-ledger-table .cf349-party-column{
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+html body #freeze-table-scroll
+.desktop-ledger-table .cf349-party-column .ledger-pick{
+ width:100%;
+ min-width:0;
+ text-align:left;
+ overflow:hidden;
+ text-overflow:ellipsis;
+}
+
+html body #freeze-ledger-panel:not(.chart-zoomed-card)
+#freeze-table-scroll.cf325-fitted
+.desktop-ledger-table thead th:nth-child(14),
+html body #freeze-ledger-panel:not(.chart-zoomed-card)
+#freeze-table-scroll.cf325-fitted
+.desktop-ledger-table tbody tr[data-swipe-id]>td:nth-child(14){
+ width:var(--cf325-col-14,140px)!important;
+ min-width:0!important;
+ max-width:var(--cf325-col-14,140px)!important;
+}
+</style>
 
 </body></html>
