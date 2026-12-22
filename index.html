@@ -1077,16 +1077,21 @@ window.cf357AkiActive = function(){
 
 
 <script id="quick-entry-performance-v358">
+window.cf359LayoutHold=false;
+
 window.cf358EntryActive=function(){
  return Boolean(
   window.CashFlowNative?.authorizeAki355 &&
-  document.getElementById("quick-entry-dialog")?.open
+  (
+   window.cf359LayoutHold ||
+   document.getElementById("quick-entry-dialog")?.open
+  )
  );
 };
 </script>
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-58"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.58</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-59"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.59</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1127,7 +1132,7 @@ window.cf358EntryActive=function(){
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.58</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.59</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -2126,6 +2131,14 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       const lightweight314 =
         mode === 'workspace-only';
 
+      const priority359 =
+        mode === 'entry-priority' &&
+        !!window.CashFlowNative?.authorizeAki355;
+
+      if(!priority359&&!lightweight314){
+        window.cf359CancelDeferred?.();
+      }
+
       if(!lightweight314){
       syncNativeReminders();
       window._initialRenderPending = false;
@@ -2138,7 +2151,9 @@ const THEME_KEY = "ph_cashflow_theme_v1";
 
       if(!lightweight314){
         checkCashWarning(currentBalances);
-        renderAccounts(currentBalances);
+        if(!priority359){
+          renderAccounts(currentBalances);
+        }
       }
 
       const { rows, totalInflow, totalOutflow, inflowCount, endingBalance, lowest } = computeLedger();
@@ -2177,7 +2192,8 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       liquidEl.classList.toggle('text-amber-700', liquidFunds >= 0 && liquidFunds < tightThreshold);
       liquidEl.classList.toggle('text-rose-700', liquidFunds < 0);
       document.getElementById('kpi-liquid-sub').textContent = liquidFunds < tightThreshold ? 'Below cash threshold' : 'Current spendable cash';
-      window._kpiRows = rows; renderKpiYear();
+      window._kpiRows = rows;
+      if(!priority359)renderKpiYear();
 
       }
 
@@ -2359,6 +2375,11 @@ const THEME_KEY = "ph_cashflow_theme_v1";
       bulkRefresh();
 
       if(lightweight314)return;
+
+      if(priority359){
+        window.cf359QueueDeferred();
+        return;
+      }
 
       renderTightWindows(tightRows);
       const cashRows=rows.map(r=>({...r,inflow:r.cashIn,outflow:r.cashOut}));
@@ -3260,7 +3281,10 @@ function transactionEntryTime(id){
 
       saveData(true, true);
       if(completed && type === "Expense" && accountClass(document.getElementById("add-account").value)==="credit-card" && localStorage.getItem("cfPurchaseAlerts")==="yes") window.CashFlowNative?.purchaseNotice(accountName(document.getElementById("add-account").value)+": ₱"+amount.toFixed(2)+" — "+desc);
-      renderAll();
+      renderAll(
+        quick&&window.CashFlowNative?.authorizeAki355
+          ?'entry-priority':undefined
+      );
       if(quick) {
         document.getElementById("quick-entry-message").textContent = "Transaction added to ledger.";
         const dialog = document.getElementById("quick-entry-dialog");
@@ -4198,13 +4222,17 @@ const bulkToggle=document.getElementById('bulk-toggle');bulkToggle.addEventListe
  }
 });
 b.onclick=open;document.getElementById('quick-entry-close').onclick=()=>d.close();d.addEventListener('close',()=>{
+ if(window.CashFlowNative?.authorizeAki355){
+  window.cf359HoldLayout?.();
+ }
  const label='+ Add Scheduled Transaction(s)';
  if(submit.textContent!==label)submit.textContent=label;
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
   if(d.open)return;
-  document.dispatchEvent(new Event('cashflow-entry-closed'));
+  if(!window.CashFlowNative?.authorizeAki355){
+   document.dispatchEvent(new Event('cashflow-entry-closed'));
+  }
   if(window.CashFlowNative?.authorizeAki355){
-   window.dispatchEvent(new Event('resize'));
    const check=()=>{if(!d.open)checkCashWarning();};
    if(window.requestIdleCallback){
     requestIdleCallback(check,{timeout:200});
@@ -4226,7 +4254,8 @@ document.addEventListener('pointerup',e=>{const a=start;start=null;if(!a||a.id!=
  if(window.cf357AkiActive?.()||window.cf358EntryActive?.())return;
  if(!frame)frame=requestAnimationFrame(()=>{
   frame=0;
-  if(!window.cf357AkiActive?.())sync();
+  if(!window.cf357AkiActive?.()&&
+      !window.cf358EntryActive?.())sync();
  });
 }sc.addEventListener('scroll',queueSync,{passive:true});const ro=new ResizeObserver(queueSync);ro.observe(sc);ro.observe(table);new MutationObserver(queueSync).observe(table,{childList:true,subtree:true});sync();})();</script><script id="drive-session-v60">(()=>{const connect=document.getElementById('cloud-connect');const forget=document.createElement('button');forget.type='button';forget.id='cloud-forget-session';forget.className=connect.className;forget.textContent='Sign out / switch account';forget.title='Remove saved Drive authorization from this device';forget.onclick=()=>{if(busy){showToast('Wait for cloud operation to finish.');return;}if(!confirm('Sign out and hide this account ledger on this device? Local records are retained for your next sign-in.'))return;saveData();clearDriveSession();localStorage.removeItem(PROFILE_KEY);location.reload();};connect.after(forget);if(token && Date.now()<expires){setAutosaveStatus('Restoring Google session…');setTimeout(()=>connectCloud(true),1500);}else if(lastCloudSnapshot!==null){setAutosaveStatus('Google session expired — tap Connect Google',false);}})();</script><style>
 .ledger-pick{display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;width:100%;cursor:pointer;font-size:11px}.ledger-pick span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4259,7 +4288,8 @@ window.openLedgerPicker=(rowId,key)=>{const tx=transactions.find(t=>t.id===rowId
 </style><script id="account-scroll-v66">(()=>{const list=document.getElementById('account-list'),bar=document.getElementById('account-vertical-range'),card=document.getElementById('accounts-card');let frame=0;function sync(){frame=0;const max=Math.max(0,list.scrollHeight-list.clientHeight);bar.max=max;bar.value=Math.min(max,list.scrollTop);bar.disabled=!max;bar.style.top=list.offsetTop+'px';bar.style.height=list.offsetHeight+'px';}function queue(){
  if(window.cf357AkiActive?.()||window.cf358EntryActive?.())return;
  if(!frame)frame=requestAnimationFrame(()=>{
-  if(window.cf357AkiActive?.()){frame=0;return;}
+  if(window.cf357AkiActive?.()||
+      window.cf358EntryActive?.()){frame=0;return;}
   sync();
  });
 }bar.addEventListener('input',()=>{list.scrollTop=Number(bar.value)});list.addEventListener('scroll',queue,{passive:true});const ro=new ResizeObserver(queue);ro.observe(list);ro.observe(card);new MutationObserver(queue).observe(list,{childList:true,subtree:true});queue();})();</script><style>#move-editor{margin:auto;width:min(460px,calc(100% - 32px));max-height:90dvh;overflow:auto;padding:22px;border:1px solid #cbd5e1;border-radius:16px;background:white;color:#0f172a;box-shadow:0 20px 70px #0005;box-sizing:border-box}#move-editor::backdrop{background:#020617aa}body.dark #move-editor{background:#111827;color:#e2e8f0;border-color:#334155}#move-editor h2{font-size:16px;font-weight:700}#move-editor label{display:grid;gap:5px;font-size:12px;margin:12px 0}#move-editor input,#move-editor select{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;color:inherit}body.dark #move-editor input,body.dark #move-editor select{background:#0f172a;border-color:#334155}#move-editor input[type=color]{height:38px;padding:4px}#move-editor .ae-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border:1px solid #64748b55;border-radius:9px;margin:14px 0;font-size:12px}#move-editor .ae-summary strong{display:block;font-size:17px}#move-editor .ae-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}#move-editor button{padding:8px 15px;border-radius:7px;background:#e2e8f0;color:#334155;font-size:13px}body.dark #move-editor button{background:#1e293b;color:#e2e8f0}#move-editor button[type=submit]{background:#465b32;color:white}#move-editor small{font-size:11px;color:#94a3b8}#move-editor [hidden]{display:none!important}
@@ -4328,7 +4358,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.58</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div><section><h3>About the app</h3><p>A personal finance workspace for recording income and expenses, tracking account balances, planning obligations and monitoring available cash.</p></section><section><h3>How to use</h3><ul><li>Quick entry: log income or expenses, or schedule future transactions.</li><li>Cards 3–6: analyze cash trajectory, monthly cashflow, allocation and categories.</li><li>Card 1: review, filter and edit your chronological ledger. Use Today to return to current transactions.</li><li>Card 2: manage accounts and move money between them.</li><li>Card 7: monitor projected cash below your safety buffer.</li><li>Connect Google and use Save to synchronize your records with Drive. Pending entries do not affect running balances.</li></ul></section><section><h3>What's new in <span id="about-release-version">V3.58</span></h3><ul><li>V3.58 — Faster transaction window opening and closing, reduced background layout processing and optimized form initialization.</li><li>V3.57 — Aki keyboard performance optimization and dashboard layout suspension.</li><li>V3.56 — Fullscreen Aki, keyboard-aware chat and formatted AI responses.</li><li>V3.55 — Native Google authentication and theme-responsive Aki chat.</li><li>V3.54 — Golden Amber appearance preset.</li></ul><h3>Recent improvements</h3><ul><li>V3.58 — Faster transaction window opening and closing, reduced background layout processing and optimized form initialization.</li><li>V3.57 — Aki keyboard performance optimization and dashboard layout suspension.</li><li>V3.56 — Fullscreen Aki, keyboard-aware chat and formatted AI responses.</li><li>V3.55 — Native Google authentication and theme-responsive Aki chat.</li><li>V3.54 — Golden Amber appearance preset.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.59</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div><section><h3>About the app</h3><p>A personal finance workspace for recording income and expenses, tracking account balances, planning obligations and monitoring available cash.</p></section><section><h3>How to use</h3><ul><li>Quick entry: log income or expenses, or schedule future transactions.</li><li>Cards 3–6: analyze cash trajectory, monthly cashflow, allocation and categories.</li><li>Card 1: review, filter and edit your chronological ledger. Use Today to return to current transactions.</li><li>Card 2: manage accounts and move money between them.</li><li>Card 7: monitor projected cash below your safety buffer.</li><li>Connect Google and use Save to synchronize your records with Drive. Pending entries do not affect running balances.</li></ul></section><section><h3>What's new in <span id="about-release-version">V3.59</span></h3><ul><li>V3.59 — Priority rendering for Liquid Funds and recent transactions, deferred dashboard and layout processing.</li><li>V3.58 — Transaction window performance optimization.</li><li>V3.57 — Aki keyboard performance optimization.</li><li>V3.56 — Fullscreen Aki and formatted AI responses.</li><li>V3.55 — Native Google authentication.</li></ul><h3>Recent improvements</h3><ul><li>V3.59 — Priority rendering for Liquid Funds and recent transactions, deferred dashboard and layout processing.</li><li>V3.58 — Transaction window performance optimization.</li><li>V3.57 — Aki keyboard performance optimization.</li><li>V3.56 — Fullscreen Aki and formatted AI responses.</li><li>V3.55 — Native Google authentication.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -4449,7 +4479,8 @@ body[data-palette92] *::-webkit-scrollbar-thumb{background:var(--t-border)!impor
 </style><script id="alert-scroll-v93-script">(()=>{const list=document.getElementById('tight-windows-list'),bar=document.getElementById('alert-vertical-range'),card=document.getElementById('freeze-alert-card');let frame=0;function sync(){frame=0;const max=Math.max(0,list.scrollHeight-list.clientHeight);bar.max=max;bar.value=Math.min(max,list.scrollTop);bar.disabled=!max;bar.style.top=list.offsetTop+'px';bar.style.height=list.offsetHeight+'px';}function queue(){
  if(window.cf357AkiActive?.()||window.cf358EntryActive?.())return;
  if(!frame)frame=requestAnimationFrame(()=>{
-  if(window.cf357AkiActive?.()){frame=0;return;}
+  if(window.cf357AkiActive?.()||
+      window.cf358EntryActive?.()){frame=0;return;}
   sync();
  });
 }bar.addEventListener('input',()=>{list.scrollTop=Number(bar.value)});list.addEventListener('scroll',queue,{passive:true});const ro=new ResizeObserver(queue);ro.observe(list);ro.observe(card);new MutationObserver(queue).observe(list,{childList:true,subtree:true});queue();})();</script><style id="category-ledger-v95">
@@ -4689,7 +4720,8 @@ html body #sticky-kpi-strip{padding-bottom:6px!important;}
 </style><script id="kpi-position-v219">(()=>{const strip=document.getElementById('sticky-kpi-strip');if(!strip)return;const track=document.createElement('div'),thumb=document.createElement('div');track.id='kpi-position-track';thumb.id='kpi-position-thumb';track.setAttribute('aria-hidden','true');track.append(thumb);document.body.append(track);let frame=0;function sync(){frame=0;const r=strip.getBoundingClientRect(),max=strip.scrollWidth-strip.clientWidth;track.hidden=max<=0||r.bottom<0||r.top>innerHeight;track.style.left=r.left+'px';track.style.top=(r.bottom-3)+'px';track.style.width=r.width+'px';const ratio=Math.min(1,strip.clientWidth/Math.max(1,strip.scrollWidth));thumb.style.width=(ratio*100)+'%';thumb.style.transform='translateX('+(max>0?Math.max(0,Math.min(1,strip.scrollLeft/max))*(1-ratio)/ratio*100:0)+'%)';}function queue(){
  if(window.cf357AkiActive?.()||window.cf358EntryActive?.())return;
  if(!frame)frame=requestAnimationFrame(()=>{
-  if(window.cf357AkiActive?.()){frame=0;return;}
+  if(window.cf357AkiActive?.()||
+      window.cf358EntryActive?.()){frame=0;return;}
   sync();
  });
 }strip.addEventListener('scroll',queue,{passive:true});window.addEventListener('scroll',queue,{passive:true});window.addEventListener('resize',queue);new ResizeObserver(queue).observe(strip);queue();})();</script><style id="ledger-columns-v220">
@@ -10274,7 +10306,8 @@ td.cf324-balance-value{
  function queue(){
   if(window.cf357AkiActive?.()||window.cf358EntryActive?.())return;
   if(!frame)frame=requestAnimationFrame(()=>{
-   if(window.cf357AkiActive?.()){frame=0;return;}
+   if(window.cf357AkiActive?.()||
+      window.cf358EntryActive?.()){frame=0;return;}
    fit();
   });
  }
@@ -12829,5 +12862,186 @@ body.aki-open356.aki-native356 #ai-quick-prompt:focus {
   border-color:var(--t-accent)!important;
 }
 </style>
+
+
+<script id="cf359-priority-rendering">
+(()=>{
+ let generation=0;
+ let timer=0;
+ let idle=0;
+
+ window.cf359CancelDeferred=()=>{
+  generation++;
+  clearTimeout(timer);
+  timer=0;
+
+  if(idle&&window.cancelIdleCallback){
+   cancelIdleCallback(idle);
+  }
+  idle=0;
+ };
+
+ window.cf359QueueDeferred=()=>{
+  window.cf359CancelDeferred();
+
+  const token=generation;
+
+  function schedule(){
+   if(token!==generation)return;
+
+   timer=setTimeout(()=>{
+    timer=0;
+    if(token!==generation)return;
+
+    const entry=document.getElementById(
+     "quick-entry-dialog"
+    );
+
+    if(entry?.open){
+     schedule();
+     return;
+    }
+
+    const run=()=>{
+     idle=0;
+     if(token!==generation)return;
+
+     if(entry?.open){
+      schedule();
+      return;
+     }
+
+     // Recalculate from current records.
+     // Never reuse an old financial snapshot.
+     const balances=accountBalances(true);
+     const {rows}=computeLedger();
+
+     checkCashWarning(balances);
+     renderAccounts(balances);
+
+     window._kpiRows=rows;
+     renderKpiYear();
+
+     const tightRows=rows.filter(r=>
+      r.status==="Scheduled"&&
+      r.balance<tightThreshold
+     );
+
+     renderTightWindows(tightRows);
+
+     window._analyticsRows=rows.map(r=>({
+      ...r,
+      inflow:r.cashIn,
+      outflow:r.cashOut
+     }));
+
+     renderYearAnalytics();
+    };
+
+    if(window.requestIdleCallback){
+     idle=requestIdleCallback(run,{timeout:1000});
+    }else{
+     run();
+    }
+
+   },300);
+  }
+
+  requestAnimationFrame(()=>{
+   requestAnimationFrame(schedule);
+  });
+ };
+})();
+</script>
+
+
+<script id="cf359-layout-restoration">
+(()=>{
+ let timer=0;
+ let generation=0;
+
+ function resume(){
+  if(!window.cf359LayoutHold)return;
+
+  clearTimeout(timer);
+  timer=0;
+  generation++;
+  window.cf359LayoutHold=false;
+
+  const d=document.getElementById(
+   "quick-entry-dialog"
+  );
+
+  if(d?.open)return;
+
+  requestAnimationFrame(()=>{
+   if(window.cf359LayoutHold||d?.open)return;
+
+   document.dispatchEvent(
+    new Event("cashflow-entry-closed")
+   );
+
+   window.dispatchEvent(new Event("resize"));
+
+   // Restore scroll indicators even if
+   // their dimensions have not changed.
+   for(const id of [
+    "freeze-table-scroll",
+    "account-list",
+    "tight-windows-list"
+   ]){
+    document.getElementById(id)?.dispatchEvent(
+     new Event("scroll")
+    );
+   }
+  });
+ }
+
+ window.cf359HoldLayout=()=>{
+  if(!window.CashFlowNative?.authorizeAki355)return;
+
+  clearTimeout(timer);
+  window.cf359LayoutHold=true;
+
+  const token=++generation;
+
+  requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>{
+    if(token!==generation)return;
+    timer=setTimeout(resume,300);
+   });
+  });
+ };
+
+ function interaction(){
+  if(!window.cf359LayoutHold)return;
+
+  if(document.getElementById(
+   "quick-entry-dialog"
+  )?.open)return;
+
+  resume();
+ }
+
+ document.addEventListener(
+  "pointerdown",interaction,
+  {capture:true,passive:true}
+ );
+
+ document.addEventListener(
+  "touchmove",interaction,
+  {capture:true,passive:true}
+ );
+
+ document.addEventListener(
+  "wheel",interaction,
+  {capture:true,passive:true}
+ );
+
+ document.addEventListener(
+  "keydown",interaction,true
+ );
+})();
+</script>
 
 </body></html>
