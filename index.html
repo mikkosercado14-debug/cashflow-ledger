@@ -1066,7 +1066,7 @@ body.dark #ai-quick-panel {
 }
 </style>
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-55"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.55</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-56"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.56</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1107,7 +1107,7 @@ body.dark #ai-quick-panel {
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.55</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.56</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -3743,14 +3743,72 @@ function transactionEntryTime(id){
       panel.classList.toggle("open", open);
       panel.setAttribute("aria-hidden", String(!open));
       toggle.setAttribute("aria-expanded", String(open));
-      if(open) akiInitGoogle();
+
+      if(open) {
+        cf356Prepare();
+        document.body.classList.add("aki-open356");
+        cf356Viewport();
+        akiInitGoogle();
+        cf356AuthUI();
+        requestAnimationFrame(()=>{
+          const log=document.getElementById("ai-messages");
+          log.scrollTop=log.scrollHeight;
+        });
+      } else {
+        document.getElementById("ai-quick-prompt").blur();
+        document.body.classList.remove("aki-open356");
+      }
+
+    }
+
+
+    function cf356Markdown(host, text) {
+      function inline(el, value) {
+        const parts = value.split(/(\*\*[^*]+\*\*|`[^`]+`)/g);
+        for(const part of parts) {
+          if(part.startsWith("**") && part.endsWith("**")) {
+            const b = document.createElement("strong");
+            b.textContent = part.slice(2,-2);
+            el.append(b);
+          } else if(part.startsWith("`") && part.endsWith("`")) {
+            const c = document.createElement("code");
+            c.textContent = part.slice(1,-1);
+            el.append(c);
+          } else {
+            el.append(document.createTextNode(part));
+          }
+        }
+      }
+
+      for(const line of String(text).split("\n")) {
+        const heading = line.match(/^#{1,6}\s+(.+)/);
+        const bullet = line.match(/^\s*[-*]\s+(.+)/);
+        const el = document.createElement(
+          heading ? "h4" : "div"
+        );
+        if(heading) {
+          inline(el,heading[1]);
+        } else if(bullet) {
+          inline(el,"• "+bullet[1]);
+        } else {
+          inline(el,line || "\u00a0");
+        }
+        host.append(el);
+      }
     }
 
     function addAkiMessage(role, text) {
       const log = document.getElementById("ai-messages");
       const bubble = document.createElement("div");
       bubble.style.cssText = "padding:9px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;" + (role === "You" ? "background:var(--aki-user);color:var(--t-onaccent,white);align-self:flex-end" : "background:var(--aki-bubble);color:var(--aki-text);align-self:flex-start");
-      bubble.textContent = role + ": " + text;
+
+      if(role === "You") {
+        bubble.textContent = text;
+      } else {
+        bubble.classList.add("aki-answer356");
+        cf356Markdown(bubble, text);
+      }
+
       log.appendChild(bubble); log.scrollTop = log.scrollHeight; return bubble;
     }
     function clearAkiChat() { akiHistory=[]; akiGeneration++; document.getElementById("ai-messages").replaceChildren(); }
@@ -4187,7 +4245,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.55</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div><section><h3>About the app</h3><p>A personal finance workspace for recording income and expenses, tracking account balances, planning obligations and monitoring available cash.</p></section><section><h3>How to use</h3><ul><li>Quick entry: log income or expenses, or schedule future transactions.</li><li>Cards 3–6: analyze cash trajectory, monthly cashflow, allocation and categories.</li><li>Card 1: review, filter and edit your chronological ledger. Use Today to return to current transactions.</li><li>Card 2: manage accounts and move money between them.</li><li>Card 7: monitor projected cash below your safety buffer.</li><li>Connect Google and use Save to synchronize your records with Drive. Pending entries do not affect running balances.</li></ul></section><section><h3>What's new in <span id="about-release-version">V3.55</span></h3><ul><li>V3.55 — Native Google authentication for Aki Hybrid AI, Android cloud compatibility and theme-responsive chat.</li><li>V3.54 — Golden Amber appearance preset.</li><li>V3.53 — Compact account menu with equal-width Lock/Unlock and Delete controls.</li><li>V3.52 — Branded seven-bar loading wave and two-second loading duration.</li><li>V3.51 — Improved ledger selection and delete control positioning.</li></ul><h3>Recent improvements</h3><ul><li>V3.55 — Native Google authentication for Aki Hybrid AI, Android cloud compatibility and theme-responsive chat.</li><li>V3.54 — Golden Amber appearance preset.</li><li>V3.53 — Compact account menu with equal-width Lock/Unlock and Delete controls.</li><li>V3.52 — Branded seven-bar loading wave and two-second loading duration.</li><li>V3.51 — Improved ledger selection and delete control positioning.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.56</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div><section><h3>About the app</h3><p>A personal finance workspace for recording income and expenses, tracking account balances, planning obligations and monitoring available cash.</p></section><section><h3>How to use</h3><ul><li>Quick entry: log income or expenses, or schedule future transactions.</li><li>Cards 3–6: analyze cash trajectory, monthly cashflow, allocation and categories.</li><li>Card 1: review, filter and edit your chronological ledger. Use Today to return to current transactions.</li><li>Card 2: manage accounts and move money between them.</li><li>Card 7: monitor projected cash below your safety buffer.</li><li>Connect Google and use Save to synchronize your records with Drive. Pending entries do not affect running balances.</li></ul></section><section><h3>What's new in <span id="about-release-version">V3.56</span></h3><ul><li>V3.56 — Fullscreen Aki on Android, keyboard-aware chat, formatted AI responses and reduced background rendering.</li><li>V3.55 — Native Google authentication for Aki Hybrid AI, Android cloud compatibility and theme-responsive chat.</li><li>V3.54 — Golden Amber appearance preset.</li><li>V3.53 — Compact account menu with equal-width Lock/Unlock and Delete controls.</li><li>V3.52 — Branded seven-bar loading wave and two-second loading duration.</li></ul><h3>Recent improvements</h3><ul><li>V3.56 — Fullscreen Aki on Android, keyboard-aware chat, formatted AI responses and reduced background rendering.</li><li>V3.55 — Native Google authentication for Aki Hybrid AI, Android cloud compatibility and theme-responsive chat.</li><li>V3.54 — Golden Amber appearance preset.</li><li>V3.53 — Compact account menu with equal-width Lock/Unlock and Delete controls.</li><li>V3.52 — Branded seven-bar loading wave and two-second loading duration.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -4441,6 +4499,14 @@ html.keyboard-visible #chart-zoom-panel{height:var(--kb-space)!important;max-hei
 (()=>{const vv=window.visualViewport;if(!vv)return;const root=document.documentElement;let baseline=0,timer;const mobile=()=>matchMedia('(pointer:coarse)').matches;const editable=e=>e&&e.matches('textarea,[contenteditable=true],input:not([type=button]):not([type=submit]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not([type=hidden])');
 let frame=0,lastGeometry='',lastFocus=null;
 function update(){
+
+  if(document.body.classList.contains("aki-open356")
+     && window.CashFlowNative?.authorizeAki355) {
+    root.classList.remove("keyboard-visible");
+    lastGeometry="";
+    lastFocus=null;
+    return;
+  }
  const e=document.activeElement,focused=editable(e),height=Math.round(vv.height),top=Math.round(vv.offsetTop);
  if(!focused&&!root.classList.contains('keyboard-visible'))baseline=Math.max(height,window.innerHeight);
  const active=mobile()&&vv.scale<1.05&&Math.max(baseline,window.innerHeight)-height>100&&(focused||root.classList.contains('keyboard-visible'));
@@ -12356,5 +12422,295 @@ html body #freeze-ledger-panel:not(.chart-zoomed-card)
 
 }
 </style>
+
+
+<style id="aki-fullscreen-v356">
+
+#aki-tools356 {
+  flex-shrink:0;
+}
+
+#aki-tools356 summary {
+  cursor:pointer;
+  padding:10px 2px;
+  font-size:12px;
+  color:var(--t-muted);
+}
+
+#aki-tools356[open] {
+  max-height:40%;
+  overflow:auto;
+}
+
+#aki-header356 {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+  gap:12px;
+  padding:8px 0;
+}
+
+#aki-header356 button {
+  background:transparent!important;
+  color:var(--t-fg)!important;
+  border:0;
+  font-size:25px;
+  width:40px;
+  height:40px;
+}
+
+#aki-header356 strong {
+  font-size:20px;
+  color:var(--t-accent);
+}
+
+#aki-header356 small {
+  display:block;
+  color:var(--t-muted);
+  font-size:11px;
+}
+
+.aki-answer356 {
+  white-space:pre-wrap;
+  line-height:1.55;
+}
+
+.aki-answer356 h4 {
+  font-size:15px;
+  font-weight:700;
+  margin:10px 0 4px;
+  color:var(--t-fg);
+}
+
+.aki-answer356 strong {
+  font-weight:700;
+}
+
+#ai-quick-panel.aki-signed356 #aki-google {
+  display:none!important;
+}
+
+body.aki-open356.aki-native356 main {
+  visibility:hidden!important;
+  content-visibility:hidden;
+  contain-intrinsic-size:auto 800px;
+  pointer-events:none!important;
+}
+
+body.aki-open356.aki-native356 #ai-quick-access {
+  position:fixed!important;
+  inset:0!important;
+  width:100%!important;
+  height:100%!important;
+  z-index:2147483000!important;
+  visibility:visible!important;
+}
+
+body.aki-open356.aki-native356 #ai-quick-panel.open {
+  position:fixed!important;
+  top:var(--aki-top356,0px)!important;
+  left:0!important;
+  right:0!important;
+  bottom:auto!important;
+  width:100%!important;
+  height:var(--aki-height356,100dvh)!important;
+  max-height:none!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:10px 14px!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  transform:none!important;
+  animation:none!important;
+  transition:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  box-sizing:border-box!important;
+  overflow:hidden!important;
+  contain:layout paint;
+}
+
+body.aki-open356.aki-native356 #ai-quick-toggle {
+  display:none!important;
+}
+
+body.aki-open356.aki-native356 #ai-messages {
+  flex:1 1 0!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:none!important;
+  margin:6px 0!important;
+  overflow:auto!important;
+  overscroll-behavior:contain;
+  scrollbar-width:thin;
+}
+
+body.aki-open356.aki-native356 #ai-messages > div {
+  flex-shrink:0;
+  max-width:92%;
+  font-size:14px!important;
+}
+
+body.aki-open356.aki-native356 #ai-quick-prompt {
+  flex-shrink:0!important;
+  min-height:44px!important;
+  height:48px!important;
+  max-height:100px!important;
+  resize:none!important;
+  font-size:16px!important;
+  border-radius:18px!important;
+  padding:10px 14px!important;
+  box-sizing:border-box!important;
+}
+
+body.aki-open356.aki-native356 #aki-composer356 {
+  flex-shrink:0;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+
+body.aki-open356.aki-native356 #aki-composer356 textarea {
+  flex:1;
+  min-width:0;
+}
+
+body.aki-open356.aki-native356 #ai-send {
+  flex:0 0 44px!important;
+  width:44px!important;
+  height:44px!important;
+  border-radius:50%!important;
+  font-size:23px!important;
+}
+
+body.aki-open356.aki-native356 #ai-status {
+  flex-shrink:0;
+  margin:4px 0!important;
+  font-size:10px!important;
+}
+
+</style>
+
+<script id="aki-controller-v356">
+
+function cf356AuthUI() {
+  const panel=document.getElementById("ai-quick-panel");
+  const signed=Boolean(akiToken && Date.now()<akiExpiry-30000);
+  panel.classList.toggle("aki-signed356",signed);
+  const label=document.getElementById("aki-connection356");
+  if(label) label.textContent=signed
+    ? "Google connected"
+    : "Local mode";
+}
+
+function cf356Viewport() {
+  if(!document.body.classList.contains("aki-open356"))return;
+  if(!window.CashFlowNative?.authorizeAki355)return;
+  const v=window.visualViewport;
+  const panel=document.getElementById("ai-quick-panel");
+  const h=Math.round(Math.min(window.innerHeight,v?.height||window.innerHeight));
+  const top=Math.round(v?.offsetTop||0);
+  panel.style.setProperty("--aki-height356",h+"px");
+  panel.style.setProperty("--aki-top356",top+"px");
+}
+
+function cf356Prepare() {
+  if(!window.CashFlowNative?.authorizeAki355)return;
+  document.body.classList.add("aki-native356");
+
+  if(document.getElementById("aki-header356"))return;
+
+  const panel=document.getElementById("ai-quick-panel");
+  const header=panel.firstElementChild;
+  const consent=header.nextElementSibling;
+  const quick=consent.nextElementSibling;
+  const auth=document.getElementById("aki-auth-controls");
+  const input=document.getElementById("ai-quick-prompt");
+  const send=document.getElementById("ai-send");
+  const actions=send.parentElement;
+  const clear=actions.querySelector(
+    'button[onclick="clearAkiChat()"]'
+  );
+
+  header.id="aki-header356";
+  header.replaceChildren();
+
+  const back=document.createElement("button");
+  back.type="button";
+  back.textContent="←";
+  back.setAttribute("aria-label","Return to ledger");
+  back.onclick=()=>toggleAIQuickAccess(false);
+
+  const title=document.createElement("div");
+  title.style.flex="1";
+
+  const name=document.createElement("strong");
+  name.textContent="✦ Aki";
+
+  const connection=document.createElement("small");
+  connection.id="aki-connection356";
+  connection.textContent="Local mode";
+  title.append(name,connection);
+
+  const menu=document.createElement("button");
+  menu.type="button";
+  menu.textContent="⋮";
+  menu.setAttribute("aria-label","Aki settings");
+
+  const tools=document.createElement("details");
+  tools.id="aki-tools356";
+
+  const summary=document.createElement("summary");
+  summary.textContent="Quick questions & cloud settings";
+  tools.append(summary);
+  header.after(tools);
+  tools.append(consent,quick,auth,clear);
+
+  menu.onclick=()=>{tools.open=!tools.open;};
+  header.append(back,title,menu);
+
+  const composer=document.createElement("div");
+  composer.id="aki-composer356";
+  input.before(composer);
+  composer.append(input,send);
+  actions.remove();
+
+  send.textContent="↑";
+  send.setAttribute("aria-label","Send message");
+  input.rows=1;
+
+  input.addEventListener("focus",()=>{
+    tools.open=false;
+  });
+
+  const observer=new MutationObserver(cf356AuthUI);
+  observer.observe(
+    document.getElementById("aki-disconnect"),
+    {attributes:true,attributeFilter:["hidden"]}
+  );
+
+  document.getElementById("aki-cloud")
+    .addEventListener("change",cf356AuthUI);
+
+  cf356AuthUI();
+}
+
+(()=>{
+  let frame=0;
+  const schedule=()=>{
+    if(!document.body.classList.contains("aki-open356"))return;
+    if(!frame)frame=requestAnimationFrame(()=>{
+      frame=0;
+      cf356Viewport();
+    });
+  };
+  window.addEventListener("resize",schedule,{passive:true});
+  window.visualViewport?.addEventListener("resize",schedule,{passive:true});
+  window.visualViewport?.addEventListener("scroll",schedule,{passive:true});
+})();
+
+</script>
 
 </body></html>
