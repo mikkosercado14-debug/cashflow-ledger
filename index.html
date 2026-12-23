@@ -1091,7 +1091,7 @@ window.cf358EntryActive=function(){
 </script>
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-69"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.69</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-70"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.70</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1132,7 +1132,7 @@ window.cf358EntryActive=function(){
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.69</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.70</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -1948,7 +1948,7 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     }
     function updateArchiveButtons(){const expanded=document.getElementById('chart-zoom-content')?.contains(document.getElementById('accounts-card'));const count=accounts.filter(a=>a.archived).length;for(const id of ['archive-view-mobile','archive-view-desktop','archive-view-inline266']){const b=document.getElementById(id);if(b){b.hidden=id!=='archive-view-inline266'&&!expanded;b.textContent=window.showArchivedAccounts?'Active accounts':`Archived (${count})`;b.setAttribute('aria-pressed',String(Boolean(window.showArchivedAccounts)));}}}
     function toggleArchivedView(){window.showArchivedAccounts=!window.showArchivedAccounts;renderAccounts();document.getElementById('account-list').scrollTop=0;document.getElementById('chart-zoom-content').scrollTop=0;document.getElementById('chart-zoom-panel').scrollTop=0;}
-    function renderAccounts(cur=accountBalances(true),proj=accountBalances()){const sum=(b,type)=>Object.entries(b).filter(([id])=>personal(id)&&accountType(id)===type).reduce((n,[id,v])=>n+v,0);document.getElementById('account-summary').innerHTML='<span class="asset-summary-main"><span class="asset-summary-label">Assets</span> <strong>'+formatPHP(sum(cur,'asset'))+'</strong></span><span class="asset-summary-secondary"> / Liquid '+formatPHP(Object.entries(cur).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0))+' / Debt '+formatPHP(sum(cur,'liability'))+' | Projected cash '+formatPHP(Object.entries(proj).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0))+'</span>';const list=document.getElementById('account-list'),scroll=list.scrollTop;list.innerHTML=[{id:'',name:'Unassigned',type:'asset'},...accounts].map((a,index)=>Boolean(a.archived)!==Boolean(window.showArchivedAccounts)?'':`<div class="border rounded-lg p-2 text-xs" data-low-buffer="${Boolean(a.id)&&liquid(a.id)&&proj[a.id]<tightThreshold}" data-history-index="${index}" data-unassigned="${!a.id}" style="--account-accent:${accountColor(a)};border-inline-start:7px solid ${accountColor(a)}"><div class="account-mini-title"><span class="account-color-dot" style="background:${accountColor(a)}"></span><strong class="cf332-account-name">${escapeHtml(a.name)}</strong><span class="cf332-account-class">${accountClass(a.id)==='credit-card'?'credit card':accountClass(a.id)}${a.archived?' · archived':''}</span>${a.id?`<button type="button" class="cf332-account-menu" aria-label="Account tools" onclick="event.stopPropagation();cf332OpenAccountMenu(this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button><button type="button" class="cf337-buffer-warning" aria-label="View account cushion alerts" title="View account cushion alerts" data-account-id="${escapeHtml(a.id)}" onclick="event.stopPropagation();cf343OpenCushion(this.dataset.accountId)">!</button>`:''}</div><div class="account-mini-balances"><div class="cf332-current"><span>Current</span><strong>${formatPHP(cur[a.id]||0)}</strong></div><div class="cf332-projected"><span>Projected</span> <strong>${formatPHP(proj[a.id]||0)}</strong></div></div>${a.id?`<div class="account-actions account-compact-actions"><button type="button" class="account-color-button" onclick="this.nextElementSibling.click()" title="Color" aria-label="Color"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="8" r="1"/><circle cx="15" cy="8" r="1"/><circle cx="8" cy="14" r="1"/></svg></button><input class="account-color-hidden" type="color" tabindex="-1" aria-label="Account color" value="${accountColor(a)}" onchange="setAccountColor(${index-1},this.value)"><button onclick="editAccount('${a.id}')" title="Edit" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 4-1 12-12-4-4L4 15z"/></svg></button>${a.type==='asset'?`<button onclick="classifyAccount(${index-1})" title="Class" aria-label="Class"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></button>`:''}<button onclick="archiveAccount('${a.id}')" title="${a.archived?'Restore':'Archive'}" aria-label="${a.archived?'Restore':'Archive'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg></button><button type="button" onclick="toggleAccountLock(${index-1})" class="account-lock-icon" title="${a.locked===false?'Unlocked — click to lock':'Locked — click to unlock'}" aria-label="${a.locked===false?'Lock account':'Unlock account'}" aria-pressed="${a.locked!==false}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="${a.locked===false?'M8 11V7a4 4 0 0 1 8 0':'M8 11V7a4 4 0 0 1 8 0v4'}"/><path d="M12 15v2"/></svg></button><button type="button" class="account-delete" ${a.locked===false?'':'disabled'} onclick="deleteAccount(${index-1})" title="Delete" aria-label="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></div>`:''}</div>`).join('');if(window.showArchivedAccounts&&!accounts.some(a=>a.archived))list.innerHTML='<p class="archive-empty">No archived accounts.</p>';list.scrollTop=scroll;updateArchiveButtons();for(const id of ['add-account','filter-account']){const el=document.getElementById(id),old=el.value;const html367=accountOptions(old,id==='filter-account');
+    function renderAccounts(cur=accountBalances(true),proj=accountBalances()){const sum=(b,type)=>Object.entries(b).filter(([id])=>personal(id)&&accountType(id)===type).reduce((n,[id,v])=>n+v,0);document.getElementById('account-summary').innerHTML='<span class="asset-summary-main"><span class="asset-summary-label">Assets</span> <strong>'+formatPHP(sum(cur,'asset'))+'</strong></span><span class="asset-summary-secondary"> / Liquid '+formatPHP(Object.entries(cur).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0))+' / Debt '+formatPHP(sum(cur,'liability'))+' | Projected cash '+formatPHP(Object.entries(proj).filter(([id])=>liquid(id)).reduce((n,[,v])=>n+v,0))+'</span>';const list=document.getElementById('account-list'),scroll=list.scrollTop;list.innerHTML=[{id:'',name:'Unassigned',type:'asset'},...accounts].map((a,index)=>Boolean(a.archived)!==Boolean(window.showArchivedAccounts)?'':`<div class="border rounded-lg p-2 text-xs" data-low-buffer="${Boolean(a.id)&&liquid(a.id)&&proj[a.id]<tightThreshold}" data-history-index="${index}" data-unassigned="${!a.id}" style="--account-accent:${accountColor(a)};border-inline-start:7px solid ${accountColor(a)}"><div class="account-mini-title"><span class="account-color-dot" style="background:${accountColor(a)}"></span><strong class="cf332-account-name">${escapeHtml(a.name)}</strong><span class="cf332-account-class">${accountClass(a.id)==='credit-card'?'credit card':accountClass(a.id)}${a.archived?' · archived':''}</span>${a.id?`<button type="button" class="cf332-account-menu" aria-label="Account tools" onclick="event.stopPropagation();cf332OpenAccountMenu(this)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h14"/></svg></button><button type="button" class="cf337-buffer-warning" aria-label="View account cushion alerts" title="View account cushion alerts" data-account-id="${escapeHtml(a.id)}" onclick="event.stopPropagation();cf343OpenCushion(this.dataset.accountId)">!</button>${!a.archived?`<button type="button" class="cf370-balance-button" title="Quick balance correction" aria-label="Quick balance correction" data-account-id="${escapeHtml(a.id)}" onclick="event.stopPropagation();cf370OpenBalance(this.dataset.accountId)"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M4 7h16M6 7l-4 8h8L6 7ZM18 7l-4 8h8l-4-8Z"/></svg></button>`:''}`:''}</div><div class="account-mini-balances"><div class="cf332-current"><span>Current</span><strong>${formatPHP(cur[a.id]||0)}</strong></div><div class="cf332-projected"><span>Projected</span> <strong>${formatPHP(proj[a.id]||0)}</strong></div></div>${a.id?`<div class="account-actions account-compact-actions"><button type="button" class="account-color-button" onclick="this.nextElementSibling.click()" title="Color" aria-label="Color"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="8" r="1"/><circle cx="15" cy="8" r="1"/><circle cx="8" cy="14" r="1"/></svg></button><input class="account-color-hidden" type="color" tabindex="-1" aria-label="Account color" value="${accountColor(a)}" onchange="setAccountColor(${index-1},this.value)"><button onclick="editAccount('${a.id}')" title="Edit" aria-label="Edit"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 20 4-1 12-12-4-4L4 15z"/></svg></button>${a.type==='asset'?`<button onclick="classifyAccount(${index-1})" title="Class" aria-label="Class"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg></button>`:''}<button onclick="archiveAccount('${a.id}')" title="${a.archived?'Restore':'Archive'}" aria-label="${a.archived?'Restore':'Archive'}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></svg></button><button type="button" onclick="toggleAccountLock(${index-1})" class="account-lock-icon" title="${a.locked===false?'Unlocked — click to lock':'Locked — click to unlock'}" aria-label="${a.locked===false?'Lock account':'Unlock account'}" aria-pressed="${a.locked!==false}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="${a.locked===false?'M8 11V7a4 4 0 0 1 8 0':'M8 11V7a4 4 0 0 1 8 0v4'}"/><path d="M12 15v2"/></svg></button><button type="button" class="account-delete" ${a.locked===false?'':'disabled'} onclick="deleteAccount(${index-1})" title="Delete" aria-label="Delete"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button></div>`:''}</div>`).join('');if(window.showArchivedAccounts&&!accounts.some(a=>a.archived))list.innerHTML='<p class="archive-empty">No archived accounts.</p>';list.scrollTop=scroll;updateArchiveButtons();for(const id of ['add-account','filter-account']){const el=document.getElementById(id),old=el.value;const html367=accountOptions(old,id==='filter-account');
 if(el.dataset.cf367Options!==html367){
  el.innerHTML=html367;
  el.dataset.cf367Options=html367;
@@ -4505,7 +4505,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.69</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.70</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
 <section>
  <h3>About the app</h3>
  <p>CashFlow Ledger is a personal finance workspace for managing income, expenses, accounts, scheduled obligations and cashflow projections. It combines transaction recording, financial analysis, cash cushion monitoring and optional AI assistance in one workspace.</p>
@@ -4581,7 +4581,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
   <li><strong>Appearance:</strong> Use the palette button to select a preferred theme.</li>
  </ul>
 </section>
-<section><h3>What's new in <span id="about-release-version">V3.69</span></h3><ul><li>Corrected recent completed transaction ranking.</li><li>Older transfers no longer retain blue row backgrounds.</li><li>Separated genuine settlement tracking from historical recency.</li></ul><h3>Recent improvements</h3><ul><li>V3.67 — Improved ledger filtering and rendering responsiveness.</li><li>V3.66 — Remembers the last used transaction account.</li><li>V3.65 — Added a one-tap Clear Filters button.</li><li>V3.64 — Improved ledger navigation, scrolling and interaction feedback.</li><li>V3.62 — Expanded the About guide and financial explanations.</li><li>V3.61 — Standardized collapsed dashboard card dimensions.</li><li>V3.60 — Added a theme-responsive transaction deletion confirmation.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+<section><h3>What's new in <span id="about-release-version">V3.70</span></h3><ul><li>Added quick balance correction to active account cards.</li><li>Record inflow or outflow adjustments with automatic date and time.</li><li>Preview updated account balances before saving.</li><li>Balance corrections are editable completed ledger transactions.</li></ul><h3>Recent improvements</h3><ul><li>V3.69 — Corrected recent transaction and transfer highlights.</li><li>V3.68 — Four recent transactions and centered ledger navigation.</li><li>V3.67 — Clear filters, account memory and performance improvements.</li><li>V3.64 — Ledger scrolling and interaction feedback.</li><li>V3.62 — Expanded About guide.</li><li>V3.61 — Uniform dashboard card layout.</li><li>V3.60 — Improved transaction deletion confirmation.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -13894,6 +13894,310 @@ html body #mobile-ledger-filters
  // Also restore account selection for startup quick entry.
  window.cf366RestoreAccount();
 
+})();
+</script>
+
+
+<style id="quick-balance-style-v370">
+html body #accounts-card #account-list
+.cf370-balance-button{
+ position:absolute;
+ top:64px;
+ right:0;
+ width:26px!important;
+ height:26px!important;
+ padding:3px!important;
+ box-sizing:border-box;
+ display:flex!important;
+ align-items:center;
+ justify-content:center;
+ border:1px solid var(--t-border,#777);
+ border-radius:6px;
+ background:transparent;
+ color:var(--t-fg,inherit);
+ cursor:pointer;
+ touch-action:manipulation;
+}
+html body #accounts-card #account-list
+.cf370-balance-button:active{
+ transform:scale(.92);
+ color:#2dd4bf;
+}
+html body #accounts-card #account-list
+[data-unassigned="false"]{
+ min-height:110px!important;
+}
+html body #accounts-card #account-list
+[data-unassigned="false"] .account-mini-balances{
+ padding-right:30px!important;
+}
+html body #cf370-balance-dialog{
+ margin:auto!important;
+ width:min(380px,calc(100% - 32px))!important;
+ max-width:calc(100% - 32px)!important;
+ max-height:85dvh!important;
+ overflow:auto;
+ box-sizing:border-box!important;
+ padding:18px!important;
+ border:1px solid var(--t-border,#777)!important;
+ border-radius:16px!important;
+ background:var(--t-surface,Canvas)!important;
+ color:var(--t-fg,CanvasText)!important;
+ font-family:inherit!important;
+ box-shadow:0 12px 40px #0004!important;
+}
+#cf370-balance-dialog::backdrop{
+ background:rgba(0,0,0,.55);
+ backdrop-filter:none;
+}
+#cf370-balance-dialog h2{
+ font-size:16px;
+ font-weight:600;
+ margin:0 0 14px;
+}
+#cf370-balance-dialog .cf370-stack{
+ display:grid;
+ gap:12px;
+}
+#cf370-balance-dialog .cf370-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+#cf370-balance-dialog .cf370-label{
+ font-size:12px;
+ color:var(--t-muted,inherit);
+}
+#cf370-balance-dialog .cf370-value{
+ font-size:23px;
+ font-weight:700;
+ overflow-wrap:anywhere;
+}
+#cf370-balance-dialog .cf370-preview{
+ padding:12px;
+ border-radius:10px;
+ background:var(--t-panel,Canvas);
+ border:1px solid var(--t-border,#777);
+}
+#cf370-balance-dialog .cf370-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+}
+html body #cf370-balance-dialog button,
+html body #cf370-balance-dialog input{
+ min-height:42px!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+ border-radius:8px!important;
+ border:1px solid var(--t-border,#777)!important;
+ background:var(--t-panel,Canvas)!important;
+ color:var(--t-fg,CanvasText)!important;
+ font-family:inherit!important;
+ font-size:14px!important;
+ margin:0!important;
+}
+html body #cf370-balance-dialog input{
+ padding:8px 12px!important;
+ font-size:20px!important;
+}
+html body #cf370-balance-dialog
+button[data-direction="in"][aria-pressed="true"]{
+ background:#176b58!important;
+ color:white!important;
+}
+html body #cf370-balance-dialog
+button[data-direction="out"][aria-pressed="true"]{
+ background:#923e42!important;
+ color:white!important;
+}
+html body #cf370-save{
+ background:#176b58!important;
+ color:white!important;
+}
+html body #cf370-save:disabled{
+ opacity:.45;
+}
+#cf370-message{
+ font-size:12px;
+ min-height:15px;
+}
+</style>
+
+<dialog id="cf370-balance-dialog">
+ <form id="cf370-balance-form" class="cf370-stack">
+  <h2>Quick balance correction</h2>
+  <div class="cf370-row">
+   <strong id="cf370-account-name"></strong>
+   <span class="cf370-label">Selected account</span>
+  </div>
+  <div>
+   <div class="cf370-label" id="cf370-current-label">Current balance</div>
+   <div class="cf370-value" id="cf370-current"></div>
+  </div>
+  <div class="cf370-actions">
+   <button type="button" data-direction="in"
+    aria-pressed="false">+ Inflow</button>
+   <button type="button" data-direction="out"
+    aria-pressed="false">− Outflow</button>
+  </div>
+  <label class="cf370-label" for="cf370-amount">Correction amount (PHP)</label>
+  <input id="cf370-amount" type="number"
+   inputmode="decimal" min="0.01" step="0.01"
+   placeholder="0.00" required>
+  <div class="cf370-preview">
+   <div class="cf370-label" id="cf370-preview-label">Updated balance</div>
+   <div class="cf370-value" id="cf370-preview"></div>
+  </div>
+  <div class="cf370-label">
+   Adjustment / Balance Correction
+  </div>
+  <div id="cf370-message" role="status"></div>
+  <div class="cf370-actions">
+   <button type="button" id="cf370-cancel">Cancel</button>
+   <button type="submit" id="cf370-save" disabled>Save correction</button>
+  </div>
+ </form>
+</dialog>
+
+<script id="quick-balance-controller-v370">
+(()=>{
+ const d=document.getElementById('cf370-balance-dialog');
+ const form=document.getElementById('cf370-balance-form');
+ const amount=document.getElementById('cf370-amount');
+ const save=document.getElementById('cf370-save');
+ const msg=document.getElementById('cf370-message');
+ const directions=[...d.querySelectorAll('[data-direction]')];
+
+ let selected=null;
+ let direction='';
+ let busy=false;
+
+ const getAccount=()=>accounts.find(a=>
+  String(a.id)===selected&&!a.archived
+ );
+
+ function validAmount(){
+  const n=Number(amount.value);
+  return Number.isFinite(n)&&n>0&&amount.validity.valid
+   ?n:0;
+ }
+
+ function refresh(){
+  const a=getAccount();
+  const n=validAmount();
+  const current=a?(accountBalances(true)[a.id]||0):0;
+  const asset=a&&accountType(a.id)==='asset';
+  const delta=direction==='in'?n:direction==='out'?-n:0;
+  const projected=current+(asset?delta:-delta);
+
+  document.getElementById('cf370-current').textContent=
+   formatPHP(current);
+  document.getElementById('cf370-preview').textContent=
+   formatPHP(projected);
+  document.getElementById('cf370-current-label').textContent=
+   asset?'Current balance':'Current debt';
+  document.getElementById('cf370-preview-label').textContent=
+   asset?'Updated balance':'Updated debt';
+
+  directions.forEach(b=>b.setAttribute(
+   'aria-pressed',String(b.dataset.direction===direction)
+  ));
+
+  save.disabled=busy||!a||!direction||!n;
+ }
+
+ window.cf370OpenBalance=function(id){
+  if(d.open||busy)return;
+  selected=String(id);
+  const a=getAccount();
+  if(!a)return;
+
+  direction='';
+  amount.value='';
+  msg.textContent='';
+  document.getElementById('cf370-account-name').textContent=a.name;
+  refresh();
+  d.showModal();
+  document.getElementById('cf370-cancel').focus({preventScroll:true});
+ };
+
+ directions.forEach(b=>b.addEventListener('click',()=>{
+  direction=b.dataset.direction;
+  msg.textContent='';
+  refresh();
+ }));
+
+ amount.addEventListener('input',refresh);
+
+ document.getElementById('cf370-cancel')
+  .addEventListener('click',()=>d.close());
+
+ form.addEventListener('submit',e=>{
+  e.preventDefault();
+
+  const a=getAccount();
+  const n=validAmount();
+  if(busy||!a||!direction||!n)return;
+
+  busy=true;
+  save.disabled=true;
+
+  const now=new Date();
+  const pad=v=>String(v).padStart(2,'0');
+
+  const tx={
+   id:transactions.reduce((m,t)=>Math.max(m,Number(t.id)||0),0)+1,
+   seq:transactions.reduce((m,t)=>Math.max(m,Number(t.seq)||0),0)+1,
+   date:`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`,
+   time:`${pad(now.getHours())}:${pad(now.getMinutes())}`,
+   account:a.id,
+   category:'⚙️ Adjustment',
+   subcategory:'Balance Correction',
+   desc:'',
+   payeePayer:'',
+   note:'',
+   status:direction==='in'?'Received':'Paid',
+   inflow:direction==='in'?n:0,
+   outflow:direction==='out'?n:0
+  };
+
+  // Preserve existing metadata if local storage fails.
+  const previous=transactions.map(t=>({
+   t,
+   metadata:Object.fromEntries(
+    ['modifiedAt','settledAt','settlementTracked']
+     .filter(k=>Object.prototype.hasOwnProperty.call(t,k))
+     .map(k=>[k,t[k]])
+   )
+  }));
+
+  transactions.push(tx);
+
+  if(!saveData(true,true)){
+   const index=transactions.indexOf(tx);
+   if(index>=0)transactions.splice(index,1);
+
+   previous.forEach(({t,metadata})=>{
+    ['modifiedAt','settledAt','settlementTracked']
+     .forEach(k=>delete t[k]);
+    Object.assign(t,metadata);
+   });
+
+   busy=false;
+   msg.textContent='Unable to save. Please try again.';
+   refresh();
+   return;
+  }
+
+  d.close();
+  busy=false;
+  selected=null;
+  direction='';
+  renderAll();
+  showToast('Balance correction saved.');
+ });
 })();
 </script>
 
