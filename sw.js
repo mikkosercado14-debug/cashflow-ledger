@@ -1,4 +1,4 @@
-const CACHE = 'cashflow-shell-v3-76';
+const CACHE = 'cashflow-shell-v3-77';
 
 const root = new URL('./', self.location.href);
 const shell = new URL('index.html', root).href;
