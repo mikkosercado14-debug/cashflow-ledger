@@ -1091,7 +1091,7 @@ window.cf358EntryActive=function(){
 </script>
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-74"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.74</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-75"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.75</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1132,7 +1132,7 @@ window.cf358EntryActive=function(){
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.74</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.75</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -2474,6 +2474,8 @@ if(el.dataset.cf367Options!==html367){
       ]);
       if(filterKey!==bulkFilterKey){bulkSelected.clear();bulkAnchor=null;bulkFilterKey=filterKey;}
       bulkVisible=new Set(visibleRows.map(r=>String(r.id)));
+      window.cf375FilteredRows=visibleRows;
+
       for(const id of bulkSelected)if(!bulkVisible.has(id))bulkSelected.delete(id);
       const statusBadgeStyles = {
         Received: "bg-teal-50 text-teal-800 border-teal-200",
@@ -4620,7 +4622,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.74</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.75</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
 <section>
  <h3>About the app</h3>
  <p>CashFlow Ledger is a personal finance workspace for managing income, expenses, accounts, scheduled obligations and cashflow projections. It combines transaction recording, financial analysis, cash cushion monitoring and optional AI assistance in one workspace.</p>
@@ -4696,7 +4698,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
   <li><strong>Appearance:</strong> Use the palette button to select a preferred theme.</li>
  </ul>
 </section>
-<section><h3>What's new in <span id="about-release-version">V3.74</span></h3><ul><li>Resizable Ledger Workspace columns using touch or mouse.</li><li>Independent column widths with horizontal scrolling.</li><li>Double-tap column boundaries to auto-fit rendered contents.</li><li>Device-specific saved column width preferences.</li><li>Reset widths to two-thirds of header text width, with minimum widths and padding.</li><li>Vertically centered account function buttons.</li><li>Uniform 22-pixel account controls with 6-pixel spacing.</li><li>Retained V3.72 calculation and rendering optimizations.</li></ul><h3>Recent improvements</h3><ul><li>V3.73: Added adjustable ledger column widths.</li><li>V3.72: Optimized calculations, dashboard layout and rendering.</li><li>V3.71: Refined account controls and balance correction responsiveness.</li><li>V3.70: Added quick account balance correction.</li><li>V3.69: Corrected recent transaction highlighting.</li><li>V3.68: Improved recent highlights and ledger positioning.</li><li>V3.67: Added clear filters and account memory.</li><li>V3.64: Improved ledger scrolling and interaction feedback.</li><li>V3.62: Added the About page and financial guide.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+<section><h3>What's new in <span id="about-release-version">V3.75</span></h3><ul><li>Double-tap a ledger column header to fit its widest data.</li><li>Double-tap again to restore its default width.</li><li>Equal default widths for ordinary columns.</li><li>Dedicated widths for date and financial columns.</li><li>Auto-fit includes off-screen filtered transactions.</li><li>Expanded column states are remembered on each device.</li><li>Removed manual dragging to simplify mobile interaction.</li><li>Strengthened Workspace width overrides.</li><li>Retained centered account function buttons.</li></ul><h3>Recent improvements</h3><ul><li>V3.74: Centered account function buttons.</li><li>V3.73: Introduced ledger column customization.</li><li>V3.72: Optimized financial calculations and rendering.</li><li>V3.71: Refined account controls.</li><li>V3.70: Added quick balance correction.</li><li>V3.69: Corrected recent transaction highlighting.</li><li>V3.68: Improved ledger positioning.</li><li>V3.67: Added clear filters and account memory.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -8755,282 +8757,336 @@ html body #freeze-ledger-panel.chart-zoomed-card
 
  let cf331ColumnState=null;
 
- const widthKey373='cf373-column-widths';
- const labels373=[
-  'Sel.','Date','Time','Account','Category',
+
+ const widthKey375='cf375-expanded-columns';
+
+ const labels375=[
+  'Selection','Date','Time','Account','Category',
   'Sub-category','Description','Status',
-  'Inflow (+)','Outflow (-)','Projected Balance',
+  'Inflow','Outflow','Projected Balance',
   'Notes','Actions','Payee / Payer'
  ];
 
- let widths373={};
+ const defaults375={
+  0:32,1:65,8:80,9:80,10:110,12:32
+ };
+
+ const defaultWidth375=id=>defaults375[id]??100;
+
+ let expanded375=new Set();
+ let measured375={};
+ let dataset375=null;
+ const originalStyles375=new Map();
+
+ function remember375(node,props){
+  if(originalStyles375.has(node))return;
+
+  originalStyles375.set(node,props.map(prop=>[
+   prop,
+   node.style.getPropertyValue(prop),
+   node.style.getPropertyPriority(prop)
+  ]));
+ }
+
+ function restoreStyles375(){
+  for(const [node,props] of originalStyles375){
+   for(const [prop,value,priority] of props){
+    if(value)node.style.setProperty(prop,value,priority);
+    else node.style.removeProperty(prop);
+   }
+  }
+
+  originalStyles375.clear();
+ }
  let revision373=0;
  let visible373=[];
- let drag373=null;
- let frame373=0;
- let lastTap373=null;
-
- const minimum373=id=>id===0?32:44;
-
- const clamp373=(id,value)=>
-  Math.max(minimum373(id),
-   Math.min(640,Math.round(value)));
+ let lastTap375=null;
+ let touch375=null;
+ let lastTouch375=-Infinity;
 
  try{
-  const saved=JSON.parse(localStorage.getItem(widthKey373));
+  const saved=JSON.parse(
+   localStorage.getItem(widthKey375)
+  );
 
-  if(saved&&typeof saved==='object'){
-   for(const [id,value] of Object.entries(saved)){
-    if(/^([0-9]|1[0-3])$/.test(id)&&
-       Number.isFinite(value)){
-     widths373[id]=clamp373(Number(id),value);
-    }
-   }
+  if(Array.isArray(saved)){
+   expanded375=new Set(
+    saved.filter(id=>
+     Number.isInteger(id)&&id>=1&&id<=13&&id!==12
+    )
+   );
   }
  }catch{}
 
- const canvas373=document.createElement('canvas');
- const context373=canvas373.getContext('2d');
+ const canvas375=document.createElement('canvas');
+ const context375=canvas375.getContext('2d');
 
- function measure373(text,cell){
-  if(!context373)return String(text).length*7;
-
-  const css=getComputedStyle(cell);
-
-  context373.font=[
-   css.fontWeight,
-   css.fontSize,
-   css.fontFamily
-  ].join(' ');
-
-  const value=css.textTransform==='uppercase'
-   ?String(text).toUpperCase():String(text);
-
-  const spacing=parseFloat(css.letterSpacing)||0;
-
-  return context373.measureText(value).width+
-   Math.max(0,value.length-1)*spacing;
- }
-
- function padding373(cell){
-  const css=getComputedStyle(cell);
-
-  return (parseFloat(css.paddingLeft)||0)+
-   (parseFloat(css.paddingRight)||0);
- }
-
- function defaultWidth373(id,cell){
-  if(!cell)return minimum373(id);
-
-  return clamp373(
-   id,
-   measure373(labels373[id],cell)*2/3+
-   padding373(cell)+8
-  );
- }
-
- function saveWidths373(){
+ function save375(){
   try{
    localStorage.setItem(
-    widthKey373,JSON.stringify(widths373)
+    widthKey375,JSON.stringify([...expanded375])
    );
   }catch{}
  }
 
- function applyWidth373(id,width){
-  const next=clamp373(id,width);
+ function font375(cell){
+  const css=getComputedStyle(cell);
 
-  if(widths373[id]===next)return;
-
-  widths373[id]=next;
-  revision373++;
-
-  window.cfWorkspaceColumns();
+  return [
+   css.fontWeight,
+   css.fontSize,
+   css.fontFamily
+  ].join(' ');
  }
 
- function autoFit373(id){
+ function measure375(value,font){
+  const text=String(value??'');
+
+  if(!context375)return text.length*7;
+
+  context375.font=font;
+
+  return text.split(/\r?\n/).reduce(
+   (width,line)=>Math.max(
+    width,context375.measureText(line).width
+   ),0
+  );
+ }
+
+
+ function value375(row,id){
+  switch(id){
+   case 1:{
+    const date=String(row.date||'');
+
+    if(ledgerMobileLayout&&date.length>=10){
+     const months=[
+      'Jan','Feb','Mar','Apr','May','Jun',
+      'Jul','Aug','Sep','Oct','Nov','Dec'
+     ];
+
+     return date.slice(8,10)+'/'+
+      months[Number(date.slice(5,7))-1]+
+      (ledgerYear==='ALL'?'/'+date.slice(2,4):'');
+    }
+
+    return formatTableDate(date);
+   }
+
+   case 2:return formatTime298(row.time);
+
+   case 3:return row.toAccount
+    ?accountName(row.account)+' → '+accountName(row.toAccount)
+    :accountName(row.account)||'Unassigned';
+
+   case 4:{
+    const category=String(row.category||'Optional');
+
+    return matchMedia('(max-width:767px)').matches
+     ?category.replace(
+       /^[\s\p{Extended_Pictographic}\p{Emoji_Presentation}\p{Emoji_Modifier}\uFE0F\u200D]+/u,''
+      )
+     :category;
+   }
+
+   case 5:return row.subcategory||'Optional';
+   case 6:return row.desc||'—';
+   case 7:return row.status||'';
+   case 8:return row.inflow||'—';
+   case 9:return row.outflow||'—';
+   case 10:return formatPHP(row.balance);
+   case 11:return row.note||'Note...';
+   case 13:return row.payeePayer||'—';
+   default:return '';
+  }
+ }
+
+ function fit375(id){
   const pos=visible373.indexOf(id);
-  if(pos<0)return;
+  if(pos<0)return defaultWidth375(id);
 
   const header=table.tHead.rows[0].cells[pos];
-  if(!header)return;
 
-  let width=measure373(labels373[id],header)+
-   padding373(header)+12;
+  const sample=table.querySelector(
+   'tbody tr[data-swipe-id]'
+  )?.cells[pos];
 
+  const bodyFont=font375(
+   sample?.querySelector('.ledger-pick span')||
+   sample||header
+  );
+
+  let width=measure375(
+   labels375[id].toUpperCase(),font375(header)
+  );
+
+  // Measure the full filtered dataset.
+  for(const row of window.cf375FilteredRows||[]){
+   width=Math.max(
+    width,measure375(value375(row,id),bodyFont)
+   );
+  }
+
+  // Include the actual rendered cell contents.
   for(const row of table.tBodies[0].rows){
    if(!row.hasAttribute('data-swipe-id'))continue;
 
    const cell=row.cells[pos];
-   if(!cell)continue;
 
-   width=Math.max(
-    width,
-    measure373(cell.textContent.trim(),cell)+
-    padding373(cell)+12
-   );
+   if(cell&&id!==1){
+    width=Math.max(
+     width,measure375(cell.textContent.trim(),bodyFont)
+    );
+   }
   }
 
-  applyWidth373(id,width);
-  saveWidths373();
+  return Math.max(
+   defaultWidth375(id),Math.ceil(width+20)
+  );
+ }
+
+ function toggle375(id){
+  if(id===0||id===12)return;
+
+  if(expanded375.has(id)){
+   expanded375.delete(id);
+   delete measured375[id];
+  }else{
+   measured375[id]=fit375(id);
+   expanded375.add(id);
+  }
+
+  revision373++;
+  save375();
+  window.cfWorkspaceColumns();
  }
 
  function resetWidths373(){
-  widths373={};
+  expanded375.clear();
+  measured375={};
   revision373++;
 
-  try{localStorage.removeItem(widthKey373)}catch{}
+  save375();
+
+  try{
+   localStorage.removeItem('cf373-column-widths');
+  }catch{}
 
   window.cfWorkspaceColumns();
  }
 
- const reset373=document.createElement('button');
- reset373.type='button';
- reset373.id='cf373-reset-widths';
- reset373.textContent='Reset widths';
- reset373.onclick=resetWidths373;
+ const reset375=document.createElement('button');
+ reset375.type='button';
+ reset375.id='cf373-reset-widths';
+ reset375.textContent='Reset widths';
+ reset375.onclick=resetWidths373;
 
- el('cf36-done').before(reset373);
+ el('cf36-done').before(reset375);
 
  function handles373(){
-  const headers=table.tHead.rows[0].cells;
+  Array.from(table.tHead.rows[0].cells)
+   .forEach((cell,pos)=>{
+    const id=visible373[pos];
 
-  Array.from(headers).forEach((cell,pos)=>{
-   const id=visible373[pos];
+    if(id===undefined||id===0||id===12){
+     delete cell.dataset.cf375Column;
+     cell.classList.remove('cf375-expanded');
+     return;
+    }
 
-   let handle=cell.querySelector('.cf373-resize');
+    cell.dataset.cf375Column=String(id);
 
-   if(id===undefined){
-    if(handle)handle.remove();
-    return;
-   }
+    cell.classList.toggle(
+     'cf375-expanded',expanded375.has(id)
+    );
 
-   if(!handle){
-    handle=document.createElement('span');
-    handle.className='cf373-resize';
-    handle.setAttribute('role','separator');
-    handle.setAttribute('aria-orientation','vertical');
-    handle.tabIndex=0;
-    cell.append(handle);
-   }
-
-   handle.dataset.column=String(id);
-   handle.setAttribute(
-    'aria-label','Resize '+labels373[id]
-   );
-   handle.title='Drag to resize; double-tap to fit';
-  });
+    cell.title=expanded375.has(id)
+     ?'Double-tap to restore default width'
+     :'Double-tap to fit widest data';
+   });
  }
 
- function flushDrag373(){
-  frame373=0;
-  if(!drag373)return;
-
-  applyWidth373(
-   drag373.id,
-   drag373.width+drag373.delta
+ function header375(target){
+  return target.closest(
+   'thead th[data-cf375-column]'
   );
  }
 
- table.addEventListener('pointerdown',e=>{
-  const handle=e.target.closest('.cf373-resize');
+ function tap375(id,x,y){
+  const now=performance.now();
 
-  if(!handle||!window.cfWorkspaceActive?.()||
-     drag373||e.button!==0)return;
+  if(lastTap375&&lastTap375.id===id&&
+     now-lastTap375.time<=450&&
+     Math.abs(x-lastTap375.x)<=30&&
+     Math.abs(y-lastTap375.y)<=30){
 
-  e.preventDefault();
-  e.stopPropagation();
+   lastTap375=null;
+   toggle375(id);
 
-  const id=Number(handle.dataset.column);
-
-  drag373={
-   id,
-   pointer:e.pointerId,
-   handle,
-   start:e.clientX,
-   width:handle.parentElement.getBoundingClientRect().width,
-   delta:0,
-   moved:false
-  };
-
-  handle.setPointerCapture(e.pointerId);
-  table.classList.add('cf373-resizing');
- });
-
- table.addEventListener('pointermove',e=>{
-  if(!drag373||drag373.pointer!==e.pointerId)return;
-
-  e.preventDefault();
-
-  drag373.delta=e.clientX-drag373.start;
-
-  if(Math.abs(drag373.delta)>4){
-   drag373.moved=true;
-  }
-
-  if(drag373.moved&&!frame373){
-   frame373=requestAnimationFrame(flushDrag373);
-  }
- });
-
- function endDrag373(e){
-  if(!drag373||drag373.pointer!==e.pointerId)return;
-
-  if(frame373){
-   cancelAnimationFrame(frame373);
-   frame373=0;
-  }
-
-  const drag=drag373;
-
-  if(drag.moved){
-   flushDrag373();
-   saveWidths373();
-   lastTap373=null;
-  }else if(e.type==='pointerup'){
-   const now=performance.now();
-
-   if(lastTap373&&lastTap373.id===drag.id&&
-      now-lastTap373.time<350){
-    autoFit373(drag.id);
-    lastTap373=null;
-   }else{
-    lastTap373={id:drag.id,time:now};
-   }
-  }
-
-  drag373=null;
-  table.classList.remove('cf373-resizing');
-
-  if(drag.handle.hasPointerCapture(e.pointerId)){
-   drag.handle.releasePointerCapture(e.pointerId);
+  }else{
+   lastTap375={id,x,y,time:now};
   }
  }
 
- table.addEventListener('pointerup',endDrag373);
- table.addEventListener('pointercancel',endDrag373);
- table.addEventListener('lostpointercapture',endDrag373);
+ // Touch taps do not capture or block scrolling.
+ table.addEventListener('touchstart',e=>{
+  const cell=header375(e.target);
 
- table.addEventListener('keydown',e=>{
-  const handle=e.target.closest('.cf373-resize');
-  if(!handle||!window.cfWorkspaceActive?.())return;
-
-  const id=Number(handle.dataset.column);
-
-  if(e.key==='Enter'){
-   e.preventDefault();
-   autoFit373(id);
-  }else if(['ArrowLeft','ArrowRight'].includes(e.key)){
-   e.preventDefault();
-
-   const width=handle.parentElement.getBoundingClientRect().width;
-
-   applyWidth373(
-    id,width+(e.key==='ArrowRight'?8:-8)
-   );
-
-   saveWidths373();
+  if(!cell||e.touches.length!==1||
+     !window.cfWorkspaceActive?.()){
+   touch375=null;
+   return;
   }
+
+  const t=e.touches[0];
+
+  touch375={
+   id:Number(cell.dataset.cf375Column),
+   x:t.clientX,y:t.clientY,
+   time:performance.now()
+  };
+ },{passive:true});
+
+ table.addEventListener('touchmove',e=>{
+  if(!touch375)return;
+
+  const t=e.touches[0];
+
+  if(!t||e.touches.length!==1||
+     Math.abs(t.clientX-touch375.x)>10||
+     Math.abs(t.clientY-touch375.y)>10){
+   touch375=null;
+   lastTap375=null;
+  }
+ },{passive:true});
+
+ table.addEventListener('touchcancel',()=>{
+  touch375=null;
+  lastTap375=null;
+ },{passive:true});
+
+ table.addEventListener('touchend',e=>{
+  const tap=touch375;
+  touch375=null;
+  lastTouch375=performance.now();
+
+  if(!tap||!window.cfWorkspaceActive?.()||
+     performance.now()-tap.time>350)return;
+
+  tap375(tap.id,tap.x,tap.y);
+ },{passive:true});
+
+ // Desktop double-click.
+ table.addEventListener('dblclick',e=>{
+  const cell=header375(e.target);
+
+  if(!cell||!window.cfWorkspaceActive?.()||
+     e.sourceCapabilities?.firesTouchEvents||
+     performance.now()-lastTouch375<700)return;
+
+  e.preventDefault();
+
+  toggle375(Number(cell.dataset.cf375Column));
  });
 
  let rowCache=new WeakMap();
@@ -9080,8 +9136,17 @@ html body #freeze-ledger-panel.chart-zoomed-card
    }
   }
 
-  table.querySelectorAll('.cf373-resize')
-   .forEach(handle=>handle.remove());
+  table.tHead.querySelectorAll('th').forEach(cell=>{
+   delete cell.dataset.cf375Column;
+   cell.classList.remove('cf375-expanded');
+   cell.removeAttribute('title');
+  });
+
+  measured375={};
+  lastTap375=null;
+  touch375=null;
+
+  restoreStyles375();
 
   visible373=[];
   rowCache=new WeakMap();
@@ -9184,6 +9249,12 @@ html body #freeze-ledger-panel.chart-zoomed-card
    stats.rowsProcessed++;
   }
 
+  if(dataset375!==window.cf375FilteredRows){
+   dataset375=window.cf375FilteredRows;
+   measured375={};
+   revision373++;
+  }
+
   const viewport=Math.max(
    1,el('freeze-table-scroll').clientWidth-2
   );
@@ -9200,17 +9271,24 @@ html body #freeze-ledger-panel.chart-zoomed-card
 
   const headers=table.tHead.rows[0].cells;
 
-  const columnWidths=visible373.map((id,pos)=>
-   widths373[id]??defaultWidth373(id,headers[pos])
-  );
+  const columnWidths=visible373.map(id=>{
+   if(!expanded375.has(id))return defaultWidth375(id);
+
+   if(measured375[id]===undefined){
+    measured375[id]=fit375(id);
+   }
+
+   return measured375[id];
+  });
 
   handles373();
 
   const tableWidth=columnWidths.reduce((a,b)=>a+b,0);
 
-  const base='html body #chart-zoom-content '+
+  const base='html body '+
    '#freeze-ledger-panel.chart-zoomed-card '+
-   '#freeze-table-scroll .desktop-ledger-table ';
+   '#freeze-table-scroll#freeze-table-scroll '+
+   'table.desktop-ledger-table ';
 
   const rules=[
    base.trim()+'{width:'+tableWidth+
@@ -9247,6 +9325,42 @@ html body #freeze-ledger-panel.chart-zoomed-card
    revision:revision373,
    viewport
   };
+
+  remember375(table,[
+   'width','min-width','max-width','table-layout'
+  ]);
+
+  for(const prop of ['width','min-width','max-width']){
+   table.style.setProperty(
+    prop,tableWidth+'px','important'
+   );
+  }
+
+  table.style.setProperty(
+   'table-layout','fixed','important'
+  );
+
+  Array.from(headers).forEach((cell,pos)=>{
+   remember375(cell,[
+    'width','min-width','max-width','display'
+   ]);
+
+   if(pos>=columnWidths.length){
+    cell.style.setProperty(
+     'display','none','important'
+    );
+   }else{
+    cell.style.setProperty(
+     'display','table-cell','important'
+    );
+
+    for(const prop of ['width','min-width','max-width']){
+     cell.style.setProperty(
+      prop,columnWidths[pos]+'px','important'
+     );
+    }
+   }
+  });
 
   const css=rules.join('\n');
 
@@ -14692,51 +14806,19 @@ html body #cf370-balance-dialog::backdrop{
 </style>
 
 
-<style id="ledger-resize-v373">
-#freeze-ledger-panel.chart-zoomed-card
-#freeze-table-scroll thead th{
- position:sticky;
- overflow:hidden;
-}
 
-#freeze-ledger-panel.chart-zoomed-card
-#freeze-table-scroll .cf373-resize{
- position:absolute;
- top:0;
- right:0;
- bottom:0;
- width:12px;
- z-index:5;
- cursor:col-resize;
- touch-action:none!important;
+<style id="ledger-toggle-v375">
+html body #freeze-ledger-panel.chart-zoomed-card
+#freeze-table-scroll th[data-cf375-column]{
+ cursor:pointer;
+ touch-action:manipulation!important;
  user-select:none;
  -webkit-user-select:none;
 }
 
-.cf373-resize::after{
- content:'';
- position:absolute;
- top:20%;
- bottom:20%;
- right:1px;
- width:1px;
- background:currentColor;
- opacity:.45;
- pointer-events:none;
-}
-
-.cf373-resize:active::after,
-.cf373-resize:focus-visible::after{
- width:2px;
- background:#2dd4bf;
- opacity:1;
-}
-
-.cf373-resizing,
-.cf373-resizing *{
- user-select:none!important;
- -webkit-user-select:none!important;
- cursor:col-resize!important;
+html body #freeze-ledger-panel.chart-zoomed-card
+#freeze-table-scroll th.cf375-expanded{
+ box-shadow:inset 0 -2px 0 #2d9b80!important;
 }
 
 #cf373-reset-widths{
@@ -14744,6 +14826,7 @@ html body #cf370-balance-dialog::backdrop{
  margin:6px 0;
 }
 </style>
+
 
 <style id="account-alignment-v374">
 html body #accounts-card #account-list
