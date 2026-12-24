@@ -1091,7 +1091,7 @@ window.cf358EntryActive=function(){
 </script>
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-80"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.80</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v3-83"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V3.83</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1132,7 +1132,7 @@ window.cf358EntryActive=function(){
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.80</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V3.83</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -1513,6 +1513,562 @@ window.cf358EntryActive=function(){
 <button aria-expanded="false" id="ai-quick-toggle" aria-label="Ask Aki" title="Ask Aki" onclick="toggleAIQuickAccess()" type="button"><span aria-hidden="true">✦</span><span class="aki-label265"> Ask Aki</span></button>
 </div>
 <script>
+
+// BEGIN credit-installment-engine-v382
+
+
+function cf382IsCreditAccount(id){
+ const a=accounts.find(x=>x.id===id);
+ return !!a&&a.type==='liability'&&
+  cf381AccountGroup(a)==='Credit Cards';
+}
+
+function cf382IsPurchase(t){
+ return t?.creditRole382==='purchase';
+}
+
+function cf382IsRepayment(t){
+ return t?.creditRole382==='repayment';
+}
+
+function cf382LinkedRepayments(id){
+ return transactions.filter(t=>
+  cf382IsRepayment(t)&&
+  String(t.creditPurchaseId382)===String(id)
+ );
+}
+
+function cf382ValidDate(value){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(value||'')){
+  return false;
+ }
+ const d=new Date(value+'T00:00:00Z');
+ return Number.isFinite(d.getTime())&&
+  d.toISOString().slice(0,10)===value;
+}
+
+function cf382PaymentPlan(amount,months,firstDate){
+ const cents=Math.round(Number(amount)*100);
+ const count=Number(months);
+
+ if(!Number.isSafeInteger(cents)||cents<=0){
+  throw new Error('Enter a valid purchase amount.');
+ }
+
+ if(!Number.isInteger(count)||
+    count<1||count>240||cents<count){
+  throw new Error('Enter a valid installment period.');
+ }
+
+ if(!cf382ValidDate(firstDate)){
+  throw new Error('Choose a valid first payment date.');
+ }
+
+ const regular=Math.floor(cents/count);
+
+ return Array.from({length:count},(_,i)=>({
+  number:i+1,
+  date:addMonthsToISO(firstDate,i),
+  amount:(i===count-1
+   ?cents-regular*(count-1)
+   :regular)/100
+ }));
+}
+
+function cf382BuildPurchase(purchase,settings){
+ const credit=accounts.find(
+  a=>a.id===purchase.account
+ );
+
+ const funding=accounts.find(
+  a=>a.id===settings.fundingAccount
+ );
+
+ if(!credit||credit.archived||
+    !cf382IsCreditAccount(credit.id)){
+  throw new Error('Choose an active credit liability account.');
+ }
+
+ if(!funding||funding.archived||
+    funding.type!=='asset'||
+    !liquid(funding.id)){
+  throw new Error('Choose an active liquid repayment account.');
+ }
+
+ if(purchase.toAccount||
+    Number(purchase.inflow)>0||
+    !(Number(purchase.outflow)>0)){
+  throw new Error('Only credit purchases can use installments.');
+ }
+
+ if(!cf382ValidDate(purchase.date)||
+    purchase.date>ledgerTodayDate()){
+  throw new Error('Purchase date must be today or earlier.');
+ }
+
+ if(settings.firstDate<purchase.date){
+  throw new Error('Payment cannot precede the purchase.');
+ }
+
+ const plan=cf382PaymentPlan(
+  purchase.outflow,
+  settings.months,
+  settings.firstDate
+ );
+
+ let maxId=transactions.reduce(
+  (m,t)=>Math.max(m,Number(t.id)||0),0
+ );
+
+ let maxSeq=transactions.reduce(
+  (m,t)=>Math.max(m,Number(t.seq)||0),0
+ );
+
+ const original={
+  ...purchase,
+  id:purchase.id??++maxId,
+  seq:purchase.seq??++maxSeq,
+  status:'Paid',
+  inflow:0,
+  outflow:Math.round(Number(purchase.outflow)*100)/100,
+  creditRole382:'purchase',
+  creditMonths382:plan.length,
+  creditFirstDate382:settings.firstDate,
+  creditFunding382:funding.id
+ };
+
+ maxId=Math.max(maxId,Number(original.id)||0);
+ maxSeq=Math.max(maxSeq,Number(original.seq)||0);
+
+ const repayments=plan.map(item=>({
+  id:++maxId,
+  seq:++maxSeq,
+  date:item.date,
+  time:'09:00',
+  account:funding.id,
+  toAccount:credit.id,
+  category:'Account movement',
+  subcategory:'',
+  desc:'Repayment: '+(original.desc||credit.name)+
+   ' ('+item.number+'/'+plan.length+')',
+  status:'Scheduled',
+  inflow:0,
+  outflow:item.amount,
+  note:'',
+  creditRole382:'repayment',
+  creditPurchaseId382:original.id,
+  creditPaymentNumber382:item.number,
+  creditPaymentCount382:plan.length
+ }));
+
+ return {original,repayments};
+}
+
+function cf382LedgerDescription(t){
+ if(!cf382IsPurchase(t))return t.desc||'—';
+
+ const repayments=cf382LinkedRepayments(t.id);
+ const today=ledgerTodayDate();
+ const paid=repayments.filter(r=>
+  isSettled(r)&&r.date<=today
+ ).length;
+
+ return (t.desc||'Credit purchase')+
+  ' · '+formatPHP(Number(t.outflow)||0)+
+  ' · '+paid+'/'+
+  (t.creditMonths382||repayments.length)+
+  ' paid';
+}
+
+function cf382AnalyticsRow(r){
+ return {
+  ...r,
+  creditOriginalOutflow382:Number(r.outflow)||0,
+  inflow:r.cashIn,
+  outflow:r.cashOut
+ };
+}
+
+function cf382ExpenseRows(rows){
+ return rows
+  .filter(r=>!cf382IsRepayment(r))
+  .map(r=>{
+   if(!cf382IsPurchase(r))return r;
+
+   return {
+    ...r,
+    outflow:Number(
+     r.creditOriginalOutflow382??r.outflow
+    )||0
+   };
+  });
+}
+
+
+// END credit-installment-engine-v382
+
+// BEGIN credit-correction-engine-v383
+
+
+function cf383Find(id){
+ return transactions.find(
+  t=>String(t.id)===String(id)
+ );
+}
+
+function cf383Commit(next){
+ const before=JSON.parse(JSON.stringify(transactions));
+
+ transactions=next;
+
+ if(!saveData(true,true)){
+  transactions=before;
+  throw new Error('Unable to save. Changes reverted.');
+ }
+
+ entryIndex263=null;
+ renderAll();
+}
+
+function cf383Conversion(id,settings){
+ const tx=cf383Find(id);
+
+ if(!tx){
+  throw new Error('Transaction no longer exists.');
+ }
+
+ if(cf382IsPurchase(tx)||cf382IsRepayment(tx)){
+  throw new Error('Transaction already belongs to a payment plan.');
+ }
+
+ if(!isSettled(tx)){
+  throw new Error('Complete the original purchase first.');
+ }
+
+ const result=cf382BuildPurchase(tx,settings);
+
+ const existing=transactions.filter(r=>
+  r.toAccount===tx.account&&
+  !cf382IsRepayment(r)&&
+  r.date>=tx.date&&
+  Number(r.outflow)>0
+ );
+
+ return {
+  ...result,
+  existing
+ };
+}
+
+function cf383ApplyConversion(id,settings,selectedIds=[]){
+ const result=cf383Conversion(id,settings);
+ const selected=new Set(selectedIds.map(String));
+
+ const existing=result.existing.filter(
+  t=>selected.has(String(t.id))
+ );
+
+ if(existing.length!==selected.size){
+  throw new Error('A selected repayment is no longer available.');
+ }
+
+ const used=new Set();
+ const replacements=new Map();
+
+ for(const old of existing){
+  const match=result.repayments.find(r=>
+   !used.has(r.creditPaymentNumber382)&&
+   r.account===old.account&&
+   r.date===old.date&&
+   Math.round(r.outflow*100)===
+    Math.round(Number(old.outflow)*100)
+  );
+
+  if(!match){
+   throw new Error(
+    'Existing repayments must match the payment date, amount and funding account.'
+   );
+  }
+
+  used.add(match.creditPaymentNumber382);
+
+  replacements.set(String(old.id),{
+   ...old,
+   creditRole382:'repayment',
+   creditPurchaseId382:result.original.id,
+   creditPaymentNumber382:match.creditPaymentNumber382,
+   creditPaymentCount382:result.repayments.length
+  });
+ }
+
+ const next=transactions.map(t=>{
+  if(String(t.id)===String(id)){
+   return result.original;
+  }
+
+  return replacements.get(String(t.id))||t;
+ });
+
+ next.push(...result.repayments.filter(
+  r=>!used.has(r.creditPaymentNumber382)
+ ));
+
+ cf383Commit(next);
+}
+
+function cf383Detach(t){
+ const next={...t};
+
+ for(const key of Object.keys(next)){
+  if(/^credit.*382$/.test(key)){
+   delete next[key];
+  }
+ }
+
+ return next;
+}
+
+function cf383DeletePurchase(id,removeScheduled){
+ const tx=cf383Find(id);
+
+ if(!cf382IsPurchase(tx)){
+  throw new Error('Credit purchase no longer exists.');
+ }
+
+ const linked=cf382LinkedRepayments(id);
+
+ const remove=new Set([String(id)]);
+ const retain=new Set();
+
+ for(const r of linked){
+  if(removeScheduled&&!isSettled(r)){
+   remove.add(String(r.id));
+  }else{
+   retain.add(String(r.id));
+  }
+ }
+
+ const next=transactions
+  .filter(t=>!remove.has(String(t.id)))
+  .map(t=>retain.has(String(t.id))
+   ?cf383Detach(t):t);
+
+ cf383Commit(next);
+}
+
+function cf383HandleDelete(id){
+ const tx=cf383Find(id);
+
+ if(!tx)return false;
+
+ if(cf382IsRepayment(tx)){
+  alert(
+   'This repayment belongs to a credit payment plan. Manage it through the original purchase.'
+  );
+  return true;
+ }
+
+ if(!cf382IsPurchase(tx))return false;
+
+ const linked=cf382LinkedRepayments(id);
+ const settled=linked.filter(isSettled);
+ const outstanding=linked.filter(r=>!isSettled(r));
+
+ const confirmed=confirm(
+  'Delete credit purchase?\n\n'+
+  (tx.desc||'Credit purchase')+'\n'+
+  formatPHP(tx.outflow)+'\n\n'+
+  settled.length+' completed repayment(s) will be retained.\n'+
+  outstanding.length+' outstanding repayment(s) require review.\n\n'+
+  'Removing the purchase reduces the recorded credit liability. Retained payments may create a credit balance.'
+ );
+
+ if(!confirmed)return true;
+
+ let removeScheduled=false;
+
+ if(outstanding.length){
+  removeScheduled=confirm(
+   'Also delete the '+outstanding.length+
+   ' outstanding linked repayment(s)?\n\n'+
+   'OK: Delete outstanding repayments.\n'+
+   'Cancel: Keep them as independent movements.'
+  );
+ }
+
+ try{
+  cf383DeletePurchase(id,removeScheduled);
+ }catch(err){
+  alert(err.message);
+ }
+
+ return true;
+}
+
+
+// END credit-correction-engine-v383
+
+// BEGIN credit-revision-engine-v383
+
+function cf383Revision(id,settings){
+ const tx=cf383Find(id);
+
+ if(!cf382IsPurchase(tx)){
+  throw new Error('Credit purchase no longer exists.');
+ }
+
+ const linked=cf382LinkedRepayments(id);
+
+ const paid=linked.filter(isSettled);
+ const outstanding=linked.filter(r=>!isSettled(r));
+
+ const amount=Math.round(Number(settings.amount)*100);
+
+ if(!Number.isSafeInteger(amount)||amount<=0){
+  throw new Error('Enter a valid purchase amount.');
+ }
+
+ const paidCents=paid.reduce(
+  (n,r)=>n+Math.round(Number(r.outflow)*100),0
+ );
+
+ if(amount<paidCents){
+  throw new Error(
+   'Purchase amount cannot be lower than completed repayments.'
+  );
+ }
+
+ if(!cf382ValidDate(settings.date)||
+    settings.date>ledgerTodayDate()){
+  throw new Error('Invalid original purchase date.');
+ }
+
+ if(paid.some(r=>r.date<settings.date)){
+  throw new Error(
+   'Purchase date cannot follow a completed repayment.'
+  );
+ }
+
+ const remaining=amount-paidCents;
+ let plan=[];
+
+ if(remaining>0){
+  const funding=accounts.find(
+   a=>a.id===settings.fundingAccount
+  );
+
+  if(!funding||funding.archived||
+     funding.type!=='asset'||!liquid(funding.id)){
+   throw new Error('Choose an active liquid repayment account.');
+  }
+
+  if(!cf382ValidDate(settings.firstDate)||
+     settings.firstDate<settings.date){
+   throw new Error('Invalid first repayment date.');
+  }
+
+  plan=cf382PaymentPlan(
+   remaining/100,
+   Number(settings.months),
+   settings.firstDate
+  );
+ }
+
+ return {
+  tx,
+  paid,
+  outstanding,
+  paidCents,
+  remaining,
+  amount,
+  plan
+ };
+}
+
+function cf383ApplyRevision(id,settings){
+ const result=cf383Revision(id,settings);
+
+ const {
+  tx,paid,outstanding,amount,plan
+ }=result;
+
+ const remove=new Set(
+  outstanding.map(r=>String(r.id))
+ );
+
+ let maxId=transactions.reduce(
+  (n,t)=>Math.max(n,Number(t.id)||0),0
+ );
+
+ let maxSeq=transactions.reduce(
+  (n,t)=>Math.max(n,Number(t.seq)||0),0
+ );
+
+ const totalCount=paid.length+plan.length;
+
+ const original={
+  ...tx,
+  date:settings.date,
+  outflow:amount/100,
+  creditMonths382:totalCount,
+  creditFirstDate382:settings.firstDate,
+  creditFunding382:settings.fundingAccount
+ };
+
+ const completed=new Map(
+  [...paid]
+   .sort((a,b)=>a.date.localeCompare(b.date))
+   .map((r,i)=>[
+    String(r.id),
+    {
+     ...r,
+     creditPaymentNumber382:i+1,
+     creditPaymentCount382:totalCount
+    }
+   ])
+ );
+
+ const next=transactions
+  .filter(t=>!remove.has(String(t.id)))
+  .map(t=>{
+   if(String(t.id)===String(id)){
+    return original;
+   }
+
+   return completed.get(String(t.id))||t;
+  });
+
+ for(const item of plan){
+  const number=paid.length+item.number;
+
+  next.push({
+   id:++maxId,
+   seq:++maxSeq,
+   date:item.date,
+   time:'09:00',
+   account:settings.fundingAccount,
+   toAccount:tx.account,
+   category:'Account movement',
+   subcategory:'',
+   desc:'Repayment: '+(tx.desc||'Credit purchase')+
+    ' ('+number+'/'+totalCount+')',
+   status:'Scheduled',
+   inflow:0,
+   outflow:item.amount,
+   note:'',
+   creditRole382:'repayment',
+   creditPurchaseId382:tx.id,
+   creditPaymentNumber382:number,
+   creditPaymentCount382:totalCount
+  });
+ }
+
+ cf383Commit(next);
+}
+
+// END credit-revision-engine-v383
+
+
     /**
      * Default 34-entry schedule pre-loaded from user's exact specifications.
      * Each item carries an insertion sequence (`seq`) so same-day items preserve exact order.
@@ -1769,7 +2325,88 @@ const THEME_KEY = "ph_cashflow_theme_v1";
     // Sort chronologically & compute cumulative running balance on every item
     function accountType(id){return accounts.find(a=>a.id===id)?.type||'asset';}
     function accountName(id){return accounts.find(a=>a.id===id)?.name||'Unassigned';}
-    function accountOptions(id,filter=false){return (filter?'<option value="ALL">All accounts</option>':'')+'<option value="">Unassigned</option>'+accounts.filter(a=>!a.archived||a.id===id||filter).map(a=>`<option value="${escapeHtml(a.id)}" ${a.id===id?'selected':''}>${escapeHtml(a.name)}</option>`).join('');}
+    // V3.81: Presentation-only account grouping.
+    const cf381AccountGroups=[
+      'Cash & Bank Accounts',
+      'E-Wallets',
+      'Savings & Deposits',
+      'Investments & Capital Contributions',
+      'Credit Cards',
+      'Other Accounts'
+    ];
+
+    function cf381AccountGroup(a){
+      if(!a)return 'Other Accounts';
+
+      const name=String(a.name||'').toLowerCase();
+      const cls=cf372ClassifyAccount(a);
+
+      if(a.type==='liability'||
+         cls==='credit-card'||
+         /credit card|paylater|pay later|atome|metrobank cc|mari cc/.test(name)){
+        return 'Credit Cards';
+      }
+
+      if(cls==='excluded'){
+        return 'Other Accounts';
+      }
+
+      if(/capcon|capital contribution|afpfc/.test(name)||
+         cls==='investment'){
+        return 'Investments & Capital Contributions';
+      }
+
+      if(cls==='savings'||
+         /savings|personal goals|time deposit/.test(name)){
+        return 'Savings & Deposits';
+      }
+
+      if(/gcash|g-cash|maya.*wallet|paymaya|grabpay|shopeepay/.test(name)){
+        return 'E-Wallets';
+      }
+
+      if(cls==='liquid'){
+        return 'Cash & Bank Accounts';
+      }
+
+      return 'Other Accounts';
+    }
+
+    function accountOptions(id,filter=false){
+      const groups=new Map(
+        cf381AccountGroups.map(g=>[g,[]])
+      );
+
+      for(const a of accounts){
+        if(a.archived&&a.id!==id&&!filter)continue;
+        groups.get(cf381AccountGroup(a)).push(a);
+      }
+
+      let html=filter
+        ?'<option value="ALL">All accounts</option>'+
+         '<option value="__CF381_CREDIT__">All Credit Cards</option>'
+        :'';
+
+      html+='<option value="">Unassigned</option>';
+
+      for(const [group,items] of groups){
+        if(!items.length)continue;
+
+        html+='<optgroup label="'+escapeHtml(group)+'">';
+
+        for(const a of items){
+          html+='<option value="'+escapeHtml(a.id)+'"'+
+            (a.id===id?' selected':'')+'>'+
+            escapeHtml(a.name)+
+            (a.archived?' (Archived)':'')+
+            '</option>';
+        }
+
+        html+='</optgroup>';
+      }
+
+      return html;
+    }
     function compactAccountOption(id){return `<option value="${escapeHtml(id)}">${escapeHtml(accountName(id))}</option>`;}
     function expandLedgerAccount(el){if(el.dataset.expanded)return;const id=el.value;el.innerHTML=accountOptions(id);el.value=id;el.dataset.expanded='1';}
     function accountClass(id){
@@ -1940,7 +2577,25 @@ function liquid(id){return accountClass(id)==='liquid';}
     function commitAccountEditor(event){event.preventDefault();const el=id=>document.getElementById(id),name=el('ae-name').value.trim(),opening=Number(el('ae-opening').value);const funds=Number(el('ae-fund-amount').value||0);if(!name||!Number.isFinite(opening)||!Number.isFinite(funds)||funds<0)return;let a=accounts.find(x=>x.id===editingAccountId);if(editingAccountId&&!a)return;if(!a){a={id:'a'+crypto.randomUUID(),type:['liability','credit-card'].includes(el('ae-type').value)?'liability':'asset',locked:true};accounts.push(a);}if(a.type==='liability')a.liabilityClass=el('ae-type').value==='credit-card'?'credit-card':'liability';a.name=name;a.opening=opening;a.color=el('ae-color').value;if(a.type==='asset'){a.assetClass=el('ae-class').value;a.excludeFromPersonalAssets=a.assetClass==='excluded';}if(funds>0&&editingAccountId&&a.type==='asset'){const now=new Date(),date=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');transactions.push({id:transactions.reduce((m,t)=>Math.max(m,t.id),0)+1,seq:transactions.reduce((m,t)=>Math.max(m,t.seq||0),0)+1,date,time,account:a.id,category:'Income',subcategory:'',desc:el('ae-fund-desc').value.trim()||'Funds added to '+a.name,status:'Received',inflow:Math.round(funds*100)/100,outflow:0,note:''});}el('account-editor').close();saveData(true,true);renderAll();}
     function archiveAccount(id){const a=accounts.find(x=>x.id===id);a.archived=!a.archived;saveData(true,true);renderAll();}
     function addTransfer(){const d=document.getElementById('move-editor');d.querySelector('form').reset();resetEntryTime('mv-time');document.getElementById('mv-date').value=ledgerTodayDate();syncMove(true);d.showModal();}
-    function syncMove(reset=false){const el=id=>document.getElementById(id),kind=el('mv-kind').value;for(const [id,type] of [['mv-from',kind==='Loan'?'liability':'asset'],['mv-to',kind==='Repayment'?'liability':'asset']]){const select=el(id),old=reset?'':select.value;select.replaceChildren(new Option('Choose account',''),...accounts.filter(a=>!a.archived&&a.type===type).map(a=>new Option(a.name,a.id)));select.value=[...select.options].some(o=>o.value===old)?old:'';}previewMove();}
+    function syncMove(reset=false){const el=id=>document.getElementById(id),kind=el('mv-kind').value;for(const [id,type] of [['mv-from',kind==='Loan'?'liability':'asset'],['mv-to',kind==='Repayment'?'liability':'asset']]){const select=el(id),old=reset?'':select.value;select.replaceChildren(new Option('Choose account',''));
+
+ for(const label of cf381AccountGroups){
+  const items=accounts.filter(a=>
+   !a.archived&&a.type===type&&
+   cf381AccountGroup(a)===label
+  );
+
+  if(!items.length)continue;
+
+  const group=document.createElement('optgroup');
+  group.label=label;
+
+  for(const a of items){
+   group.append(new Option(a.name,a.id));
+  }
+
+  select.append(group);
+ }select.value=[...select.options].some(o=>o.value===old)?old:'';}previewMove();}
     let movePreviewTimer292=0;
 
     function queueMovePreview292(){
@@ -2122,6 +2777,11 @@ if(el.dataset.cf367Options!==html367){
     function bulkApply(){
       const field=document.getElementById('bulk-field').value, el=document.getElementById('bulk-status'), value=el.value, targets=bulkTargets();
       if(!targets.length||!value||!['status','account','category','subcategory'].includes(field))return;
+
+       if(targets.some(t=>cf382IsPurchase(t)||cf382IsRepayment(t))){
+        showToast('Manage linked credit transactions individually.');
+        return;
+       }
       if(field==='status'&&targets.some(t=>!allowedStatuses(t).includes(value)))return;
       if(field!=='status'&&targets.some(t=>t.toAccount||t.category==='Account movement'))return;
       const label=el.selectedOptions[0].textContent, clear=field==='category'&&targets.some(t=>t.category!==value&&t.subcategory);
@@ -2421,7 +3081,15 @@ if(el.dataset.cf367Options!==html367){
       const visibleRows = rows.filter(r => {
         if(ledgerYear!=="ALL"&&!r.date.startsWith(ledgerYear+"-"))return false;
         if(fromDate&&r.date<fromDate||toDate&&r.date>toDate)return false;
-        if(accountFilter!=="ALL" && (r.account||"")!==accountFilter && r.toAccount!==accountFilter)return false;
+        if(accountFilter==="__CF381_CREDIT__"){
+          const credit=id=>{
+            const a=accounts.find(x=>x.id===id);
+            return a&&cf381AccountGroup(a)==='Credit Cards';
+          };
+          if(!credit(r.account)&&!credit(r.toAccount))return false;
+        }else if(accountFilter!=="ALL" &&
+          (r.account||"")!==accountFilter &&
+          r.toAccount!==accountFilter)return false;
         if (activeCatFilter !== "ALL" && r.category !== activeCatFilter) return false;
         if (subFilter === 'none' && String(r.subcategory||'').trim()) return false;
         if (subFilter.startsWith('sub:') && String(r.subcategory||'').trim() !== subFilter.slice(4)) return false;
@@ -2527,10 +3195,10 @@ if(el.dataset.cf367Options!==html367){
             <td class="py-1 px-1">${r.toAccount?escapeHtml(accountName(r.account)+" → "+accountName(r.toAccount)):ledgerEditButton(r,'account',accountName(r.account)||'Unassigned')}</td>
             <td class="py-1 px-1">${ledgerEditButton(r,'category',r.category||'Optional')}</td>
             <td class="py-1 px-1">${ledgerEditButton(r,'subcategory',r.subcategory||'Optional')}</td>
-            <td class="py-1 px-1">${ledgerEditButton(r,'desc',r.desc||'—')}</td>
+            <td class="py-1 px-1">${ledgerEditButton(r,'desc',cf382LedgerDescription(r))}</td>
             <td class="py-1 px-1">${ledgerEditButton(r,'status',r.status,statusBadgeStyles[r.status]||statusBadgeStyles.Scheduled)}</td>
             <td class="py-1 px-1 text-right">${ledgerEditButton(r,'inflow',r.inflow||'—','ledger-number text-teal-700 font-semibold')}</td>
-            <td class="py-1 px-1 text-right">${ledgerEditButton(r,'outflow',r.outflow||'—','ledger-number '+(isTransfer319?'cf319-transfer-amount':'text-rose-700')+' font-semibold')}</td>
+            <td class="py-1 px-1 text-right">${ledgerEditButton(r,'outflow',cf382IsPurchase(r)?'—':(r.outflow||'—'),'ledger-number '+(isTransfer319?'cf319-transfer-amount':'text-rose-700')+' font-semibold')}</td>
             <td class="py-1 px-2 text-right font-bold text-[11.5px] tabular-nums whitespace-nowrap cf324-balance-value ${balColor}">${formatPHP(r.balance)}</td>
             <td class="py-1 px-1">${ledgerEditButton(r,'note',r.note||'Note...')}</td>
             <td class="no-print py-1 px-0.5 text-center">
@@ -2587,7 +3255,7 @@ if(el.dataset.cf367Options!==html367){
       }
 
       renderTightWindows(tightRows);
-      const cashRows=rows.map(r=>({...r,inflow:r.cashIn,outflow:r.cashOut}));
+      const cashRows=rows.map(cf382AnalyticsRow);
       window._analyticsRows = cashRows;
       renderYearAnalytics();
     }
@@ -2716,6 +3384,7 @@ if(el.dataset.cf367Options!==html367){
     }
 
     function renderCategoryBreakdown(rows, totalInflow, endingBalance) {
+      rows=cf382ExpenseRows(rows);
       const map = new Map();
       rows.forEach(r => {
         if (String(r.status || "").toLowerCase() === "pending") return;
@@ -2947,7 +3616,11 @@ if(el.dataset.cf367Options!==html367){
     }
 
     function renderMonthlyPieChart(passedRows) {
-      const rows = Array.isArray(passedRows) ? passedRows : (window._yearRows || []);
+      const rows = cf382ExpenseRows(
+       Array.isArray(passedRows)
+        ?passedRows
+        :(window._yearRows||[])
+      );
       const monthSelect = document.getElementById("pie-month-select");
       const svg = document.getElementById("monthly-pie-svg");
       if (!monthSelect || !svg) return;
@@ -3167,6 +3840,7 @@ if(el.dataset.cf367Options!==html367){
 
     // 3. Horizontal Sankey Allocation Flow SVG Diagram
     function renderSankeyChart(rows, totalInflow, endingBalance) {
+      rows=rows.filter(r=>!cf382IsPurchase(r));
       const svg = document.getElementById("sankey-svg");
       const mobile = mobileChartZoom("chart-card-3");
       const W = 540;
@@ -3289,7 +3963,29 @@ if(el.dataset.cf367Options!==html367){
     function updateField(id, field, value) {
       const tx = transactions.find(t => t.id === id);
       if (!tx) return;
-      if(field==='status'&&!allowedStatuses(tx).includes(value))return;
+      if(cf382IsPurchase(tx)&&
+          !['desc','note','category','subcategory','time','payeePayer'].includes(field)){
+        showToast('Use Manage Credit Payments for this correction.');
+        return;
+       }
+
+       if(cf382IsRepayment(tx)&&
+          !['status','date','time','note'].includes(field)){
+        showToast('This field belongs to a linked payment plan.');
+        return;
+       }
+
+       if(cf382IsRepayment(tx)&&field==='date'){
+        const original=cf383Find(tx.creditPurchaseId382);
+        if(!cf382ValidDate(value)||
+           (original&&value<original.date)||
+           (isSettled(tx)&&value>ledgerTodayDate())){
+         showToast('Invalid repayment date.');
+         return;
+        }
+       }
+
+       if(field==='status'&&!allowedStatuses(tx).includes(value))return;
       const apply=dates=>{
         if(dates){
           tx.originalScheduledDate=tx.originalScheduledDate||tx.date;
@@ -3309,7 +4005,12 @@ if(el.dataset.cf367Options!==html367){
     function updateAmount(id, field, rawVal) {
       const tx = transactions.find(t => t.id === id);
       if (!tx) return;
-      const num = Math.max(0, Number(rawVal) || 0);
+      if(cf382IsPurchase(tx)||cf382IsRepayment(tx)){
+        showToast('Use Manage Credit Payments to correct linked amounts.');
+        return;
+       }
+
+       const num = Math.max(0, Number(rawVal) || 0);
       tx[field] = num;
       // Enforce mutually exclusive inflow/outflow when typing positive value
       if (num > 0) {
@@ -3321,6 +4022,7 @@ if(el.dataset.cf367Options!==html367){
     }
 
     function deleteRow(id) {
+      if(cf383HandleDelete(id))return;
       transactions = transactions.filter(t => t.id !== id);
       saveData(true, true);
       renderAll();
@@ -3422,6 +4124,7 @@ function transactionEntryTime(id){
     function handleAddTransaction(e) {
       e.preventDefault();
       if(window.cf291SaveEdit?.())return;
+      if(window.cf382SubmitEntry?.())return;
       const baseDate = document.getElementById("add-date").value;
       const time = transactionEntryTime("add-time");
       const type = document.getElementById("add-type").value;
@@ -4622,7 +5325,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.80</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V3.83</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
 <section>
  <h3>About the app</h3>
  <p>CashFlow Ledger is a personal finance workspace for managing income, expenses, accounts, scheduled obligations and cashflow projections. It combines transaction recording, financial analysis, cash cushion monitoring and optional AI assistance in one workspace.</p>
@@ -4698,7 +5401,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
   <li><strong>Appearance:</strong> Use the palette button to select a preferred theme.</li>
  </ul>
 </section>
-<section><h3>What's new in <span id="about-release-version">V3.80</span></h3><ul><li>Corrected inaccessible ledger year references in the column controller.</li><li>Restored virtual transaction rendering for ungrouped Workspace.</li><li>Applied header fonts before calculating column widths.</li><li>Reduced redundant column restoration during closing.</li><li>Retained double-tap and desktop double-click resizing.</li><li>Retained compact seven-column layout and 8px headers.</li><li>Added runtime error and performance diagnostics.</li></ul><h3>Recent improvements</h3><ul><li>V3.79: Attempted Workspace opening and double-tap optimization.</li><li>V3.78: Full-row rendering and smaller headers.</li><li>V3.77: Attempted initial ledger repaint correction.</li><li>V3.76: Compact ledger columns and uniform headers.</li><li>V3.75: Double-tap column auto-fit and restoration.</li><li>V3.74: Centered account function buttons.</li><li>V3.73: Introduced ledger column customization.</li><li>V3.72: Optimized calculations and rendering.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+<section><h3>What's new in <span id="about-release-version">V3.83</span></h3><ul><li>V3.81: Grouped account selectors and Credit Cards category.</li><li>V3.82: Credit purchases with linked monthly installment schedules.</li><li>V3.82: Separate purchase recognition and cash repayment accounting.</li><li>V3.83: Manual historical credit transaction correction.</li><li>V3.83: Link existing repayments without duplicating transactions.</li><li>V3.83: Revise outstanding payment plans while retaining completed repayments.</li><li>V3.83: Protected deletion and financial validation.</li></ul><h3>Recent improvements</h3><ul><li>V3.80: Ledger workspace stability and column restoration.</li><li>V3.79: Improved double-tap column resizing.</li><li>V3.78: Compact ledger headers.</li><li>V3.76: Improved default ledger column layout.</li><li>V3.74: Account card alignment improvements.</li><li>V3.72: Account and ledger performance optimization.</li><li>V3.70: Quick account balance correction.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -5468,9 +6171,29 @@ html body #kpi-liquid{font-weight:880!important;}
 @media(min-width:768px){body:has(#native-notifications-menu) #mobile-system-toggle{display:flex!important;}body:has(#native-notifications-menu) #mobile-system-panel:not([hidden]){display:flex!important;position:absolute;right:0;top:100%;z-index:100;flex-direction:column;padding:8px;background:var(--t-surface);}}
 </style><script id="bundle-v262-js">(()=>{
 const d=document.createElement('dialog');d.id='bundle-select';d.setAttribute('aria-label','Choose option');document.body.append(d);let target=null;
-function open(s){if(s.disabled||s.multiple||s.size>1)return;target=s;if(document.activeElement instanceof HTMLElement)document.activeElement.blur();const fragment=document.createDocumentFragment();const title=document.createElement('h2');title.textContent=s.getAttribute('aria-label')||s.labels?.[0]?.textContent?.trim()||'Choose option';title.tabIndex=-1;title.setAttribute('autofocus','');fragment.append(title);for(const o of s.options){const b=document.createElement('button');b.type='button';b.disabled=o.disabled||!!o.closest('optgroup')?.disabled;const label=document.createElement('span');
+function open(s){if(s.disabled||s.multiple||s.size>1)return;target=s;if(document.activeElement instanceof HTMLElement)document.activeElement.blur();const fragment=document.createDocumentFragment();const title=document.createElement('h2');title.textContent=s.getAttribute('aria-label')||s.labels?.[0]?.textContent?.trim()||'Choose option';title.tabIndex=-1;title.setAttribute('autofocus','');fragment.append(title);
+ let previousGroup381=null;
+
+ for(const o of s.options){
+  const group=o.closest('optgroup');
+
+  if(group&&group!==previousGroup381){
+   const heading=document.createElement('div');
+   heading.className='cf381-picker-heading';
+   heading.textContent=group.label;
+   heading.dataset.credit=String(
+    group.label==='Credit Cards'
+   );
+   fragment.append(heading);
+  }
+
+  previousGroup381=group;const b=document.createElement('button');b.type='button';b.disabled=o.disabled||!!o.closest('optgroup')?.disabled;const label=document.createElement('span');
  label.className='cf320-selection-label';
  label.textContent=o.textContent;
+
+ if(group?.label==='Credit Cards'){
+  b.classList.add('cf381-credit-option');
+ }
 
  const mark=document.createElement('span');
  mark.className='cf320-selection-mark';
@@ -6009,6 +6732,8 @@ function openLiquidReconciliation(){
  let editing=null;
  let previous=null;
 
+ window.cf383EditingId=()=>editing;
+
  const noteWrap=document.createElement('div');
  noteWrap.id='cf291-note-wrap';
  noteWrap.innerHTML='<label for="cf291-note" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Notes</label><textarea id="cf291-note" placeholder="Optional notes"></textarea>';
@@ -6235,6 +6960,17 @@ function openLiquidReconciliation(){
 
   if(category==='Account movement'){
    msg.textContent='Use the Move money controls for account movements.';
+   return true;
+  }
+
+  if(cf382IsPurchase(tx)&&(
+   changes.account!==tx.account||
+   changes.date!==tx.date||
+   changes.status!=='Paid'||
+   Number(changes.inflow)!==0||
+   Number(changes.outflow)!==Number(tx.outflow)
+  )){
+   msg.textContent='Use Manage Credit Payments to change the linked purchase terms.';
    return true;
   }
 
@@ -7613,7 +8349,7 @@ html body.cf280-gesture-saving.cloud-saving::after{
   el('cf35-count').textContent=rows.length;
 
   el('cf35-note').textContent=
-   'Totals exclude pending entries and linked movements. '+
+   'Expense totals include credit purchases once and exclude linked repayments and pending entries. '+
    movements+' movement(s), '+pending+' pending.';
  };
 
@@ -9005,10 +9741,10 @@ html body #freeze-ledger-panel.chart-zoomed-card
    }
 
    case 5:return row.subcategory||'Optional';
-   case 6:return row.desc||'—';
+   case 6:return cf382LedgerDescription(row);
    case 7:return row.status||'';
    case 8:return row.inflow||'—';
-   case 9:return row.outflow||'—';
+   case 9:return cf382IsPurchase(row)?'—':(row.outflow||'—');
    case 10:return formatPHP(row.balance);
    case 11:return row.note||'Note...';
    case 13:return row.payeePayer||'—';
@@ -14018,11 +14754,7 @@ body.aki-open356.aki-native356 #ai-quick-prompt:focus {
 
      renderTightWindows(tightRows);
 
-     window._analyticsRows=rows.map(r=>({
-      ...r,
-      inflow:r.cashIn,
-      outflow:r.cashOut
-     }));
+     window._analyticsRows=rows.map(cf382AnalyticsRow);
 
      renderYearAnalytics();
     };
@@ -15299,6 +16031,977 @@ th.cf31-wrap-header .cf31-header-second{
   }
  };
 
+})();
+</script>
+
+<style id="account-grouping-v381">
+#bundle-select .cf381-picker-heading{
+ font-size:10px;
+ font-weight:650;
+ text-transform:uppercase;
+ letter-spacing:.045em;
+ padding:12px 8px 5px;
+ color:var(--t-fg);
+ opacity:.65;
+ border-top:1px solid var(--t-border);
+}
+
+#bundle-select .cf381-picker-heading[data-credit="true"]{
+ color:#c17b46;
+ opacity:1;
+}
+
+#bundle-select .cf381-credit-option .cf320-selection-label{
+ border-inline-start:2px solid #c17b46;
+ padding-inline-start:8px;
+}
+
+#cf381-account-type{
+ font-size:10px;
+ line-height:1.3;
+ margin-top:3px;
+ opacity:.75;
+}
+
+#cf381-account-type[data-credit="true"]{
+ color:#c17b46;
+ opacity:1;
+}
+
+#cf381-account-type[hidden]{
+ display:none!important;
+}
+</style>
+
+<script id="account-indicator-v381">
+(()=>{
+ const select=document.getElementById('add-account');
+ const dialog=document.getElementById('quick-entry-dialog');
+
+ if(!select||!dialog)return;
+
+ const indicator=document.createElement('div');
+ indicator.id='cf381-account-type';
+ indicator.hidden=true;
+ select.after(indicator);
+
+ function sync(){
+  const account=accounts.find(
+   a=>a.id===select.value
+  );
+
+  indicator.hidden=!account;
+
+  if(!account)return;
+
+  const group=cf381AccountGroup(account);
+  indicator.textContent=group;
+  indicator.dataset.credit=String(
+   group==='Credit Cards'
+  );
+ }
+
+ select.addEventListener('change',sync);
+
+ new MutationObserver(sync).observe(select,{
+  childList:true,
+  subtree:true
+ });
+
+ new MutationObserver(sync).observe(dialog,{
+  attributes:true,
+  attributeFilter:['open']
+ });
+
+ window.cf381SyncAccountIndicator=sync;
+
+ sync();
+})();
+</script>
+
+
+
+<style id="credit-entry-v382">
+#cf382-entry{
+ grid-column:1/-1;
+ border:1px solid var(--t-border,#8885);
+ border-radius:10px;
+ padding:10px;
+ font-size:11px;
+}
+#cf382-entry[hidden],
+#cf382-fields[hidden]{
+ display:none!important;
+}
+#cf382-entry label{
+ display:block;
+ font-size:10px;
+ margin-bottom:4px;
+}
+#cf382-entry select,
+#cf382-entry input{
+ width:100%;
+ min-height:32px;
+ border:1px solid var(--t-border,#8885);
+ border-radius:6px;
+ padding:5px 7px;
+ background:transparent;
+ color:inherit;
+ font:inherit;
+}
+#cf382-entry-title{
+ color:#c17b46;
+ font-weight:650;
+ margin-bottom:8px;
+}
+#cf382-fields{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:8px;
+}
+#cf382-preview{
+ grid-column:1/-1;
+ line-height:1.6;
+ border-top:1px solid var(--t-border,#8885);
+ padding-top:7px;
+}
+#cf382-funding-wrap{
+ grid-column:1/-1;
+}
+#add-transaction-form.cf382-installment-active
+ >div:has(#add-repeat){
+ display:none!important;
+}
+</style>
+
+<script id="credit-entry-controller-v382">
+(()=>{
+ const el=id=>document.getElementById(id);
+ const form=el('add-transaction-form');
+ const dialog=el('quick-entry-dialog');
+ const account=el('add-account');
+ const amount=el('add-amount');
+ const date=el('add-date');
+ const type=el('add-type');
+ const status=el('quick-entry-status');
+
+ const panel=document.createElement('div');
+ panel.id='cf382-entry';
+ panel.hidden=true;
+
+ panel.innerHTML=`
+  <div id="cf382-entry-title">Credit payment arrangement</div>
+
+  <label for="cf382-mode">Payment method</label>
+  <select id="cf382-mode" aria-label="Payment method">
+   <option value="normal">Record purchase only</option>
+   <option value="single">Single scheduled repayment</option>
+   <option value="installment">Monthly installments</option>
+  </select>
+
+  <div id="cf382-fields" hidden>
+   <div id="cf382-months-wrap">
+    <label for="cf382-months">Number of months</label>
+    <input id="cf382-months" type="number"
+     inputmode="numeric" min="2" max="240"
+     step="1" value="6">
+   </div>
+
+   <div>
+    <label for="cf382-first">First payment date</label>
+    <input id="cf382-first" type="date">
+   </div>
+
+   <div id="cf382-funding-wrap">
+    <label for="cf382-funding">Repayment account</label>
+    <select id="cf382-funding"
+     aria-label="Repayment account"></select>
+   </div>
+
+   <div id="cf382-preview" aria-live="polite"></div>
+  </div>`;
+
+ el('add-scheduled-transaction-btn').before(panel);
+
+ const mode=el('cf382-mode');
+ const months=el('cf382-months');
+ const first=el('cf382-first');
+ const funding=el('cf382-funding');
+ const preview=el('cf382-preview');
+
+ function eligible(){
+  return dialog.open&&
+   !dialog.classList.contains('cf291-editing')&&
+   status.value==='completed'&&
+   type.value==='Expense'&&
+   cf382IsCreditAccount(account.value);
+ }
+
+ function refreshFunding(){
+  const previous=funding.value;
+  const items=accounts.filter(a=>
+   !a.archived&&a.type==='asset'&&liquid(a.id)
+  );
+
+  const key=JSON.stringify(
+   items.map(a=>[a.id,a.name,cf381AccountGroup(a)])
+  );
+
+  if(funding.dataset.key===key)return;
+
+  funding.dataset.key=key;
+  funding.replaceChildren(new Option('Choose account',''));
+
+  for(const label of cf381AccountGroups){
+   const group=document.createElement('optgroup');
+   group.label=label;
+
+   for(const a of items){
+    if(cf381AccountGroup(a)===label){
+     group.append(new Option(a.name,a.id));
+    }
+   }
+
+   if(group.children.length)funding.append(group);
+  }
+
+  funding.value=items.some(a=>a.id===previous)
+   ?previous:'';
+ }
+
+ function settings(){
+  return {
+   months:mode.value==='single'?1:Number(months.value),
+   firstDate:first.value,
+   fundingAccount:funding.value
+  };
+ }
+
+ function sync(){
+  const show=eligible();
+  panel.hidden=!show;
+
+  const active=show&&mode.value!=='normal';
+
+  el('cf382-fields').hidden=!active;
+  el('cf382-months-wrap').hidden=mode.value==='single';
+
+  months.disabled=!active||mode.value==='single';
+  first.disabled=!active;
+  funding.disabled=!active;
+
+  form.classList.toggle(
+   'cf382-installment-active',active
+  );
+
+  if(!active)return;
+
+  refreshFunding();
+
+  first.min=date.value;
+
+  if(!first.value&&cf382ValidDate(date.value)){
+   first.value=addMonthsToISO(date.value,1);
+  }
+
+  try{
+   const plan=cf382PaymentPlan(
+    amount.value,
+    settings().months,
+    first.value
+   );
+
+   if(first.value<date.value){
+    throw new Error('Payment cannot precede purchase.');
+   }
+
+   const total=plan.reduce(
+    (n,r)=>n+Math.round(r.amount*100),0
+   )/100;
+
+   preview.textContent=
+    plan.length+' payment(s) · '+
+    formatPHP(plan[0].amount)+
+    (plan.length>1?' per month':'')+
+    ' | Total: '+formatPHP(total)+
+    ' | Final payment: '+
+    formatPHP(plan[plan.length-1].amount)+
+    ' on '+plan[plan.length-1].date;
+
+  }catch(err){
+   preview.textContent=err.message;
+  }
+ }
+
+ function reset(){
+  mode.value='normal';
+  months.value='6';
+  first.value='';
+  funding.value='';
+  sync();
+ }
+
+ for(const node of [
+  account,amount,date,type,status,
+  mode,months,first,funding
+ ]){
+  node.addEventListener('change',sync);
+ }
+
+ amount.addEventListener('input',sync);
+ months.addEventListener('input',sync);
+
+ new MutationObserver(sync).observe(account,{
+  childList:true,
+  subtree:true
+ });
+
+ new MutationObserver(()=>{
+  if(!dialog.open)reset();
+  else sync();
+ }).observe(dialog,{
+  attributes:true,
+  attributeFilter:['open','class']
+ });
+
+ window.cf382SubmitEntry=()=>{
+  if(!eligible()||mode.value==='normal')return false;
+
+  const message=el('quick-entry-message');
+  const category=(el('add-category').value==='__NEW__'
+   ?el('add-category-new').value
+   :el('add-category').value).trim();
+
+  const subcategory=(el('add-subcategory').value==='__NEW__'
+   ?el('add-subcategory-new').value
+   :el('add-subcategory').value).trim();
+
+  let result;
+
+  try{
+   if(!category||category==='Account movement'){
+    throw new Error('Choose a valid expense category.');
+   }
+
+   result=cf382BuildPurchase({
+    date:date.value,
+    time:transactionEntryTime('add-time'),
+    account:account.value,
+    category,
+    subcategory,
+    desc:el('add-desc').value.trim(),
+    payeePayer:el('add-payee-payer').value.trim(),
+    status:'Paid',
+    inflow:0,
+    outflow:Number(amount.value),
+    note:''
+   },settings());
+
+  }catch(err){
+   message.textContent=err.message;
+   return true;
+  }
+
+  const summary=
+   'Credit purchase: '+formatPHP(result.original.outflow)+
+   '\nRepayments: '+result.repayments.length+
+   '\nFunding: '+accountName(settings().fundingAccount)+
+   '\nTotal projected cash deduction: '+
+   formatPHP(result.original.outflow)+
+   '\n\nCreate purchase and payment schedule?';
+
+  if(!window.confirm(summary))return true;
+
+  const before=JSON.parse(JSON.stringify(transactions));
+
+  transactions.push(
+   result.original,
+   ...result.repayments
+  );
+
+  if(!saveData(true,true)){
+   transactions=before;
+   message.textContent='Unable to save. Changes reverted.';
+   return true;
+  }
+
+  window.cf366RememberAccount?.(account.value);
+
+  entryIndex263=null;
+
+  for(const id of [
+   'add-desc','add-payee-payer','add-amount',
+   'add-category-new','add-subcategory-new'
+  ]){
+   el(id).value='';
+  }
+
+  el('add-category').value='';
+  el('add-subcategory').value='';
+  toggleNewCategoryInput();
+  toggleNewSubcategory();
+
+  resetEntryTime('add-time');
+  reset();
+
+  renderAll();
+
+  message.textContent=
+   'Credit purchase and '+result.repayments.length+
+   ' repayment(s) added.';
+
+  return true;
+ };
+
+ sync();
+})();
+</script>
+
+
+
+<style id="credit-management-v383">
+#cf383-manage{
+ grid-column:1/-1;
+ border:1px solid #c17b4680;
+ color:#c17b46;
+ border-radius:8px;
+ padding:10px;
+ font-size:12px;
+ font-weight:600;
+ background:transparent;
+}
+#cf383-manage[hidden]{
+ display:none!important;
+}
+#cf383-dialog{
+ margin:auto;
+ width:min(460px,calc(100% - 24px));
+ max-height:85dvh;
+ overflow:auto;
+ border:1px solid var(--t-border,#8885);
+ border-radius:14px;
+ padding:16px;
+ background:var(--t-card,#fff);
+ color:var(--t-fg,#222);
+}
+body.dark #cf383-dialog{
+ background:#202124;
+ color:#eee;
+}
+#cf383-dialog::backdrop{
+ background:#0007;
+}
+#cf383-dialog label{
+ display:block;
+ margin:9px 0 4px;
+ font-size:11px;
+}
+#cf383-dialog input:not([type=checkbox]),
+#cf383-dialog select{
+ width:100%;
+ border:1px solid #8885;
+ border-radius:7px;
+ padding:8px;
+ background:transparent;
+ color:inherit;
+}
+#cf383-dialog button{
+ border:1px solid #8885;
+ border-radius:8px;
+ padding:9px;
+ margin-top:8px;
+ color:inherit;
+}
+#cf383-dialog [hidden]{
+ display:none!important;
+}
+#cf383-preview,#cf383-message{
+ font-size:12px;
+ line-height:1.5;
+ margin-top:10px;
+ white-space:pre-line;
+}
+#cf383-existing label{
+ display:flex;
+ align-items:flex-start;
+ gap:8px;
+}
+</style>
+
+<script id="credit-management-controller-v383">
+(()=>{
+ const el=id=>document.getElementById(id);
+ const editor=el('quick-entry-dialog');
+
+ const button=document.createElement('button');
+ button.id='cf383-manage';
+ button.type='button';
+ button.textContent='Manage Credit Payments';
+ button.hidden=true;
+
+ el('add-scheduled-transaction-btn').before(button);
+
+ const d=document.createElement('dialog');
+ d.id='cf383-dialog';
+
+ d.innerHTML=`
+  <div style="display:flex;justify-content:space-between;align-items:center">
+   <strong>Credit Payment Management</strong>
+   <button type="button" id="cf383-close">Close ×</button>
+  </div>
+
+  <div id="cf383-summary" style="margin-top:12px"></div>
+
+  <div id="cf383-convert">
+   <label for="cf383-months">Number of payments</label>
+   <input id="cf383-months" type="number"
+    min="1" max="240" step="1" value="6">
+
+   <label for="cf383-first">First payment date</label>
+   <input id="cf383-first" type="date">
+
+   <label for="cf383-funding">Repayment account</label>
+   <select id="cf383-funding"
+    aria-label="Repayment account"></select>
+
+   <div id="cf383-preview"></div>
+   <div id="cf383-existing"></div>
+
+   <button type="button" id="cf383-apply">
+    Confirm conversion
+   </button>
+  </div>
+
+
+  <div id="cf383-linked" hidden></div>
+
+  <div id="cf383-revision-wrap" hidden>
+   <button type="button" id="cf383-revise">
+    Revise Payment Plan
+   </button>
+
+   <div id="cf383-revision-fields" hidden>
+
+    <label for="cf383-revised-amount">
+     Corrected purchase amount
+    </label>
+    <input id="cf383-revised-amount"
+     type="number" min="0.01" step="0.01">
+
+    <label for="cf383-revised-date">
+     Original purchase date
+    </label>
+    <input id="cf383-revised-date" type="date">
+
+    <div id="cf383-revision-remaining"
+     style="margin-top:10px;font-size:12px"></div>
+
+    <label for="cf383-revised-months">
+     Remaining number of payments
+    </label>
+    <input id="cf383-revised-months"
+     type="number" min="1" max="240" step="1">
+
+    <label for="cf383-revised-first">
+     First remaining payment date
+    </label>
+    <input id="cf383-revised-first" type="date">
+
+    <label for="cf383-revised-funding">
+     Repayment account
+    </label>
+    <select id="cf383-revised-funding"></select>
+
+    <div id="cf383-revision-preview"
+     style="white-space:pre-line;font-size:12px;margin-top:12px">
+    </div>
+
+    <button type="button" id="cf383-save-revision">
+     Save Revised Payment Plan
+    </button>
+
+   </div>
+  </div>
+
+
+  <div id="cf383-message" role="status"></div>
+
+  <button type="button" id="cf383-delete"
+   style="color:#d66b70">
+   Delete purchase
+  </button>`;
+
+ document.body.append(d);
+
+ let selected=null;
+
+ function current(){
+  return cf383Find(selected);
+ }
+
+ function syncButton(){
+  const tx=cf383Find(window.cf383EditingId?.());
+
+  button.hidden=!(
+   editor.open&&tx&&
+   !tx.toAccount&&
+   Number(tx.outflow)>0&&
+   cf382IsCreditAccount(tx.account)
+  );
+ }
+
+ function settings(){
+  return {
+   months:Number(el('cf383-months').value),
+   firstDate:el('cf383-first').value,
+   fundingAccount:el('cf383-funding').value
+  };
+ }
+
+ function refresh(){
+  const tx=current();
+  if(!tx)return;
+
+  const linked=cf382IsPurchase(tx);
+
+  el('cf383-summary').textContent=
+   (tx.desc||'Credit purchase')+' · '+
+   formatPHP(tx.outflow)+' · '+tx.date;
+
+  el('cf383-convert').hidden=linked;
+  el('cf383-linked').hidden=!linked;
+  el('cf383-revision-wrap').hidden=!linked;
+
+  if(linked){
+   const box=el('cf383-linked');
+   box.replaceChildren();
+
+   const rows=cf382LinkedRepayments(tx.id)
+    .sort((a,b)=>a.date.localeCompare(b.date));
+
+   for(const r of rows){
+    const line=document.createElement('div');
+
+    line.style.padding='8px 0';
+    line.style.borderBottom='1px solid #8883';
+
+    line.textContent=
+     r.date+' · '+formatPHP(r.outflow)+
+     ' · '+r.status;
+
+    box.append(line);
+   }
+
+   return;
+  }
+
+  const existing=el('cf383-existing');
+
+  const checked=new Set(
+   [...existing.querySelectorAll('input:checked')]
+    .map(n=>n.value)
+  );
+
+  existing.replaceChildren();
+
+  try{
+   const result=cf383Conversion(
+    tx.id,settings()
+   );
+
+   el('cf383-preview').textContent=
+    result.repayments.length+' payment(s)\n'+
+    'Total: '+formatPHP(tx.outflow)+'\n'+
+    'First payment: '+
+    formatPHP(result.repayments[0].outflow)+'\n'+
+    'Final payment: '+
+    formatPHP(result.repayments.at(-1).outflow)+
+    ' on '+result.repayments.at(-1).date;
+
+   const matches=result.existing.filter(old=>
+    result.repayments.some(r=>
+     r.account===old.account&&
+     r.date===old.date&&
+     Math.round(r.outflow*100)===
+      Math.round(Number(old.outflow)*100)
+    )
+   );
+
+   if(matches.length){
+    const title=document.createElement('p');
+    title.textContent='Link matching existing repayments:';
+    existing.append(title);
+
+    for(const old of matches){
+     const label=document.createElement('label');
+     const check=document.createElement('input');
+
+     check.type='checkbox';
+     check.value=String(old.id);
+     check.checked=checked.has(check.value);
+
+     const text=document.createElement('span');
+
+     text.textContent=
+      old.date+' · '+formatPHP(old.outflow)+
+      ' · '+old.status;
+
+     label.append(check,text);
+     existing.append(label);
+    }
+   }
+
+   el('cf383-apply').disabled=false;
+
+  }catch(err){
+   el('cf383-preview').textContent=err.message;
+   el('cf383-apply').disabled=true;
+  }
+ }
+
+ button.onclick=()=>{
+  const tx=cf383Find(window.cf383EditingId?.());
+
+  if(!tx)return;
+
+  selected=tx.id;
+
+  el('cf383-revision-fields').hidden=true;
+  el('cf383-revise').textContent='Revise Payment Plan';
+  el('cf383-message').textContent='';
+  el('cf383-months').value='6';
+  el('cf383-first').value=addMonthsToISO(tx.date,1);
+  el('cf383-first').min=tx.date;
+
+  const funding=el('cf383-funding');
+
+  funding.replaceChildren(
+   new Option('Choose account','')
+  );
+
+  for(const a of accounts){
+   if(!a.archived&&a.type==='asset'&&liquid(a.id)){
+    funding.append(new Option(a.name,a.id));
+   }
+  }
+
+  refresh();
+  d.showModal();
+ };
+
+ for(const id of [
+  'cf383-months','cf383-first','cf383-funding'
+ ]){
+  el(id).addEventListener('change',refresh);
+ }
+
+
+ function revisionSettings(){
+  return {
+   amount:Number(el('cf383-revised-amount').value),
+   date:el('cf383-revised-date').value,
+   months:Number(el('cf383-revised-months').value),
+   firstDate:el('cf383-revised-first').value,
+   fundingAccount:el('cf383-revised-funding').value
+  };
+ }
+
+ function revisionPreview(){
+  const tx=current();
+  if(!tx)return;
+
+  const preview=el('cf383-revision-preview');
+  const save=el('cf383-save-revision');
+
+  try{
+   const result=cf383Revision(
+    tx.id,revisionSettings()
+   );
+
+   el('cf383-revision-remaining').textContent=
+    'Already paid: '+formatPHP(result.paidCents/100)+
+    ' | Remaining: '+formatPHP(result.remaining/100);
+
+   const plan=result.plan;
+
+   preview.textContent=
+    result.paid.length+' completed payment(s) retained.\n'+
+    result.outstanding.length+' outstanding payment(s) replaced.\n'+
+    plan.length+' revised payment(s).\n'+
+    (plan.length
+     ?'First payment: '+formatPHP(plan[0].amount)+
+      ' on '+plan[0].date+'\n'+
+      'Final payment: '+formatPHP(plan.at(-1).amount)+
+      ' on '+plan.at(-1).date
+     :'No remaining repayment required.');
+
+   save.disabled=false;
+
+  }catch(err){
+   preview.textContent=err.message;
+   save.disabled=true;
+  }
+ }
+
+ el('cf383-revise').onclick=()=>{
+  const tx=current();
+
+  if(!cf382IsPurchase(tx))return;
+
+  const fields=el('cf383-revision-fields');
+
+  if(!fields.hidden){
+   fields.hidden=true;
+   el('cf383-revise').textContent='Revise Payment Plan';
+   return;
+  }
+
+  const outstanding=cf382LinkedRepayments(tx.id)
+   .filter(r=>!isSettled(r))
+   .sort((a,b)=>a.date.localeCompare(b.date));
+
+  el('cf383-revised-amount').value=
+   Number(tx.outflow).toFixed(2);
+
+  el('cf383-revised-date').value=tx.date;
+  el('cf383-revised-date').max=ledgerTodayDate();
+
+  el('cf383-revised-months').value=
+   String(Math.max(1,outstanding.length));
+
+  el('cf383-revised-first').value=
+   outstanding[0]?.date||
+   addMonthsToISO(ledgerTodayDate(),1);
+
+  const funding=el('cf383-revised-funding');
+
+  funding.replaceChildren(
+   new Option('Choose account','')
+  );
+
+  for(const a of accounts){
+   if(!a.archived&&a.type==='asset'&&liquid(a.id)){
+    funding.append(new Option(a.name,a.id));
+   }
+  }
+
+  funding.value=
+   outstanding[0]?.account||
+   tx.creditFunding382||'';
+
+  fields.hidden=false;
+  el('cf383-revise').textContent='Cancel Revision';
+
+  revisionPreview();
+ };
+
+ for(const id of [
+  'cf383-revised-amount',
+  'cf383-revised-date',
+  'cf383-revised-months',
+  'cf383-revised-first',
+  'cf383-revised-funding'
+ ]){
+  el(id).addEventListener('input',revisionPreview);
+  el(id).addEventListener('change',revisionPreview);
+ }
+
+ el('cf383-save-revision').onclick=()=>{
+  const tx=current();
+  if(!tx)return;
+
+  try{
+   const settings=revisionSettings();
+   const result=cf383Revision(tx.id,settings);
+
+   if(!confirm(
+    'Save revised credit payment plan?\n\n'+
+    'Purchase amount: '+formatPHP(result.amount/100)+'\n'+
+    'Already paid: '+formatPHP(result.paidCents/100)+'\n'+
+    'Remaining: '+formatPHP(result.remaining/100)+'\n\n'+
+    result.paid.length+' completed repayment(s) retained.\n'+
+    result.outstanding.length+' outstanding repayment(s) replaced with '+
+    result.plan.length+' new scheduled payment(s).'
+   ))return;
+
+   cf383ApplyRevision(tx.id,settings);
+
+   d.close();
+   editor.close();
+
+   showToast('Credit payment plan revised.');
+
+  }catch(err){
+   el('cf383-message').textContent=err.message;
+  }
+ };
+
+
+el('cf383-close').onclick=()=>d.close();
+
+ el('cf383-apply').onclick=()=>{
+  const tx=current();
+  if(!tx)return;
+
+  const ids=[
+   ...el('cf383-existing').querySelectorAll('input:checked')
+  ].map(n=>n.value);
+
+  if(!confirm(
+   'Convert this existing purchase into a payment plan?\n\n'+
+   ids.length+' existing repayment(s) will be linked.\n'+
+   'Unmatched installments will be newly scheduled.'
+  ))return;
+
+  try{
+   cf383ApplyConversion(tx.id,settings(),ids);
+   d.close();
+   editor.close();
+  }catch(err){
+   el('cf383-message').textContent=err.message;
+  }
+ };
+
+ el('cf383-delete').onclick=()=>{
+  const tx=current();
+  if(!tx)return;
+
+  if(cf382IsPurchase(tx)){
+   cf383HandleDelete(tx.id);
+
+   if(!cf383Find(tx.id)){
+    d.close();
+    editor.close();
+   }
+
+   return;
+  }
+
+  if(!confirm(
+   'Delete this credit transaction?\n\n'+
+   formatPHP(tx.outflow)
+  ))return;
+
+  try{
+   cf383Commit(transactions.filter(
+    t=>String(t.id)!==String(tx.id)
+   ));
+
+   d.close();
+   editor.close();
+
+  }catch(err){
+   el('cf383-message').textContent=err.message;
+  }
+ };
+
+ new MutationObserver(syncButton).observe(editor,{
+  attributes:true,
+  attributeFilter:['open','class']
+ });
+
+ syncButton();
 })();
 </script>
 </body></html>
