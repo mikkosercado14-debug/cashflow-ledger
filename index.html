@@ -1141,7 +1141,7 @@ window.cf358EntryActive=function(){
 
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v4-6"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V4.6</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v4-7"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V4.7</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1182,7 +1182,7 @@ window.cf358EntryActive=function(){
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V4.6</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V4.7</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -2844,7 +2844,7 @@ function liquid(id){return accountClass(id)==='liquid';}
       clearTimeout(movePreviewTimer292);
       movePreviewTimer292=setTimeout(()=>{
         movePreviewTimer292=0;
-        if(document.getElementById('move-editor').open)
+        if(document.getElementById('move-editor').open||window.cf407MoveActive?.())
           previewMove();
       },120);
     }
@@ -2881,7 +2881,7 @@ function liquid(id){return accountClass(id)==='liquid';}
     function commitMove(event){
  event.preventDefault();
  if(window.cf397SubmitLoan?.())return;
-const el=id=>document.getElementById(id),kind=el('mv-kind').value,from=accounts.find(a=>a.id===el('mv-from').value&&!a.archived),to=accounts.find(a=>a.id===el('mv-to').value&&!a.archived),amount=Math.round(Number(el('mv-amount').value)*100)/100,date=el('mv-date').value,time=transactionEntryTime('mv-time'),status=el('mv-status').value;const err=el('mv-error');err.textContent='';if(!from||!to||from===to||from.type!==(kind==='Loan'?'liability':'asset')||to.type!==(kind==='Repayment'?'liability':'asset')||!Number.isFinite(amount)||amount<=0||!date){err.textContent='Choose two different valid accounts and a positive amount.';return;}if(status==='Paid'&&date>ledgerTodayDate()){err.textContent='Future movements must be scheduled.';return;}transactions.push({id:transactions.reduce((m,t)=>Math.max(m,t.id),0)+1,seq:transactions.reduce((m,t)=>Math.max(m,t.seq||0),0)+1,date,time,account:from.id,toAccount:to.id,category:'Account movement',subcategory:'',desc:kind+': '+from.name+' → '+to.name,status,inflow:0,outflow:amount,note:''});el('move-editor').close();saveData(true,true);renderAll();showToast('Money movement logged');}
+const el=id=>document.getElementById(id),kind=el('mv-kind').value,from=accounts.find(a=>a.id===el('mv-from').value&&!a.archived),to=accounts.find(a=>a.id===el('mv-to').value&&!a.archived),amount=Math.round(Number(el('mv-amount').value)*100)/100,date=el('mv-date').value,time=transactionEntryTime('mv-time'),status=el('mv-status').value;const err=el('mv-error');err.textContent='';if(!from||!to||from===to||from.type!==(kind==='Loan'?'liability':'asset')||to.type!==(kind==='Repayment'?'liability':'asset')||!Number.isFinite(amount)||amount<=0||!date){err.textContent='Choose two different valid accounts and a positive amount.';return;}if(status==='Paid'&&date>ledgerTodayDate()){err.textContent='Future movements must be scheduled.';return;}transactions.push({id:transactions.reduce((m,t)=>Math.max(m,t.id),0)+1,seq:transactions.reduce((m,t)=>Math.max(m,t.seq||0),0)+1,date,time,account:from.id,toAccount:to.id,category:'Account movement',subcategory:'',desc:kind+': '+from.name+' → '+to.name+(window.cf407MoveActive?.()?window.cf407Description?.()||'':''),status,inflow:0,outflow:amount,note:''});if(window.cf407MoveActive?.())window.cf407CloseMove();else el('move-editor').close();saveData(true,true);renderAll();showToast('Money movement logged');}
 
     function accountColor(a){if(!a.id)return '#808080';return /^#[0-9a-f]{6}$/i.test(a.color||'')?a.color:'#829b5c';}
     function setAccountColor(index,color){const a=accounts[index];if(!a||!/^#[0-9a-f]{6}$/i.test(color))return;a.color=color;saveData(true,true);renderAccounts();}
@@ -5682,7 +5682,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V4.6</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V4.7</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
 <section>
  <h3>About the app</h3>
  <p>CashFlow Ledger is a personal finance workspace for managing income, expenses, accounts, scheduled obligations and cashflow projections. It combines transaction recording, financial analysis, cash cushion monitoring and optional AI assistance in one workspace.</p>
@@ -5758,7 +5758,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
   <li><strong>Appearance:</strong> Use the palette button to select a preferred theme.</li>
  </ul>
 </section>
-<section><h3>What's new in <span id="about-release-version">V4.6</span></h3><ul><li>V4.5 - Compact interactive branding header</li><li>Larger original logo with optimized spacing</li><li>Inline version and information indicator</li><li>Theme-responsive startup flashing</li><li>Tap anywhere on branding to open About</li><li>V4.6 - Smart recent transaction positioning</li><li>Keep four highlighted transactions visible whenever possible</li><li>Natural alignment at ledger boundaries</li><li>Prioritize newest transaction when space is insufficient</li><li>Preserve manual scrolling and existing filters</li><li>Financial calculations and previous features preserved</li></ul><h3>Recent improvements</h3><ul><li>V4.6 - Smart ledger positioning</li><li>V4.5 - Interactive compact header</li><li>V4.4 - Riviera dual-color theme.</li><li>V4.3 - Red-orange Ember theme refinement.</li><li>V4.2 - Linked credit and loan repayment highlighting.</li><li>V4.1 - Smart collapsible credit payment arrangement.</li><li>V4.0 - Immediate yellow transaction feedback.</li><li>V3.99 - Keyboard dismissal on transaction logging.</li><li>V3.98 - Description suggestion auto-dismiss.</li><li>V3.97 - Loan repayment scheduling and management.</li><li>V3.96 - Custom account color picker.</li><li>V3.95 - Smooth transaction feedback animation.</li><li>V3.94 - Transaction feedback refinements.</li><li>V3.90 - Mobile landscape support.</li><li>V3.88 - Ledger presentation improvements.</li><li>V3.84 - Credit purchase confirmation safeguards.</li><li>V3.83 - Credit transaction management.</li><li>V3.82 - Credit installment engine.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+<section><h3>What's new in <span id="about-release-version">V4.7</span></h3><ul><li>Integrated Transfer / Move Money into Quick Entry.</li><li>Switch between Expense, Income and account movements.</li><li>Supports Transfer, Loan and Repayment.</li><li>Retains scheduled loan repayment arrangements.</li><li>Added account swapping for ordinary transfers.</li><li>Added optional transfer descriptions.</li><li>Integrated current and projected balance previews.</li><li>Added immediate movement submission feedback.</li><li>Retained the original Accounts card Move Money function.</li><li>Preserved existing financial calculations.</li></ul><h3>Recent improvements</h3><ul><li>V4.7 - Integrated Quick Transfer</li><li>V4.6 - Smart ledger positioning</li><li>V4.5 - Interactive compact header</li><li>V4.4 - Riviera dual-color theme.</li><li>V4.3 - Red-orange Ember theme refinement.</li><li>V4.2 - Linked credit and loan repayment highlighting.</li><li>V4.1 - Smart collapsible credit payment arrangement.</li><li>V4.0 - Immediate yellow transaction feedback.</li><li>V3.99 - Keyboard dismissal on transaction logging.</li><li>V3.98 - Description suggestion auto-dismiss.</li><li>V3.97 - Loan repayment scheduling and management.</li><li>V3.96 - Custom account color picker.</li><li>V3.95 - Smooth transaction feedback animation.</li><li>V3.94 - Transaction feedback refinements.</li><li>V3.90 - Mobile landscape support.</li><li>V3.88 - Ledger presentation improvements.</li><li>V3.84 - Credit purchase confirmation safeguards.</li><li>V3.83 - Credit transaction management.</li><li>V3.82 - Credit installment engine.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -7431,7 +7431,7 @@ function openLiquidReconciliation(){
  const amount=document.getElementById('mv-amount');
 
  amount.addEventListener('blur',()=>{
-   if(d.open&&movePreviewTimer292)previewMove();
+   if((d.open||window.cf407MoveActive?.())&&movePreviewTimer292)previewMove();
  });
 
  d.addEventListener('close',()=>{
@@ -19409,7 +19409,7 @@ html body #cf396-color-dialog #cf396-apply{
    title:'Confirm loan and repayments'
   }))return;
 
-  if(!dialog.open||
+  if(!(dialog.open||window.cf407MoveActive?.())||
      snapshot!==JSON.stringify({transactions,accounts})){
    throw new Error(
     'Ledger changed. Review the loan and try again.'
@@ -19428,7 +19428,7 @@ html body #cf396-color-dialog #cf396-apply{
    );
   }
 
-  dialog.close();
+  if(window.cf407MoveActive?.())window.cf407CloseMove();else dialog.close();
   renderAll();
   showToast('Loan and repayment schedule logged');
  }
@@ -19472,6 +19472,15 @@ html body #cf396-color-dialog #cf396-apply{
   attributes:true,
   attributeFilter:['open']
  });
+
+
+ window.cf407ResetLoan=()=>{
+  mode.value='manual';
+  months.value='6';
+  first.value='';
+  funding.value='';
+  sync();
+ };
 
  sync();
 })();
@@ -20317,6 +20326,405 @@ body.dark #cf397-manage-dialog{
  }
 
  setTimeout(settle,150);
+})();
+</script>
+
+<style id="quick-transfer-v407">
+#cf407-move-host[hidden],
+#cf407-type-wrap[hidden],
+#quick-entry-dialog.cf407-moving
+#add-transaction-form,
+#quick-entry-dialog.cf407-moving
+#quick-entry-status,
+#quick-entry-dialog.cf407-moving
+#add-scheduled-transaction-btn,
+#quick-entry-dialog.cf407-moving
+#quick-entry-message{
+ display:none!important;
+}
+
+#quick-entry-dialog.cf407-moving
+.quick-status{
+ display:none!important;
+}
+
+#cf407-type-wrap{
+ margin:6px 0 10px;
+}
+
+#cf407-type-wrap label,
+#cf407-move-host label{
+ display:block;
+ font-size:11px;
+ font-weight:600;
+ min-width:0;
+}
+
+#cf407-type-wrap select,
+#cf407-move-host select,
+#cf407-move-host input{
+ display:block;
+ box-sizing:border-box;
+ width:100%;
+ min-width:0;
+ margin-top:4px;
+ padding:7px 8px;
+ border:1px solid var(--t-border,#64748b);
+ border-radius:8px;
+ background:var(--t-panel,#fff);
+ color:var(--t-fg,#111827);
+ font:inherit;
+ font-size:13px;
+}
+
+#cf407-move-host form{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px;
+ margin:0;
+ padding:0;
+}
+
+#cf407-move-host #mv-title{
+ display:none!important;
+}
+
+#cf407-move-host form>section,
+#cf407-move-host form>div,
+#cf407-move-host form>p,
+#cf407-move-host #cf407-description-wrap,
+#cf407-move-host label:has(#mv-kind),
+#cf407-move-host label:has(#mv-amount){
+ grid-column:1/-1;
+}
+
+#cf407-move-host [hidden]{
+ display:none!important;
+}
+
+#cf407-move-host .cf285-balance{
+ display:block;
+ font-size:11px;
+ opacity:.82;
+ margin-top:3px;
+}
+
+#cf407-move-host .cf285-balance:empty{
+ display:none;
+}
+
+#cf407-move-host #mv-preview{
+ border:1px solid var(--t-border,#64748b);
+ border-radius:8px;
+ background:var(--t-panel,#fff);
+ color:var(--t-fg,#111827);
+ padding:9px;
+ font-size:12px;
+}
+
+#cf407-move-host #mv-error:empty{
+ display:none;
+}
+
+#cf407-swap{
+ grid-column:1/-1;
+ padding:6px;
+ border:1px solid var(--t-border,#64748b);
+ border-radius:8px;
+ background:var(--t-panel,#fff);
+ color:var(--t-fg,#111827);
+ font-size:12px;
+}
+
+#cf407-move-host .mv-actions{
+ display:flex;
+ gap:8px;
+}
+
+#cf407-move-host .mv-actions button{
+ flex:1;
+ border:1px solid var(--t-border,#64748b);
+ border-radius:8px;
+ padding:10px;
+ font-size:13px;
+ font-weight:600;
+ background:var(--t-panel,#fff);
+ color:var(--t-fg,#111827);
+}
+
+#cf407-move-host .mv-actions .mv-confirm{
+ background:var(--t-accent,#087f83);
+ color:var(--t-onaccent,#fff);
+}
+
+#cf407-move-host .mv-confirm.cf407-feedback{
+ background:#facc15!important;
+ color:#171717!important;
+}
+</style>
+
+<script id="quick-transfer-controller-v407">
+(()=>{
+ const el=id=>document.getElementById(id);
+ const quick=el('quick-entry-dialog');
+ const original=el('move-editor');
+ const entry=el('add-transaction-form');
+ const slot=el('quick-entry-slot');
+ const type=el('add-type');
+ const form=original.querySelector('form');
+ const kind=el('mv-kind');
+ const from=el('mv-from');
+ const to=el('mv-to');
+ const confirm=form.querySelector('.mv-confirm');
+ const cancel=form.querySelector('.mv-actions button');
+ const intro=quick.querySelector('p');
+ const originalIntro=intro.textContent;
+ const originalCancel=cancel.onclick;
+ const home=document.createComment('Movement form home');
+
+ form.before(home);
+
+ const host=document.createElement('div');
+ host.id='cf407-move-host';
+ host.hidden=true;
+ slot.after(host);
+
+ const typeWrap=document.createElement('div');
+ typeWrap.id='cf407-type-wrap';
+ typeWrap.hidden=true;
+
+ typeWrap.innerHTML=
+  '<label for="cf407-type">TYPE</label>'+
+  '<select id="cf407-type">'+
+  '<option value="Expense">Expense (-)</option>'+
+  '<option value="Income">Income (+)</option>'+
+  '<option value="Transfer">Transfer / Move Money</option>'+
+  '</select>';
+
+ slot.before(typeWrap);
+
+ const picker=el('cf407-type');
+
+ const option=new Option(
+  'Transfer / Move Money','Transfer'
+ );
+
+ type.append(option);
+
+ const swap=document.createElement('button');
+ swap.id='cf407-swap';
+ swap.type='button';
+ swap.textContent='⇄ Swap accounts';
+ to.closest('label').after(swap);
+
+ const descWrap=document.createElement('label');
+ descWrap.id='cf407-description-wrap';
+ descWrap.textContent='Description (optional)';
+
+ const desc=document.createElement('input');
+ desc.id='cf407-description';
+ desc.type='text';
+ desc.autocomplete='off';
+ desc.placeholder='Transfer details';
+
+ descWrap.append(desc);
+ el('mv-amount').closest('label').before(descWrap);
+
+ let moving=false;
+ let previousType='Expense';
+ let pending=false;
+ let timer=0;
+
+ window.cf407MoveActive=()=>
+  moving&&quick.open;
+
+ window.cf407Description=()=>{
+  const value=desc.value.trim();
+  return value?' · '+value:'';
+ };
+
+ function syncKind(){
+  swap.hidden=!moving||kind.value!=='Transfer';
+
+  descWrap.hidden=
+   !moving||kind.value!=='Transfer';
+
+  if(moving){
+   confirm.textContent=
+    kind.value==='Transfer'?'Move Money':
+    kind.value==='Loan'?'Log Loan':'Log Repayment';
+  }
+ }
+
+ function restore(next=previousType){
+  if(!moving)return;
+
+  clearTimeout(timer);
+  pending=false;
+
+  confirm.classList.remove('cf407-feedback');
+
+  moving=false;
+  quick.classList.remove('cf407-moving');
+
+  home.after(form);
+
+  host.hidden=true;
+  typeWrap.hidden=true;
+
+  swap.hidden=true;
+  descWrap.hidden=true;
+
+  cancel.onclick=originalCancel;
+  confirm.textContent='Confirm movement';
+
+  intro.textContent=originalIntro;
+
+  type.value=next==='Income'?'Income':'Expense';
+
+  refreshCategorySuggestions(true);
+  window.cf349SyncPartyLabel?.();
+ }
+
+ function activate(){
+  if(!quick.open||moving||
+     window.cf383EditingId?.()!=null)return;
+
+  moving=true;
+
+  form.reset();
+  kind.value='Transfer';
+
+  el('mv-date').value=
+   el('add-date').value||ledgerTodayDate();
+
+  resetEntryTime('mv-time');
+
+  syncMove(true);
+
+  el('mv-status').value=
+   el('quick-entry-status').value==='scheduled'||
+   el('mv-date').value>ledgerTodayDate()
+   ?'Scheduled':'Paid';
+
+  el('mv-error').textContent='';
+  desc.value='';
+
+  host.append(form);
+  host.hidden=false;
+
+  typeWrap.hidden=false;
+  picker.value='Transfer';
+
+  quick.classList.add('cf407-moving');
+
+  intro.textContent='Move money between your accounts.';
+
+  cancel.onclick=()=>restore();
+
+  window.cf407ResetLoan?.();
+
+  syncKind();
+  previewMove();
+ }
+
+ // Intercept the movement selection before
+ // ordinary category refresh handlers run.
+
+ type.addEventListener('change',event=>{
+  if(type.value!=='Transfer'){
+   previousType=type.value;
+   return;
+  }
+
+  event.stopImmediatePropagation();
+
+  type.value=previousType;
+
+  activate();
+ },true);
+
+ picker.addEventListener('change',()=>{
+  if(picker.value!=='Transfer'){
+   restore(picker.value);
+  }
+ });
+
+ kind.addEventListener('change',syncKind);
+
+ swap.addEventListener('click',()=>{
+  if(kind.value!=='Transfer')return;
+
+  const a=from.value;
+  const b=to.value;
+
+  from.value=b;
+  to.value=a;
+
+  previewMove();
+ });
+
+ // Keep existing native form validation.
+ // Give feedback before running submission.
+
+ confirm.addEventListener('click',event=>{
+  if(!moving)return;
+
+  event.preventDefault();
+  event.stopImmediatePropagation();
+
+  if(pending)return;
+
+  if(!form.reportValidity())return;
+
+  pending=true;
+
+  confirm.classList.add('cf407-feedback');
+
+  document.activeElement?.blur?.();
+
+  timer=setTimeout(()=>{
+   try{
+    if(window.cf407MoveActive()){
+     form.requestSubmit(confirm);
+    }
+   }finally{
+    pending=false;
+    confirm.classList.remove('cf407-feedback');
+   }
+  },90);
+ },true);
+
+ window.cf407CloseMove=()=>{
+  restore();
+  if(quick.open)quick.close();
+ };
+
+ quick.addEventListener('close',()=>{
+  restore();
+ });
+
+ // Do not offer transfer mode when editing
+ // an existing ordinary transaction.
+
+ function syncAvailability(){
+  option.disabled=
+   window.cf383EditingId?.()!=null;
+
+  if(option.disabled&&moving)restore();
+ }
+
+ new MutationObserver(syncAvailability)
+ .observe(quick,{
+  attributes:true,
+  attributeFilter:['open','class']
+ });
+
+ swap.hidden=true;
+ descWrap.hidden=true;
+
+ syncAvailability();
+
 })();
 </script>
 </body></html>
