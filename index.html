@@ -1141,7 +1141,7 @@ window.cf358EntryActive=function(){
 
 
 </head>
-<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v4-4"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V4.4</small></div>
+<body class="min-h-screen flex flex-col dark" data-build="android-right-swipe-v4-6"><div id="startup-v273" role="status"><img src="icon-512.png" alt="CashFlow logo"><strong>CashFlow Ledger</strong><small>Personal Finance Management</small><div class="loading cf352-wave" aria-hidden="true"><i style="--wave-color:#2DD4BF;--wave-delay:-720ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-600ms"></i><i style="--wave-color:#2DD4BF;--wave-delay:-480ms"></i><i style="--wave-color:#FBBF24;--wave-delay:-360ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-240ms"></i><i style="--wave-color:#A3B77A;--wave-delay:-120ms"></i><i style="--wave-color:#A3B77A;--wave-delay:0ms"></i></div><small>Loading...</small><small class="credit">Designed by</small><strong style="font-size:20px">Mikkosercs</strong><small id="startup-version">V4.6</small></div>
 <script id="dynamic-version-v294">
 (()=>{
  const build=document.body.dataset.build||'';
@@ -1182,7 +1182,7 @@ window.cf358EntryActive=function(){
 <button id="app-about-open" type="button" aria-label="About CashFlow Ledger" aria-haspopup="dialog" title="About CashFlow Ledger"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></button>
 <div class="min-w-0">
 <div class="flex items-center gap-2 flex-wrap">
-<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V4.4</span>
+<h1 class="text-sm sm:text-lg font-bold tracking-tight truncate"><span class="full-brand265">Personal Cashflow &amp; Running Balance Ledger</span><span class="short-brand265">CashFlow Ledger</span></h1><span id="update-build" style="font-size:10px;color:#94a3b8">V4.6</span>
 <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-950 text-emerald-300 border border-emerald-800">
 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Local Auto-Save
             </span>
@@ -2450,14 +2450,22 @@ const THEME_KEY = "ph_cashflow_theme_v1";
 
     // V3.68: Separate settlement recency from edit metadata.
     function cf368GroupTop(
-      first,last,rowHeight,viewport,maximum
+      first,last,rowHeight,viewport,maximum,
+      newest=last
     ){
-      const midpoint=
-        (first+last+1)*rowHeight/2;
+      const available=Math.max(0,viewport);
+      const start=first*rowHeight;
+      const end=(last+1)*rowHeight;
+
+      if(newest<first||newest>last)newest=last;
+
+      const target=end-start<=available
+        ?(start+end-available)/2
+        :(newest+1)*rowHeight-available;
 
       return Math.min(
         Math.max(0,maximum),
-        Math.max(0,midpoint-viewport/2)
+        Math.max(0,target)
       );
     }
 
@@ -3150,8 +3158,21 @@ if(el.dataset.cf367Options!==html367){
         +sc.clientTop+h
         +Math.max(0,sc.clientHeight-h)/2;
 
-       const target=sc.scrollTop
-        +midpoint-viewportMidpoint;
+       const available=Math.max(0,sc.clientHeight-h);
+
+       const newestId=(window.cf363RecentIds||[])
+        .find(id=>recentRows368.some(
+         row=>row.dataset.swipeId===String(id)
+        ));
+
+       const newest=recentRows368.find(
+        row=>row.dataset.swipeId===String(newestId)
+       )||recentRows368[recentRows368.length-1];
+
+       const target=last.bottom-first.top<=available
+        ?sc.scrollTop+midpoint-viewportMidpoint
+        :sc.scrollTop+newest.getBoundingClientRect().bottom
+         -(viewportMidpoint+available/2);
 
        sc.scrollTop=Math.min(
         Math.max(0,sc.scrollHeight-sc.clientHeight),
@@ -5661,7 +5682,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
 @media(max-width:767px){body>header>div>#app-identity{display:flex!important;width:100%;gap:8px;min-height:36px}#app-about-open{width:36px;height:36px}#app-identity h1{font-size:12px;white-space:normal;line-height:1.2}#app-identity p{display:none}#app-identity #update-build{font-size:10px}}
 #app-about-dialog{margin:auto;width:min(520px,calc(100% - 24px));max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:18px;box-sizing:border-box;border:1px solid #94a3b8;border-radius:16px;background:#fff;color:#0f172a}body.dark #app-about-dialog{background:#111827;color:#e2e8f0;border-color:#475569}#app-about-dialog::backdrop{background:#020617aa}#app-about-dialog .about-head{display:flex;align-items:center;gap:12px}#app-about-dialog .about-mark{width:58px;height:58px;flex:none}#app-about-dialog h2{font-size:18px;font-weight:700}#app-about-dialog h3{font-size:13px;font-weight:700;margin:18px 0 7px}#app-about-dialog p,#app-about-dialog li{font-size:13px;line-height:1.55}#app-about-dialog ul{list-style:disc;padding-left:19px}#app-about-dialog li+li{margin-top:5px}#app-about-dialog .about-close{margin-left:auto;align-self:flex-start;border:1px solid #64748b;border-radius:8px;padding:7px 12px;font-size:18px;line-height:1.2}#app-about-dialog .about-version{color:#0f766e;font-size:12px;font-weight:600}body.dark #app-about-dialog .about-version{color:#5eead4}#app-about-dialog section{border-top:1px solid #64748b44;margin-top:14px}#app-about-dialog .about-check{margin-top:16px;width:100%;padding:10px;border-radius:8px;background:#465b32;color:white;font-size:13px;font-weight:600}
 @media print{#app-about-dialog,#app-about-open{display:none!important}}
-</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V4.4</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
+</style><dialog id="app-about-dialog" aria-labelledby="app-about-title"><div class="about-head"><div class="about-mark"><svg width="100%" height="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none"><rect x="1" y="1" width="62" height="62" rx="14" fill="#172535" stroke="#41566a" stroke-width="2"/><path d="M13 22h35m-8-8 8 8-8 8" stroke="#2dd4bf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M51 42H16m8-8-8 8 8 8" stroke="#a3b77a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 32h4" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/></svg></div><div><h2 id="app-about-title">CashFlow Ledger</h2><p class="about-version" id="about-version">V4.6</p><p>Flow · Balance · Control</p></div><button type="button" class="about-close" id="about-close" aria-label="Close app information">×</button></div>
 <section>
  <h3>About the app</h3>
  <p>CashFlow Ledger is a personal finance workspace for managing income, expenses, accounts, scheduled obligations and cashflow projections. It combines transaction recording, financial analysis, cash cushion monitoring and optional AI assistance in one workspace.</p>
@@ -5737,7 +5758,7 @@ body.zoom-modal-open #ai-quick-access{display:none!important}
   <li><strong>Appearance:</strong> Use the palette button to select a preferred theme.</li>
  </ul>
 </section>
-<section><h3>What's new in <span id="about-release-version">V4.4</span></h3><ul><li>Introducing Riviera, a dual-color orange and teal theme.</li><li>Riviera replaces Ivory in the Appearance menu.</li><li>Dedicated light and dark Riviera palettes.</li><li>Alternating orange and teal dashboard surfaces.</li><li>Existing Ivory preferences automatically migrate to Riviera.</li><li>Improved text contrast and coordinated system colors.</li><li>All other themes and financial functions preserved.</li></ul><h3>Recent improvements</h3><ul><li>V4.4 - Riviera dual-color theme.</li><li>V4.3 - Red-orange Ember theme refinement.</li><li>V4.2 - Linked credit and loan repayment highlighting.</li><li>V4.1 - Smart collapsible credit payment arrangement.</li><li>V4.0 - Immediate yellow transaction feedback.</li><li>V3.99 - Keyboard dismissal on transaction logging.</li><li>V3.98 - Description suggestion auto-dismiss.</li><li>V3.97 - Loan repayment scheduling and management.</li><li>V3.96 - Custom account color picker.</li><li>V3.95 - Smooth transaction feedback animation.</li><li>V3.94 - Transaction feedback refinements.</li><li>V3.90 - Mobile landscape support.</li><li>V3.88 - Ledger presentation improvements.</li><li>V3.84 - Credit purchase confirmation safeguards.</li><li>V3.83 - Credit transaction management.</li><li>V3.82 - Credit installment engine.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
+<section><h3>What's new in <span id="about-release-version">V4.6</span></h3><ul><li>V4.5 - Compact interactive branding header</li><li>Larger original logo with optimized spacing</li><li>Inline version and information indicator</li><li>Theme-responsive startup flashing</li><li>Tap anywhere on branding to open About</li><li>V4.6 - Smart recent transaction positioning</li><li>Keep four highlighted transactions visible whenever possible</li><li>Natural alignment at ledger boundaries</li><li>Prioritize newest transaction when space is insufficient</li><li>Preserve manual scrolling and existing filters</li><li>Financial calculations and previous features preserved</li></ul><h3>Recent improvements</h3><ul><li>V4.6 - Smart ledger positioning</li><li>V4.5 - Interactive compact header</li><li>V4.4 - Riviera dual-color theme.</li><li>V4.3 - Red-orange Ember theme refinement.</li><li>V4.2 - Linked credit and loan repayment highlighting.</li><li>V4.1 - Smart collapsible credit payment arrangement.</li><li>V4.0 - Immediate yellow transaction feedback.</li><li>V3.99 - Keyboard dismissal on transaction logging.</li><li>V3.98 - Description suggestion auto-dismiss.</li><li>V3.97 - Loan repayment scheduling and management.</li><li>V3.96 - Custom account color picker.</li><li>V3.95 - Smooth transaction feedback animation.</li><li>V3.94 - Transaction feedback refinements.</li><li>V3.90 - Mobile landscape support.</li><li>V3.88 - Ledger presentation improvements.</li><li>V3.84 - Credit purchase confirmation safeguards.</li><li>V3.83 - Credit transaction management.</li><li>V3.82 - Credit installment engine.</li></ul></section><button type="button" class="about-check" id="about-check">Check for updates</button></dialog><script id="app-about-v75-script">(()=>{const b=document.getElementById('app-about-open'),d=document.getElementById('app-about-dialog');const version=()=>{const build=document.body.dataset.build||'';const m=build.match(/(?:^|[-_])v(\d+(?:[.-]\d+)*)$/i);return m?'V'+m[1].replace(/-/g,'.'):build||'Unknown version';};b.addEventListener('click',()=>{if(d.open)return;document.getElementById('about-version').textContent=version();d.showModal();d.scrollTop=0;});document.getElementById('about-close').onclick=()=>d.close();document.getElementById('about-check').onclick=()=>{d.close();document.getElementById('update-check').click();};d.addEventListener('close',()=>b.focus({preventScroll:true}));})();</script><style id="unified-quick-entry-v80-style">@media(max-width:767px){body>header>div>#app-identity{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:2px 0 6px;text-align:left;min-height:58px;width:100%;border-bottom:1px solid #64748b44}body>header #app-about-open{width:58px;height:58px;min-height:58px;flex:0 0 58px;padding:0!important}#app-identity>div{flex:1;min-width:0}#app-identity>div>div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}body>header #app-identity h1{font-size:17px!important;font-weight:700!important;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;margin:0}#app-identity #update-build{font-size:10px!important}}</style><style id="compact-mobile-toolbar-v78">@media screen and (max-width:767px){
 body>header>div{padding:4px 7px!important;gap:3px!important}
 body>header>div>#app-identity{gap:7px!important;padding:0 0 3px!important;min-height:40px!important}
 body>header #app-about-open{width:42px!important;height:42px!important;min-height:42px!important;flex:0 0 42px!important}
@@ -10831,7 +10852,14 @@ html body #freeze-ledger-panel.chart-zoomed-card
    const target=cf368GroupTop(
     first,last,rowHeight,
     Math.max(0,sc.clientHeight-header),
-    maximum
+    maximum,
+    rows.findIndex(r=>
+     String(r.id)===String(
+      (window.cf363RecentIds||[]).find(id=>
+       rows.some(row=>String(row.id)===String(id))
+      )
+     )
+    )
    );
 
    return target;
@@ -20042,4 +20070,253 @@ body.dark #cf397-manage-dialog{
  }
 }
 </style>
+
+<style id="header-interaction-v405">
+@media screen {
+ html body>header>div>#app-identity{
+  flex-direction:row!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:5px!important;
+  padding:0!important;
+  border:0!important;
+  min-height:44px!important;
+  border-radius:7px;
+  cursor:pointer;
+  position:relative;
+  isolation:isolate;
+ }
+
+ html body>header #app-about-open{
+  width:44px!important;
+  height:44px!important;
+  min-height:44px!important;
+  flex:0 0 44px!important;
+  padding:0!important;
+  margin:0!important;
+ }
+
+ html body>header #app-about-open svg{
+  display:block;
+  width:100%;
+  height:100%;
+ }
+
+ html body>header #app-identity>div{
+  flex:1 1 auto!important;
+  min-width:0!important;
+ }
+
+ html body>header #app-identity>div>div{
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+  gap:4px!important;
+ }
+
+ html body>header #app-identity h1{
+  display:block!important;
+  font-size:clamp(11px,3.2vw,15px)!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  margin:0!important;
+  min-width:0!important;
+ }
+
+ html body>header #app-identity #update-build{
+  display:inline-block!important;
+  flex:none!important;
+  margin:0!important;
+  font-size:10px!important;
+  color:var(--t-muted,#94a3b8)!important;
+ }
+
+ html body>header #app-identity p,
+ html body>header #app-identity h1~span:not(#update-build){
+  display:none!important;
+ }
+
+ html body>header #app-identity .full-brand265{
+  display:none!important;
+ }
+
+ html body>header #app-identity .short-brand265{
+  display:inline!important;
+ }
+
+ html body>header #app-identity>div>div::after{
+  content:"i";
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:12px;
+  height:12px;
+  flex:0 0 12px;
+  border:1px solid currentColor;
+  border-radius:50%;
+  color:var(--t-muted,#94a3b8);
+  font-size:9px;
+  font-weight:600;
+ }
+
+ #app-identity::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:7px;
+  background:var(--t-accent,#D4AD45);
+  opacity:0;
+  pointer-events:none;
+  z-index:-1;
+ }
+
+ #app-identity.cf405-pulse::before{
+  animation:cf405-flash .85s ease-in-out 2;
+ }
+
+ #app-identity.cf405-pulse{
+  animation:cf405-outline .85s ease-in-out 2;
+ }
+
+ @keyframes cf405-flash{
+  0%,100%{opacity:0}
+  50%{opacity:.65}
+ }
+
+ @keyframes cf405-outline{
+  0%,100%{box-shadow:0 0 0 0 transparent}
+  50%{box-shadow:0 0 0 2px var(--t-accent,#D4AD45)}
+ }
+
+ @media(prefers-reduced-motion:reduce){
+  #app-identity.cf405-pulse::before,
+  #app-identity.cf405-pulse{
+   animation:none!important;
+  }
+
+  #app-identity.cf405-pulse{
+   outline:2px solid var(--t-accent,#D4AD45);
+  }
+ }
+
+ @media(max-width:767px){
+  html body>header>div{
+   padding-top:2px!important;
+   padding-bottom:2px!important;
+  }
+ }
+
+ @media(max-width:360px){
+  html body>header #app-identity>div>div{
+   flex-wrap:wrap!important;
+   gap:2px!important;
+  }
+ }
+}
+</style>
+
+<script id="header-interaction-v405-script">
+(()=>{
+ const brand=document.getElementById('app-identity');
+ const button=document.getElementById('app-about-open');
+
+ if(!brand||!button)return;
+
+ brand.addEventListener('click',e=>{
+  if(!button.contains(e.target))button.click();
+ });
+
+ let played=false;
+
+ function pulse(){
+  if(played||document.hidden)return;
+
+  const splash=document.getElementById('startup-v273');
+
+  if(splash&&splash.getClientRects().length){
+   const style=getComputedStyle(splash);
+   if(style.visibility!=='hidden'&&
+      Number(style.opacity)>0)return;
+  }
+
+  if(document.querySelector('dialog[open]'))return;
+
+  played=true;
+  brand.classList.add('cf405-pulse');
+
+  setTimeout(()=>{
+   brand.classList.remove('cf405-pulse');
+  },1800);
+ }
+
+ const timer=setInterval(()=>{
+  pulse();
+  if(played)clearInterval(timer);
+ },250);
+
+ window.addEventListener('pagehide',()=>{
+  clearInterval(timer);
+ },{once:true});
+
+ pulse();
+})();
+</script>
+
+<script id="recent-positioning-v406">
+(()=>{
+ const sc=document.getElementById('freeze-table-scroll');
+ if(!sc)return;
+
+ let finished=false;
+ let touched=false;
+ let attempts=0;
+ let stable=0;
+ let previous='';
+
+ const cancel=()=>{touched=true;};
+
+ sc.addEventListener('pointerdown',cancel,{passive:true});
+ sc.addEventListener('touchstart',cancel,{passive:true});
+ sc.addEventListener('wheel',cancel,{passive:true});
+ sc.addEventListener('keydown',cancel);
+
+ function settle(){
+  if(finished||touched)return;
+  if(++attempts>120)return;
+
+  const header=sc.querySelector('thead');
+  const signature=[
+   sc.clientHeight,
+   sc.scrollHeight,
+   header?.offsetHeight||0,
+   (window.cf363RecentIds||[]).join(',')
+  ].join(':');
+
+  stable=signature===previous?stable+1:0;
+  previous=signature;
+
+  if(stable>=3&&sc.clientHeight>0&&
+     Array.isArray(window.cf375FilteredRows)&&
+     Array.isArray(window.cf363RecentIds)&&
+     !document.hidden&&
+     !document.querySelector('dialog[open]')){
+
+   finished=true;
+
+   if(window.cf363RecentIds.length){
+    scrollLedgerDate(ledgerTodayDate());
+   }
+
+   return;
+  }
+
+  setTimeout(settle,100);
+ }
+
+ setTimeout(settle,150);
+})();
+</script>
 </body></html>
